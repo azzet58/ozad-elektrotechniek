@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
-import { projects } from "@/data/projects";
+import { getFeaturedProject, projectPath } from "@/content/projects";
 
 export default function FeaturedProject() {
-  const project = projects.find((project) => project.featured);
+  const project = getFeaturedProject();
 
   if (!project) return null;
 
@@ -19,7 +19,7 @@ export default function FeaturedProject() {
       </div>
       <div className="mx-auto max-w-[2200px] px-4 md:px-8">
         <article>
-          <Link href={project.href} className="group">
+          <Link href={projectPath(project)} className="group">
             <div className="relative w-full overflow-hidden rounded-md">
               <div className="relative aspect-[4/3] md:aspect-[16/9] lg:aspect-[21/9]">
                 <Image
@@ -55,9 +55,9 @@ export default function FeaturedProject() {
                       <span className="font-semibold">Woningen</span>
                     </li>
                   )}
-                  {project.appartments && (
+                  {project.apartments && (
                     <li className="text-sm whitespace-nowrap text-neutral-400 md:text-base lg:text-xl 2xl:text-3xl">
-                      <span className="font-bold">{project.appartments}</span>{" "}
+                      <span className="font-bold">{project.apartments}</span>{" "}
                       <span className="font-semibold">Appartementen</span>
                     </li>
                   )}

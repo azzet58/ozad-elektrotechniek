@@ -103,7 +103,9 @@ async function assetProblems(page: Page) {
       .map((img) => `image not loaded: ${img.currentSrc || img.src}`);
     for (const family of ["Inter", "Anton"]) {
       const faces = Array.from(document.fonts).filter(
-        (face) => face.family.replace(/["']/g, "") === family,
+        (face) =>
+          face.family.replace(/["']/g, "").toLowerCase() ===
+          family.toLowerCase(),
       );
       if (!faces.some((face) => face.status === "loaded")) {
         problems.push(`font not loaded: ${family}`);

@@ -12,9 +12,10 @@ import {
 } from "@/components/ui/breadcrumb";
 import { FadeIn } from "@/components/animations/fade-in";
 import type { Metadata } from "next";
+import { company } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Vacatures | Özad Elektrotechniek",
+  title: "Vacatures",
   description:
     "Özad Elektrotechniek B.V. is op zoek naar elektromonteurs. Sluit je aan bij ons team in Rotterdam.",
 };
@@ -46,7 +47,7 @@ export default function Services() {
               <div className="flex justify-center gap-2 lg:gap-4">
                 <Button className="cursor-pointer self-start rounded-full bg-blue-600 p-5 font-bold hover:bg-blue-700 md:text-sm lg:p-6 2xl:p-7 2xl:text-lg">
                   <Link
-                    href="https://api.whatsapp.com/send?phone=31103220583"
+                    href={company.whatsapp}
                     className="flex items-center gap-2"
                   >
                     <FaWhatsapp className="size-4 lg:size-6 2xl:size-7" />
@@ -54,7 +55,7 @@ export default function Services() {
                 </Button>
                 <Button className="cursor-pointer self-start rounded-full bg-blue-600 p-5 font-bold hover:bg-blue-700 md:text-sm lg:p-6 2xl:p-7 2xl:text-lg">
                   <Link
-                    href="tel:+31103220583"
+                    href={`tel:${company.phoneLink}`}
                     className="flex items-center gap-2"
                   >
                     <FaPhoneAlt className="size-3 lg:size-4 2xl:size-5" />
@@ -62,7 +63,7 @@ export default function Services() {
                 </Button>
                 <Button className="cursor-pointer self-start rounded-full bg-blue-600 p-5 font-bold hover:bg-blue-700 md:text-sm lg:p-6 2xl:p-7 2xl:text-lg">
                   <Link
-                    href="mailto:info@ozadelektrotechniek.nl"
+                    href={`mailto:${company.email}`}
                     className="flex items-center gap-2"
                   >
                     <FaEnvelope className="size-3 lg:size-4 2xl:size-5" />

@@ -12,7 +12,7 @@ import { ParallaxImage } from "@/components/animations/parallax-image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Over Ons | Özad Elektrotechniek",
+  title: "Over Ons",
   description:
     "Maak kennis met Özad Elektrotechniek B.V. Met jarenlange ervaring en meer dan 1000 woningen opgeleverd, leveren wij betrouwbare elektrotechnische oplossingen.",
 };

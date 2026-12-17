@@ -1,6 +1,6 @@
 "use client";
 
-import { projects } from "@/data/projects";
+import { projectPath, projects } from "@/content/projects";
 import Link from "next/link";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
@@ -69,8 +69,8 @@ export default function Projects() {
           {projects
             .slice(0, mounted && isDesktop ? projects.length : 3)
             .map((project) => (
-              <article key={project.href}>
-                <Link href={project.href} className="group">
+              <article key={project.slug}>
+                <Link href={projectPath(project)} className="group">
                   <div className="relative w-full overflow-hidden rounded-md lg:w-[500px] 2xl:w-[1024px]">
                     <div className="relative aspect-[4/4] md:aspect-[16/10] lg:aspect-[4/4]">
                       <Image

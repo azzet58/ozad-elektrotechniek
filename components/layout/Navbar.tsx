@@ -7,17 +7,7 @@ import { Button } from "../ui/button";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FadeIn } from "@/components/animations/fade-in";
-
-const navLinks = [
-  {
-    title: "Vacatures",
-    href: "/vacatures",
-    hasDropdown: false,
-  },
-  { title: "Projecten", href: "/projecten" },
-  { title: "Over ons", href: "/over-ons" },
-  { title: "Neem contact op", href: "/contact", isButton: true },
-];
+import { navLinks } from "@/content/site";
 
 export default function Navbar() {
   const pathname = usePathname();

@@ -1,4 +1,4 @@
-import { projects } from "@/data/projects";
+import type { Project } from "@/content/projects";
 import { Badge } from "@/components/ui/badge";
 import {
   Breadcrumb,
@@ -11,8 +11,6 @@ import {
 import { FadeIn } from "@/components/animations/fade-in";
 import { TypingText } from "@/components/animations/typing-text";
 import { ParallaxImage } from "@/components/animations/parallax-image";
-
-type Project = (typeof projects)[number];
 
 export default function ProjectClient({ project }: { project: Project }) {
   return (
@@ -81,10 +79,10 @@ export default function ProjectClient({ project }: { project: Project }) {
                     <p className="text-white">{project.homes}</p>
                   </div>
                 )}
-                {project.appartments && (
+                {project.apartments && (
                   <div>
                     <p className="text-neutral-300">Appartementen</p>
-                    <p className="text-white">{project.appartments}</p>
+                    <p className="text-white">{project.apartments}</p>
                   </div>
                 )}
                 {project.stats &&

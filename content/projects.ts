@@ -1,20 +1,33 @@
-type Project = {
+/**
+ * All projects, in the order they are shown on the site. To add a project,
+ * copy an existing entry; see README, "Updating content".
+ */
+
+export type Project = {
   title: string;
+  /** Last part of the URL: /projecten/<slug>. Never change a published one. */
+  slug: string;
+  /** Main photo, a path under public/. */
+  image: string;
+  /** Shown on the featured project block on the home page. One project. */
+  featured?: boolean;
+  /** For example "In uitvoering". */
   status?: string;
+  /** Short intro; also the page's meta description. */
   description?: string;
   contractor?: string;
   client?: string;
   homes?: number;
-  appartments?: number;
+  apartments?: number;
+  /** Extra figures, e.g. { value: "60", label: "Appartementen" }. */
   stats?: {
     value?: string;
     label?: string;
   }[];
   location?: string;
+  /** For example "2024 - heden". */
   term?: string;
-  featured?: boolean;
-  image: string;
-  href: string;
+  /** Text blocks on the project page, each with optional photos. */
   sections?: {
     heading?: string | null;
     paragraph?: string;
@@ -34,7 +47,7 @@ export const projects: Project[] = [
     term: "2024 - heden",
     image:
       "/images/projects/canvas-living-brainpark/canvas-living-brainpark.webp",
-    href: "/projecten/canvas-living-brainpark",
+    slug: "canvas-living-brainpark",
     sections: [
       {
         heading: "Onze opdracht",
@@ -60,7 +73,7 @@ export const projects: Project[] = [
     location: "Leiden",
     term: "2025 - heden",
     image: "/images/projects/corantijn.webp",
-    href: "/projecten/corantijn",
+    slug: "corantijn",
     sections: [
       {
         heading: null,
@@ -78,27 +91,27 @@ export const projects: Project[] = [
     title: "Steegsche Velden",
     homes: 42,
     image: "/images/projects/steegsche-velden.webp",
-    href: "/projecten/steegsche-velden",
+    slug: "steegsche-velden",
   },
   {
     title: "Weegschaal Bilthoven",
-    appartments: 36,
+    apartments: 36,
     image: "/images/projects/weegschaal-bilthoven.webp",
-    href: "/projecten/weegschaal-bilthoven",
+    slug: "weegschaal-bilthoven",
   },
   {
     title: "Ivoordreef",
     homes: 74,
-    appartments: 233,
+    apartments: 233,
     image: "/images/projects/ivoordreef.webp",
-    href: "/projecten/ivoordreef",
+    slug: "ivoordreef",
   },
   {
     title: "Pettemer Duynen",
     homes: 150,
     stats: [{ label: "Linnengebouw" }],
     image: "/images/projects/pettemer-duynen.webp",
-    href: "/projecten/pettemer-duynen",
+    slug: "pettemer-duynen",
   },
   {
     title: "ODUM Merwede",
@@ -107,14 +120,14 @@ export const projects: Project[] = [
       { value: "147", label: "Appartementen (E&W)" },
     ],
     image: "/images/projects/odum-merwede.webp",
-    href: "/projecten/odum-merwede",
-    featured: true
+    slug: "odum-merwede",
+    featured: true,
   },
   {
     title: "Lorentzhof",
     stats: [{ value: "60", label: "Appartementen (alleen ruwbouw)" }],
     image: "/images/projects/lorentzhof.webp",
-    href: "/projecten/lorentzhof",
+    slug: "lorentzhof",
   },
   {
     title: "Nieuw Kralingen",
@@ -126,7 +139,7 @@ export const projects: Project[] = [
     location: "Rotterdam",
     term: "2022 - 2024",
     image: "/images/projects/nieuw-kralingen/nieuw-kralingen.webp",
-    href: "/projecten/nieuw-kralingen",
+    slug: "nieuw-kralingen",
     sections: [
       {
         heading: "Onze opdracht",
@@ -145,7 +158,7 @@ export const projects: Project[] = [
     location: "Rotterdam",
     term: "2023 - heden",
     image: "/images/projects/sawa.webp",
-    href: "/projecten/sawa",
+    slug: "sawa",
     sections: [
       {
         heading: "Onze opdracht",
@@ -163,7 +176,7 @@ export const projects: Project[] = [
     location: "Utrecht",
     term: "2024 - heden",
     image: "/images/projects/duwboot-22.webp",
-    href: "/projecten/duwboot-22",
+    slug: "duwboot-22",
     sections: [
       {
         heading: "Onze opdracht",
@@ -181,35 +194,47 @@ export const projects: Project[] = [
     title: "Oostzijderpark",
     homes: 53,
     image: "/images/projects/oostzijderpark.webp",
-    href: "/projecten/oostzijderpark",
+    slug: "oostzijderpark",
   },
   {
     title: "Hof Driekamp",
     homes: 40,
     image: "/images/projects/hof-driekamp.webp",
-    href: "/projecten/hof-driekamp",
+    slug: "hof-driekamp",
   },
   {
     title: "Thijmse Berg",
     homes: 31,
     image: "/images/projects/thijmse-berg.webp",
-    href: "/projecten/thijmse-berg",
+    slug: "thijmse-berg",
   },
   {
     title: "Spaarndammerstraat",
     homes: 10,
     image: "/images/projects/spaarndammerstraat.webp",
-    href: "/projecten/spaarndammerstraat",
+    slug: "spaarndammerstraat",
   },
   {
     title: "HAT",
     homes: 72,
     image: "/images/projects/hat.webp",
-    href: "/projecten/hat",
+    slug: "hat",
   },
   {
     title: "Dura Vermeer Infra Utiliteit",
     image: "/images/projects/dvic.webp",
-    href: "/projecten/dura-vermeer-infra-utiliteit",
+    slug: "dura-vermeer-infra-utiliteit",
   },
 ];
+
+export function projectPath(project: Project) {
+  return `/projecten/${project.slug}`;
+}
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}
+
+export function getFeaturedProject() {
+  return projects.find((project) => project.featured);
+}

@@ -9,8 +9,10 @@ import {
 } from "@/components/ui/breadcrumb";
 import { FadeIn } from "@/components/animations/fade-in";
 import { Metadata } from "next";
+import { company } from "@/content/site";
 
 export const metadata: Metadata = {
+  title: "Disclaimer",
   robots: {
     index: false,
   },
@@ -41,9 +43,9 @@ export default function Disclaimer() {
                 Op deze pagina vindt u de disclaimer van{" "}
                 <Link
                   className="text-blue-600 transition-colors hover:text-black"
-                  href="https://www.ozadelektrotechniek.nl"
+                  href={company.url}
                 >
-                  https://www.ozadelektrotechniek.nl
+                  {company.url}
                 </Link>
                 , zoals deze beschikbaar is gesteld door Özad Elektrotechniek
                 B.V.. In deze disclaimer geven wij aan onder welk voorbehoud wij
@@ -106,9 +108,9 @@ export default function Disclaimer() {
                 versie van de disclaimer van{" "}
                 <Link
                   className="text-blue-600 transition-colors hover:text-black"
-                  href="https://www.ozadelektrotechniek.nl"
+                  href={company.url}
                 >
-                  https://www.ozadelektrotechniek.nl
+                  {company.url}
                 </Link>{" "}
                 op deze pagina.
               </p>

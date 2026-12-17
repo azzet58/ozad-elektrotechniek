@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Inter, Anton } from "next/font/google";
+import localFont from "next/font/local";
 import { ReactLenis } from "@/utils/lenis";
 import "lenis/dist/lenis.css";
 import Navbar from "@/components/layout/Navbar";
@@ -9,9 +9,15 @@ import { FadeIn } from "@/components/animations/fade-in";
 import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
+import { company } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Özad Elektrotechniek | Elektro-installatiebedrijf Rotterdam",
+  // Pages set only their own name, e.g. "Contact" -> "Contact | Özad
+  // Elektrotechniek". Pages without a title (home, 404) use the default.
+  title: {
+    default: "Özad Elektrotechniek | Elektro-installatiebedrijf Rotterdam",
+    template: `%s | ${company.name}`,
+  },
   description:
     "Özad Elektrotechniek B.V. is een elektro-installatiebedrijf gevestigd in Rotterdam. Gespecialiseerd in nieuwbouw, utiliteitsbouw, renovatie en brandveiligheid.",
   keywords: [
@@ -26,8 +32,8 @@ export const metadata: Metadata = {
     title: "Özad Elektrotechniek | Elektro-installatiebedrijf Rotterdam",
     description:
       "Gespecialiseerd in nieuwbouw, utiliteitsbouw, renovatie en brandveiligheid.",
-    url: "https://www.ozadelektrotechniek.nl",
-    siteName: "Özad Elektrotechniek",
+    url: company.url,
+    siteName: company.name,
     locale: "nl_NL",
     type: "website",
   },
@@ -36,15 +42,19 @@ export const metadata: Metadata = {
   },
 };
 
-const inter = Inter({
-  subsets: ["latin"],
+// Self-hosted copies of the Google Fonts files production served in Dec 2026
+// (Latin subset, which covers all site text), so builds do not depend on
+// Google Fonts and typography cannot change unexpectedly.
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 });
 
-const anton = Anton({
-  subsets: ["latin"],
-  weight: ["400"],
+const anton = localFont({
+  src: "./fonts/anton-latin.woff2",
+  weight: "400",
   variable: "--font-anton",
   display: "swap",
 });

@@ -1,35 +1,19 @@
 import Link from "next/link";
 import { FaLinkedin, FaWhatsapp, FaInstagram } from "react-icons/fa";
 import Image from "next/image";
+import {
+  certificates,
+  company,
+  footerColumns,
+  legalLinks,
+  socialLinks,
+} from "@/content/site";
 
-const servicesLinks = [{ title: "Alle vacatures", href: "/vacatures" }];
-
-const projectsLinks = [{ title: "Alle projecten", href: "/projecten" }];
-
-const companyLinks = [
-  { title: "Over ons", href: "/over-ons" },
-  { title: "Contact", href: "/contact" },
-];
-
-const certificateLogos = [
-  { alt: "gpi Logo", Image: "/images/logos/certificates/gpi-logo.webp" },
-  { alt: "SBB Logo", Image: "/images/logos/certificates/sbb-logo.webp" },
-  { alt: "vca Logo", Image: "/images/logos/certificates/vca-logo.webp" },
-];
-
-const legacyLinks = [
-  { title: "Disclaimer", href: "/disclaimer" },
-  { title: "Privacyverklaring", href: "/privacyverklaring" },
-];
-
-const socialLinks = [
-  {
-    icon: FaLinkedin,
-    href: "https://linkedin.com/in/abdullah-aydemir-00a13a205/",
-  },
-  { icon: FaWhatsapp, href: "https://api.whatsapp.com/send?phone=31103220583" },
-  { icon: FaInstagram, href: "https://instagram.com/ozadelektro" },
-];
+const socialIcons = {
+  linkedin: FaLinkedin,
+  whatsapp: FaWhatsapp,
+  instagram: FaInstagram,
+};
 
 export default function Footer() {
   return (
@@ -38,67 +22,46 @@ export default function Footer() {
         <div className="justify-between gap-12 space-y-12 text-sm font-medium lg:flex 2xl:text-base">
           <div className="space-y-8 text-neutral-300 lg:space-y-8">
             <ul className="text-white">
-              <li>+31 10 3220583</li>
-              <li>info@ozadelektrotechniek.nl</li>
+              <li>{company.phone}</li>
+              <li>{company.email}</li>
             </ul>
             <ul>
               <li>
-                <b>KvK:</b> 94848181
+                <b>KvK:</b> {company.kvk}
               </li>
               <li>
-                <b>BTW:</b> NL866912459B01
+                <b>BTW:</b> {company.btw}
               </li>
             </ul>
             <ul className="flex gap-4">
-              {socialLinks.map(({ icon: Icon, href }) => (
-                <li key={href}>
-                  <Link href={href}>
-                    <Icon className="size-7 transition-colors hover:text-white 2xl:size-8" />
-                  </Link>
-                </li>
-              ))}
+              {socialLinks.map(({ network, href }) => {
+                const Icon = socialIcons[network];
+                return (
+                  <li key={href}>
+                    <Link href={href}>
+                      <Icon className="size-7 transition-colors hover:text-white 2xl:size-8" />
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
           <div className="grid grid-cols-2 gap-12 text-sm font-medium text-neutral-300 md:grid-cols-3 2xl:text-base">
-            <ul className="space-y-2">
-              <p className="mb-4 font-bold text-white">Diensten</p>
-              {servicesLinks.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="transition-colors hover:text-white"
-                  >
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="space-y-2">
-              <p className="mb-4 font-bold text-white">Projecten</p>
-              {projectsLinks.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="transition-colors hover:text-white"
-                  >
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="space-y-2">
-              <p className="mb-4 font-bold text-white">Özad Elektrotechniek</p>
-              {companyLinks.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="transition-colors hover:text-white"
-                  >
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {footerColumns.map((column) => (
+              <ul key={column.heading} className="space-y-2">
+                <p className="mb-4 font-bold text-white">{column.heading}</p>
+                {column.links.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="transition-colors hover:text-white"
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ))}
           </div>
         </div>
         <div className="mt-24 items-center justify-between space-y-8 text-white md:mt-24 md:mb-12 md:flex md:space-y-0 2xl:mt-48">
@@ -115,10 +78,10 @@ export default function Footer() {
             </Link>
           </div>
           <ul className="flex items-center gap-4 grayscale">
-            {certificateLogos.map((item) => (
+            {certificates.map((item) => (
               <li key={item.alt}>
                 <Image
-                  src={item.Image}
+                  src={item.src}
                   width={100}
                   height={100}
                   alt={item.alt}
@@ -130,9 +93,11 @@ export default function Footer() {
           </ul>
         </div>
         <div className="mt-8 items-center justify-between space-y-4 border-t border-neutral-800 py-10 text-xs text-neutral-400 md:flex md:space-y-0 2xl:text-sm">
-          <p>©{new Date().getFullYear()} Özad Elektrotechniek B.V.</p>
+          <p>
+            ©{new Date().getFullYear()} {company.legalName}
+          </p>
           <ul className="flex gap-6">
-            {legacyLinks.map((item) => (
+            {legalLinks.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

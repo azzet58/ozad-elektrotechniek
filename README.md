@@ -25,6 +25,31 @@ Production client site for Özad Elektrotechniek - an electrician company.
 - SEO optimized
 - 90+ PageSpeed score on mobile and desktop
 
+## Updating content
+
+Most content lives in two files in `content/`. Edit, then check with `npm run dev`.
+
+**Company details and links: `content/site.ts`**
+
+- `company`: name, phone, email, WhatsApp link, KvK, BTW. Used in the footer, the vacancies page and the legal pages. `phone` is what visitors see; `phoneLink` is the same number without spaces, used for call links.
+- `navLinks`: the main menu.
+- `footerColumns`, `legalLinks`: footer links.
+- `socialLinks`: footer icons (`linkedin`, `whatsapp` or `instagram`).
+- `certificates`: footer logos.
+
+**Projects: `content/projects.ts`**
+
+- Each project is one entry in `projects`, shown in that order. To add one, copy an entry and change it. Only `title`, `slug` and `image` are required.
+- `slug` is the page address: `slug: "hat"` gives `/projecten/hat`. Do not change the slug of a published project; that breaks links and search results.
+- Put photos in `public/images/projects/` and refer to them as `/images/projects/<file>.webp`.
+- `featured: true` puts a project in the featured block on the home page. Give it to one project only.
+
+**Page titles**: each page sets only its own name (`title: "Contact"`); `app/layout.tsx` adds " | Özad Elektrotechniek". Pages without a title, such as the home page, use the default title from `app/layout.tsx`.
+
+**Other text** is still in the page and section files (`app/`, `components/sections/`).
+
+After a content change the visual tests show the difference; approve it as described under Testing.
+
 ## Testing
 
 Playwright checks a local production build against approved baselines committed in `tests/__snapshots__/`.

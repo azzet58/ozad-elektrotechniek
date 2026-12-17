@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { projects } from "@/data/projects";
+import { projectPath, projects } from "@/content/projects";
 import { Badge } from "@/components/ui/badge";
 import {
   Breadcrumb,
@@ -54,9 +54,9 @@ export default function ProjectsList() {
         </FadeIn>
         <div className="flex flex-col gap-4 overflow-hidden lg:gap-8 2xl:gap-12">
           {visibleProjects.map((project, index) => (
-            <FadeIn key={project.href}>
+            <FadeIn key={project.slug}>
               <article>
-                <Link href={project.href} className="group">
+                <Link href={projectPath(project)} className="group">
                   <div className="relative w-full overflow-hidden rounded-md">
                     <div className="relative aspect-[4/4] md:aspect-[16/9] lg:aspect-[21/9] 2xl:aspect-[16/9]">
                       <Image
@@ -92,10 +92,10 @@ export default function ProjectsList() {
                             <span className="font-semibold">Woningen</span>
                           </li>
                         )}
-                        {project.appartments && (
+                        {project.apartments && (
                           <li className="text-sm whitespace-nowrap text-neutral-400 md:text-base lg:text-xl 2xl:text-3xl">
                             <span className="font-bold">
-                              {project.appartments}
+                              {project.apartments}
                             </span>{" "}
                             <span className="font-semibold">Appartementen</span>
                           </li>

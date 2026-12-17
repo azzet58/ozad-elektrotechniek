@@ -9,8 +9,10 @@ import {
 } from "@/components/ui/breadcrumb";
 import { FadeIn } from "@/components/animations/fade-in";
 import { Metadata } from "next";
+import { company } from "@/content/site";
 
 export const metadata: Metadata = {
+  title: "Privacyverklaring",
   robots: {
     index: false,
   },
@@ -47,17 +49,17 @@ export default function PrivacyPolicy() {
                 <li>
                   <Link
                     className="text-blue-600 transition-colors hover:text-black"
-                    href="mailto:info@ozadelektrotechniek.nl"
+                    href={`mailto:${company.email}`}
                   >
-                    info@ozadelektrotechniek.nl
+                    {company.email}
                   </Link>
                 </li>
                 <li>
                   <Link
                     className="text-blue-600 transition-colors hover:text-black"
-                    href="tel:+31103220583"
+                    href={`tel:${company.phoneLink}`}
                   >
-                    +31 10 3220583
+                    {company.phone}
                   </Link>
                 </li>
               </ul>
@@ -100,9 +102,9 @@ export default function PrivacyPolicy() {
                 minderjarige, neem dan contact met ons op via{" "}
                 <Link
                   className="text-blue-600 transition-colors hover:text-black"
-                  href="mailto:info@ozadelektrotechniek.nl"
+                  href={`mailto:${company.email}`}
                 >
-                  info@ozadelektrotechniek.nl
+                  {company.email}
                 </Link>
                 , dan verwijderen wij deze informatie.
               </p>
@@ -202,9 +204,9 @@ export default function PrivacyPolicy() {
                 persoonsgegevens sturen naar{" "}
                 <Link
                   className="text-blue-600 transition-colors hover:text-black"
-                  href="mailto:info@ozadelektrotechniek.nl"
+                  href={`mailto:${company.email}`}
                 >
-                  info@ozadelektrotechniek.nl
+                  {company.email}
                 </Link>
                 .
               </p>
@@ -250,9 +252,9 @@ export default function PrivacyPolicy() {
                 of via{" "}
                 <Link
                   className="text-blue-600 transition-colors hover:text-black"
-                  href="mailto:info@ozadelektrotechniek.nl"
+                  href={`mailto:${company.email}`}
                 >
-                  info@ozadelektrotechniek.nl
+                  {company.email}
                 </Link>
               </p>
             </section>
