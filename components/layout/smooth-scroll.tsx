@@ -2,9 +2,14 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { useLenis } from "lenis/react";
+import { ReactLenis, useLenis } from "lenis/react";
 
-export default function LenisScrollToTop() {
+// Lenis smooth scrolling. Re-exported from a client file so the server root
+// layout can render it.
+export { ReactLenis };
+
+/** Jumps to the top of the page after each navigation. */
+export function ScrollToTop() {
   const pathname = usePathname();
   const lenis = useLenis();
 

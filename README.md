@@ -85,7 +85,7 @@ Production smoke test (URLs, overflow, errors; no screenshots):
 npm run test:visual:live
 ```
 
-Other checks: `npm run typecheck`, `npm run lint`, `npm run format:check`. Lint and format report existing issues in older files; these are fixed during the refactor.
+Other checks, also run in CI: `npm run typecheck`, `npm run lint`, `npm run format:check` (fix with `npm run format`).
 
 Notes:
 

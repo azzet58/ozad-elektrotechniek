@@ -1,6 +1,6 @@
 import { getProject } from "@/content/projects";
 import { notFound } from "next/navigation";
-import ProjectClient from "./project-client";
+import ProjectDetails from "./project-details";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -32,5 +32,5 @@ export default async function Project({
     notFound();
   }
 
-  return <ProjectClient project={project} />;
+  return <ProjectDetails project={project} />;
 }

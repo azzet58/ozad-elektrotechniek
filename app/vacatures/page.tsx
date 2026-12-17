@@ -2,14 +2,8 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { FaWhatsapp, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { Container } from "@/components/layout/container";
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
 import { FadeIn } from "@/components/animations/fade-in";
 import type { Metadata } from "next";
 import { company } from "@/content/site";
@@ -23,18 +17,8 @@ export const metadata: Metadata = {
 export default function Services() {
   return (
     <div data-nav-theme="light" className="py-24 lg:py-36">
-      <div className="mx-auto max-w-[1700px] px-4 md:px-8">
-        <Breadcrumb className="mb-4 lg:mb-6">
-          <BreadcrumbList className="text-xs md:text-sm 2xl:text-base">
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Vacatures</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+      <Container>
+        <PageBreadcrumb current="Vacatures" />
         <FadeIn>
           <h1 className="font-heading mb-12 text-4xl md:text-5xl 2xl:mb-36 2xl:text-7xl">
             Sluit je aan bij de Özad familie
@@ -84,7 +68,7 @@ export default function Services() {
             </div>
           </div>
         </FadeIn>
-      </div>
+      </Container>
     </div>
   );
 }

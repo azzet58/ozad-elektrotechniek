@@ -2,21 +2,30 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { Button } from "../ui/button";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FadeIn } from "@/components/animations/fade-in";
 import { navLinks } from "@/content/site";
+import { Container } from "@/components/layout/container";
+
+function isActiveLink(pathname: string, href: string) {
+  return pathname === href || (pathname.startsWith(href) && href !== "/");
+}
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isDark, setIsDark] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
+  // Close the mobile menu after navigating. Done during render, as React
+  // recommends for resetting state when a value changes, not in an effect.
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (pathname !== menuPathname) {
+    setMenuPathname(pathname);
     setMobileOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -58,7 +67,7 @@ export default function Navbar() {
   return (
     <>
       <nav className="absolute top-0 z-50 h-24 w-full">
-        <div className="mx-auto h-full max-w-[1700px] px-4 md:px-8">
+        <Container className="h-full">
           <div className="flex h-full items-center justify-between">
             <Link href="/">
               <Image
@@ -76,9 +85,7 @@ export default function Navbar() {
             </Link>
             <ul className="flex hidden items-center gap-6 font-medium md:flex 2xl:gap-8 2xl:text-xl">
               {navLinks.map((item) => {
-                const isActive =
-                  pathname === item.href ||
-                  (pathname.startsWith(item.href) && item.href !== "/");
+                const isActive = isActiveLink(pathname, item.href);
                 return (
                   <li key={item.href}>
                     {item.isButton ? (
@@ -100,7 +107,6 @@ export default function Navbar() {
                         }`}
                       >
                         {item.title}
-                        {item.hasDropdown && <ChevronDown />}
                       </Link>
                     )}
                   </li>
@@ -124,14 +130,12 @@ export default function Navbar() {
               )}
             </button>
           </div>
-        </div>
+        </Container>
       </nav>
       {mobileOpen && (
         <div className="font-heading fixed inset-0 z-40 flex flex-col justify-center gap-6 bg-black px-6 md:hidden">
           {navLinks.map((item) => {
-            const isActive =
-              pathname === item.href ||
-              (pathname.startsWith(item.href) && item.href !== "/");
+            const isActive = isActiveLink(pathname, item.href);
             return (
               <div key={item.href}>
                 {item.isButton ? (
@@ -154,7 +158,6 @@ export default function Navbar() {
                       }`}
                     >
                       {item.title}
-                      {item.hasDropdown && <ChevronDown />}
                     </Link>
                   </FadeIn>
                 )}

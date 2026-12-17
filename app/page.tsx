@@ -1,8 +1,8 @@
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import FeaturedProject from "@/components/sections/FeaturedProject";
-import Projects from "@/components/sections/Projects";
-import Services from "@/components/sections/Careers";
+import Hero from "@/components/sections/hero";
+import About from "@/components/sections/about";
+import FeaturedProject from "@/components/sections/featured-project";
+import ProjectsCarousel from "@/components/sections/projects-carousel";
+import Careers from "@/components/sections/careers";
 import { FadeIn } from "@/components/animations/fade-in";
 
 // Title and description: the site defaults in app/layout.tsx.
@@ -14,9 +14,9 @@ export default function Home() {
       <About />
       <FadeIn>
         <FeaturedProject />
-        <Projects />
+        <ProjectsCarousel />
       </FadeIn>
-      <Services />
+      <Careers />
     </>
   );
 }

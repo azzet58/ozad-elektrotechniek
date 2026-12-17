@@ -1,10 +1,9 @@
 import "./globals.css";
 import localFont from "next/font/local";
-import { ReactLenis } from "@/utils/lenis";
+import { ReactLenis, ScrollToTop } from "@/components/layout/smooth-scroll";
 import "lenis/dist/lenis.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import LenisScrollToTop from "@/utils/lenis-scroll-to-top";
+import Navbar from "@/components/layout/navbar";
+import Footer from "@/components/layout/footer";
 import { FadeIn } from "@/components/animations/fade-in";
 import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -69,7 +68,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <ReactLenis root>
-        <LenisScrollToTop />
+        <ScrollToTop />
         <Analytics />
         <SpeedInsights />
         <body className={`flex min-h-screen flex-col font-sans antialiased`}>

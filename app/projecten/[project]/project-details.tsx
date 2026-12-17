@@ -1,36 +1,19 @@
 import type { Project } from "@/content/projects";
 import { Badge } from "@/components/ui/badge";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { Container } from "@/components/layout/container";
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
 import { FadeIn } from "@/components/animations/fade-in";
 import { TypingText } from "@/components/animations/typing-text";
 import { ParallaxImage } from "@/components/animations/parallax-image";
 
-export default function ProjectClient({ project }: { project: Project }) {
+export default function ProjectDetails({ project }: { project: Project }) {
   return (
     <div data-nav-theme="light" className="py-24 lg:py-36">
-      <div className="mx-auto max-w-[1700px] px-4 md:px-8">
-        <Breadcrumb className="mb-4 lg:mb-6">
-          <BreadcrumbList className="text-xs md:text-sm 2xl:text-base">
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/projecten">Projecten</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{project.title}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+      <Container>
+        <PageBreadcrumb
+          current={project.title}
+          parents={[{ title: "Projecten", href: "/projecten" }]}
+        />
         <FadeIn>
           <h1 className="font-heading mb-12 text-4xl text-black md:text-5xl 2xl:mb-24 2xl:text-7xl">
             {project.title}
@@ -164,7 +147,7 @@ export default function ProjectClient({ project }: { project: Project }) {
             </div>
           )}
         </FadeIn>
-      </div>
+      </Container>
     </div>
   );
 }

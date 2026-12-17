@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { cn } from "@/lib/utils";
 
 export function HeroTitle({
   children,
@@ -27,7 +28,7 @@ export function HeroTitle({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       style={{ opacity, y }}
-      className={`will-change-transform ${className}`}
+      className={cn("will-change-transform", className)}
     >
       {children}
     </motion.div>

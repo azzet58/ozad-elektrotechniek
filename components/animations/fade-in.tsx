@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { cn } from "@/lib/utils";
 
 export function FadeIn({
   children,
@@ -21,7 +22,7 @@ export function FadeIn({
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{ duration: 0.6, ease: "easeOut", delay }}
-      className={`will-change-transform ${className}`}
+      className={cn("will-change-transform", className)}
     >
       {children}
     </motion.div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FaLinkedin, FaWhatsapp, FaInstagram } from "react-icons/fa";
 import Image from "next/image";
+import { Container } from "@/components/layout/container";
 import {
   certificates,
   company,
@@ -18,7 +19,7 @@ const socialIcons = {
 export default function Footer() {
   return (
     <div className="bg-neutral-900 pt-24 2xl:pt-48">
-      <div className="mx-auto max-w-[1700px] px-4 md:px-8">
+      <Container>
         <div className="justify-between gap-12 space-y-12 text-sm font-medium lg:flex 2xl:text-base">
           <div className="space-y-8 text-neutral-300 lg:space-y-8">
             <ul className="text-white">
@@ -109,7 +110,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-      </div>
+      </Container>
     </div>
   );
 }

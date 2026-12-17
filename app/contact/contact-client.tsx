@@ -4,14 +4,8 @@ import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { Container } from "@/components/layout/container";
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
 import { FadeIn } from "@/components/animations/fade-in";
 import { useActionState, useEffect, useRef } from "react";
 import { sendContactForm } from "@/app/actions/contact";
@@ -29,18 +23,8 @@ export default function Contact() {
 
   return (
     <div data-nav-theme="light" className="pt-24 lg:pt-36">
-      <div className="mx-auto max-w-[1700px] px-4 md:px-8">
-        <Breadcrumb className="mb-4 lg:mb-6">
-          <BreadcrumbList className="text-xs md:text-sm 2xl:text-base">
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Contact</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+      <Container>
+        <PageBreadcrumb current="Contact" />
         <FadeIn>
           <h1 className="font-heading mb-12 text-4xl md:text-5xl 2xl:mb-24 2xl:text-7xl">
             Neem contact op
@@ -129,7 +113,7 @@ export default function Contact() {
             </FieldSet>
           </form>
         </FadeIn>
-      </div>
+      </Container>
       <FadeIn>
         <div>
           <iframe

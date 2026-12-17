@@ -19,13 +19,12 @@ export const company = {
 export type NavLink = {
   title: string;
   href: string;
-  hasDropdown?: boolean;
   isButton?: boolean;
 };
 
 /** Main menu, desktop and mobile. `isButton` shows the link as a button. */
 export const navLinks: NavLink[] = [
-  { title: "Vacatures", href: "/vacatures", hasDropdown: false },
+  { title: "Vacatures", href: "/vacatures" },
   { title: "Projecten", href: "/projecten" },
   { title: "Over ons", href: "/over-ons" },
   { title: "Neem contact op", href: "/contact", isButton: true },

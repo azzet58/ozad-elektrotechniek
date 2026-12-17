@@ -1,8 +1,10 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { useIsDesktop } from "@/lib/use-is-desktop";
 
 export function ParallaxImage({
   src,
@@ -25,13 +27,7 @@ export function ParallaxImage({
   priority?: boolean;
 }) {
   const sectionRef = useRef(null);
-  const [isDesktop, setIsDesktop] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setIsDesktop(window.innerWidth >= 1024);
-    setMounted(true);
-  }, []);
+  const isDesktop = useIsDesktop();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -41,14 +37,17 @@ export function ParallaxImage({
   const y = useTransform(
     scrollYProgress,
     [0, 1],
-    mounted && isDesktop ? [from, to] : ["0%", "0%"],
+    isDesktop ? [from, to] : ["0%", "0%"],
   );
 
   return (
-    <div ref={sectionRef} className={`overflow-hidden ${className}`}>
+    <div ref={sectionRef} className={cn("overflow-hidden", className)}>
       <motion.div
         style={{ y }}
-        className={`absolute inset-0 will-change-transform ${isDesktop ? "h-[140%]" : "h-full"}`}
+        className={cn(
+          "absolute inset-0 will-change-transform",
+          isDesktop ? "h-[140%]" : "h-full",
+        )}
       >
         <Image
           src={src}

@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { cn } from "@/lib/utils";
 
 export function TypingText({
   text,
@@ -18,7 +19,7 @@ export function TypingText({
   const inView = useInView(ref, { once: true });
 
   return (
-    <span ref={ref} className={`will-change-transform ${className}`}>
+    <span ref={ref} className={cn("will-change-transform", className)}>
       {text.split("").map((char, index) => (
         <motion.span
           key={index}

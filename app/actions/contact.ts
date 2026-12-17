@@ -40,7 +40,7 @@ export async function sendContactForm(
     });
 
     return { success: true, message: "Uw bericht is verzonden!" };
-  } catch (error) {
+  } catch {
     return {
       success: false,
       message: "Er is iets misgegaan. Probeer het opnieuw.",

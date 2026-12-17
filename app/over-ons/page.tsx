@@ -1,11 +1,5 @@
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { Container } from "@/components/layout/container";
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
 import { FadeIn } from "@/components/animations/fade-in";
 import { TypingText } from "@/components/animations/typing-text";
 import { ParallaxImage } from "@/components/animations/parallax-image";
@@ -20,20 +14,8 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <div data-nav-theme="dark" className="bg-black py-24 lg:py-36">
-      <div className="mx-auto max-w-[1700px] px-4 md:px-8">
-        <Breadcrumb className="mb-4 lg:mb-6">
-          <BreadcrumbList className="text-xs md:text-sm 2xl:text-base">
-            <BreadcrumbItem>
-              <BreadcrumbLink className="hover:text-white" href="/">
-                Home
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage className="text-white">Over ons</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+      <Container>
+        <PageBreadcrumb current="Over ons" dark />
         <FadeIn>
           <h1 className="font-heading mb-12 text-4xl text-white md:mb-24 md:text-5xl 2xl:mb-36 2xl:text-7xl">
             Maak kennis met Özad Elektrotechniek
@@ -111,7 +93,7 @@ export default function About() {
             </div>
           </div>
         </FadeIn>
-      </div>
+      </Container>
     </div>
   );
 }

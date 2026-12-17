@@ -1,14 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { Container } from "@/components/layout/container";
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
 import { usePathname } from "next/navigation";
 import { FadeIn } from "@/components/animations/fade-in";
 
@@ -16,18 +10,8 @@ export default function NotFound() {
   const pathname = usePathname();
   return (
     <div data-nav-theme="light" className="py-24 lg:py-36">
-      <div className="mx-auto max-w-[1700px] px-4 md:px-8">
-        <Breadcrumb className="mb-4 lg:mb-6">
-          <BreadcrumbList className="text-xs md:text-sm 2xl:text-base">
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{pathname.slice(1)}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+      <Container>
+        <PageBreadcrumb current={pathname.slice(1)} />
         <FadeIn>
           <h1 className="font-heading mb-12 text-4xl md:mb-24 md:text-5xl 2xl:mb-36 2xl:text-7xl">
             Pagina niet gevonden
@@ -57,7 +41,7 @@ export default function NotFound() {
             </ul>
           </div>
         </FadeIn>
-      </div>
+      </Container>
     </div>
   );
 }
