@@ -42,13 +42,17 @@ What is checked:
 - No horizontal scrolling at 9 widths (320–2560px).
 - Normal rendering: images and fonts load, no console errors or failed requests.
 
-Approving an intended change (content edit, responsive fix):
+Screenshots depend on the browser and system fonts, so baselines are made and checked in the official Playwright image, which CI also uses. With Docker installed, on any OS:
 
 ```bash
-npm run test:visual:update -- --grep "contact"   # only the pages you changed
+docker run --rm --ipc=host -v "$PWD":/work -v /work/node_modules -v /work/.next -w /work \
+  mcr.microsoft.com/playwright:v1.63.0-noble \
+  bash -c "npm ci && npm run build && npm run test:visual"
 ```
 
-Commit the updated `.png` and `.txt` files with the change. Reviewers see them as image and text diffs in the pull request. Anything not approved this way fails CI.
+Running `npm run test:visual` directly also works, but screenshots may differ slightly from the baselines outside that image.
+
+Approving an intended change (content edit, responsive fix): run the same command with `npm run test:visual:update -- --grep "contact"` (only the pages you changed) as the last step. Commit the updated `.png` and `.txt` files with the change. Reviewers see them as image and text diffs in the pull request. Anything not approved this way fails CI. If CI fails on screenshots, the `playwright-report` artifact of the run shows expected, actual and diff images.
 
 Production smoke test (URLs, overflow, errors; no screenshots):
 
@@ -61,4 +65,4 @@ Other checks: `npm run typecheck`, `npm run lint`, `npm run format:check`. Lint 
 Notes:
 
 - Screenshots disable `will-change` (`tests/screenshot.css`) so text renders the same on every run.
-- Baselines were made on Linux (Ubuntu 24.04, Chromium from Playwright 1.63). Other systems render text slightly differently, so compare on Linux or in CI.
+- When upgrading `@playwright/test`, change the image version in `.github/workflows/ci.yml` and in the command above, and regenerate the baselines.

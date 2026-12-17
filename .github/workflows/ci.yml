@@ -13,6 +13,11 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    # Same image (browser, fonts, system libraries) that the baselines were
+    # made in; see README "Testing". Keep the version equal to @playwright/test.
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -35,9 +40,6 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
-
-      - name: Install browser
-        run: npx playwright install --with-deps chromium
 
       - name: Visual, content and layout checks
         run: npm run test:visual

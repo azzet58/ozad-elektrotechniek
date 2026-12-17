@@ -84,7 +84,11 @@ function collectProblems(page: Page, baseURL: string) {
   });
   page.on("requestfailed", (request) => {
     const url = request.url();
-    if (ours(url) && !url.endsWith(".mp4")) {
+    // Next.js cancels link prefetches (?_rsc=) when the page navigates away.
+    const cancelledPrefetch =
+      url.includes("_rsc=") &&
+      request.failure()?.errorText === "net::ERR_ABORTED";
+    if (ours(url) && !url.endsWith(".mp4") && !cancelledPrefetch) {
       problems.push(`failed: ${url} (${request.failure()?.errorText})`);
     }
   });
