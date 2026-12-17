@@ -59,10 +59,19 @@ export const legalLinks = [
 export const socialLinks = [
   {
     network: "linkedin",
+    label: "Özad Elektrotechniek op LinkedIn",
     href: "https://linkedin.com/in/abdullah-aydemir-00a13a205/",
   },
-  { network: "whatsapp", href: company.whatsapp },
-  { network: "instagram", href: "https://instagram.com/ozadelektro" },
+  {
+    network: "whatsapp",
+    label: "Stuur ons een WhatsApp-bericht",
+    href: company.whatsapp,
+  },
+  {
+    network: "instagram",
+    label: "Özad Elektrotechniek op Instagram",
+    href: "https://instagram.com/ozadelektro",
+  },
 ] as const;
 
 /** Certificate logos in the footer (files in public/images/logos/). */

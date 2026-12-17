@@ -43,8 +43,10 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-anton);
+  /* Extended Latin first: its unicode-range only covers characters the
+     Latin file lacks. It must come before the Arial fallback in --font-inter. */
+  --font-sans: var(--font-inter-ext), var(--font-inter);
+  --font-heading: var(--font-anton-ext), var(--font-anton);
   --breakpoint-sm: 425px;
 }
 

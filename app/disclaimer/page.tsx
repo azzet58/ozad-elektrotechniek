@@ -3,10 +3,11 @@ import { Container } from "@/components/layout/container";
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
 import { FadeIn } from "@/components/animations/fade-in";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { company } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Disclaimer",
+  ...pageMetadata({ title: "Disclaimer", path: "/disclaimer" }),
   robots: {
     index: false,
   },

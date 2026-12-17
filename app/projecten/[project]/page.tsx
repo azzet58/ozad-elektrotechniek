@@ -1,7 +1,15 @@
-import { getProject } from "@/content/projects";
+import { getProject, projectPath, projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import ProjectDetails from "./project-details";
 import type { Metadata } from "next";
+
+// Every project page is built ahead of time; other slugs return the 404 page.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map((project) => ({ project: project.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -13,12 +21,14 @@ export async function generateMetadata({
 
   if (!project) return {};
 
-  return {
+  return pageMetadata({
     title: project.title,
     description:
       project.description ??
       `Bekijk het project ${project.title} van Özad Elektrotechniek B.V.`,
-  };
+    path: projectPath(project),
+    image: project.image,
+  });
 }
 
 export default async function Project({

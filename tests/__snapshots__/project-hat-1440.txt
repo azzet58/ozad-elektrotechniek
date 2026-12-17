@@ -30,9 +30,9 @@ Over ons -> /over-ons
 Neem contact op -> /contact
 Home -> /
 Projecten -> /projecten
-(no text) -> https://linkedin.com/in/abdullah-aydemir-00a13a205/
-(no text) -> https://api.whatsapp.com/send?phone=31103220583
-(no text) -> https://instagram.com/ozadelektro
+Özad Elektrotechniek op LinkedIn -> https://linkedin.com/in/abdullah-aydemir-00a13a205/
+Stuur ons een WhatsApp-bericht -> https://api.whatsapp.com/send?phone=31103220583
+Özad Elektrotechniek op Instagram -> https://instagram.com/ozadelektro
 Alle vacatures -> /vacatures
 Alle projecten -> /projecten
 Over ons -> /over-ons

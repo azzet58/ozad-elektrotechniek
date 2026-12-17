@@ -44,7 +44,9 @@ Most content lives in two files in `content/`. Edit, then check with `npm run de
 - Put photos in `public/images/projects/` and refer to them as `/images/projects/<file>.webp`.
 - `featured: true` puts a project in the featured block on the home page. Give it to one project only.
 
-**Page titles**: each page sets only its own name (`title: "Contact"`); `app/layout.tsx` adds " | Özad Elektrotechniek". Pages without a title, such as the home page, use the default title from `app/layout.tsx`.
+**Page titles and descriptions**: each page calls `pageMetadata({ title, description, path })` from `lib/metadata.ts`, which also sets the canonical URL and the title, description and image shown when the page is shared. `app/layout.tsx` adds " | Özad Elektrotechniek" to the title. Pages without a title, such as the home page, use the defaults in `app/layout.tsx`.
+
+**Sitemap**: `app/sitemap.ts` lists the main pages and every project automatically. Add a new top-level page there.
 
 **Other text** is still in the page and section files (`app/`, `components/sections/`).
 
@@ -66,6 +68,7 @@ What is checked:
 - Every URL returns 200, unknown pages return 404, internal links work.
 - No horizontal scrolling at 9 widths (320–2560px).
 - Normal rendering: images and fonts load, no console errors or failed requests.
+- Contact form: success, a Resend error, and server-side validation. Tests use a local mock of the Resend API (`tests/contact.spec.ts`), so no real email is sent.
 
 Screenshots depend on the browser and system fonts, so baselines are made and checked in the official Playwright image, which CI also uses. With Docker installed, on any OS:
 
@@ -89,5 +92,7 @@ Other checks, also run in CI: `npm run typecheck`, `npm run lint`, `npm run form
 
 Notes:
 
+- The contact form needs `RESEND_API_KEY` in the environment (set in Vercel). Without it, the form shows an error and the server logs `[contact] Not sent: RESEND_API_KEY is not set.`
+- Fonts (Inter, Anton) are self-hosted in `app/fonts/` with their licences (SIL Open Font License). The Latin Extended files load only on pages that use such characters (e.g. Turkish ş, ğ, İ).
 - Screenshots disable `will-change` (`tests/screenshot.css`) so text renders the same on every run.
 - When upgrading `@playwright/test`, change the image version in `.github/workflows/ci.yml` and in the command above, and regenerate the baselines.

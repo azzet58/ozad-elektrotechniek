@@ -25,13 +25,15 @@ export default function Careers() {
               </h2>
             </FadeIn>
             <FadeIn>
-              <Button className="cursor-pointer rounded-full bg-white p-4 text-xs font-bold text-black hover:bg-neutral-100 md:text-sm 2xl:p-6 2xl:text-lg">
-                <Link
-                  href="/vacatures"
-                  className="flex items-center gap-1 lg:gap-2"
-                >
-                  Bekijk onze vacatures{" "}
-                  <ArrowRight className="size-3 md:size-4" />
+              <Button
+                asChild
+                className="cursor-pointer rounded-full bg-white p-4 text-xs font-bold text-black hover:bg-neutral-100 md:text-sm 2xl:p-6 2xl:text-lg"
+              >
+                <Link href="/vacatures">
+                  <span className="flex items-center gap-1 lg:gap-2">
+                    Bekijk onze vacatures{" "}
+                    <ArrowRight className="size-3 md:size-4" />
+                  </span>
                 </Link>
               </Button>
             </FadeIn>

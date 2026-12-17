@@ -139,10 +139,6 @@ test.describe("Normal rendering", () => {
   }
 
   test("404 page hydrates without errors", async ({ page, baseURL }) => {
-    // KNOWN BUG (also on live): app/not-found.tsx renders usePathname() in the
-    // breadcrumb; the prerendered path differs from the browser path, causing
-    // React hydration error #418. Fixed in Phase 3; remove test.fail() then.
-    test.fail();
     await blockNoise(page);
     const problems = collectProblems(page, baseURL!);
     await page.goto(NOT_FOUND_ROUTE, { waitUntil: "networkidle" });

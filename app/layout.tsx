@@ -1,5 +1,5 @@
 import "./globals.css";
-import localFont from "next/font/local";
+import { anton, antonExt, inter, interExt } from "./fonts";
 import { ReactLenis, ScrollToTop } from "@/components/layout/smooth-scroll";
 import "lenis/dist/lenis.css";
 import Navbar from "@/components/layout/navbar";
@@ -9,8 +9,10 @@ import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { company } from "@/content/site";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(company.url),
   // Pages set only their own name, e.g. "Contact" -> "Contact | Özad
   // Elektrotechniek". Pages without a title (home, 404) use the default.
   title: {
@@ -28,35 +30,16 @@ export const metadata: Metadata = {
     "Özad Elektrotechniek",
   ],
   openGraph: {
+    ...sharedOpenGraph,
     title: "Özad Elektrotechniek | Elektro-installatiebedrijf Rotterdam",
     description:
       "Gespecialiseerd in nieuwbouw, utiliteitsbouw, renovatie en brandveiligheid.",
     url: company.url,
-    siteName: company.name,
-    locale: "nl_NL",
-    type: "website",
   },
   verification: {
     google: "Hs0qGhdu36_bT7qCrFB75NnYhPWvxPXfn5iCbKRLGHQ",
   },
 };
-
-// Self-hosted copies of the Google Fonts files production served in Dec 2026
-// (Latin subset, which covers all site text), so builds do not depend on
-// Google Fonts and typography cannot change unexpectedly.
-const inter = localFont({
-  src: "./fonts/inter-latin.woff2",
-  weight: "100 900",
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const anton = localFont({
-  src: "./fonts/anton-latin.woff2",
-  weight: "400",
-  variable: "--font-anton",
-  display: "swap",
-});
 
 export default function RootLayout({
   children,
@@ -64,14 +47,12 @@ export default function RootLayout({
   return (
     <html
       lang="nl"
-      className={`${inter.variable} ${anton.variable}`}
+      className={`${inter.variable} ${interExt.variable} ${anton.variable} ${antonExt.variable}`}
       suppressHydrationWarning
     >
-      <ReactLenis root>
-        <ScrollToTop />
-        <Analytics />
-        <SpeedInsights />
-        <body className={`flex min-h-screen flex-col font-sans antialiased`}>
+      <body className="flex min-h-screen flex-col font-sans antialiased">
+        <ReactLenis root>
+          <ScrollToTop />
           <header>
             <Navbar />
           </header>
@@ -81,8 +62,10 @@ export default function RootLayout({
               <Footer />
             </FadeIn>
           </footer>
-        </body>
-      </ReactLenis>
+        </ReactLenis>
+        <Analytics />
+        <SpeedInsights />
+      </body>
     </html>
   );
 }

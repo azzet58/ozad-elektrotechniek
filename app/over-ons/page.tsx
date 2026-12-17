@@ -4,12 +4,14 @@ import { FadeIn } from "@/components/animations/fade-in";
 import { TypingText } from "@/components/animations/typing-text";
 import { ParallaxImage } from "@/components/animations/parallax-image";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Over Ons",
   description:
     "Maak kennis met Özad Elektrotechniek B.V. Met jarenlange ervaring en meer dan 1000 woningen opgeleverd, leveren wij betrouwbare elektrotechnische oplossingen.",
-};
+  path: "/over-ons",
+});
 
 export default function About() {
   return (

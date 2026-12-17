@@ -61,9 +61,9 @@ Pettemer Duynen150 WoningenLinnengebouw -> /projecten/pettemer-duynen
 ODUM Merwede779 Appartementen147 Appartementen (E&W) -> /projecten/odum-merwede
 Lorentzhof60 Appartementen (alleen ruwbouw) -> /projecten/lorentzhof
 OpgeleverdNieuw KralingenRotterdam93 Woningen -> /projecten/nieuw-kralingen
-(no text) -> https://linkedin.com/in/abdullah-aydemir-00a13a205/
-(no text) -> https://api.whatsapp.com/send?phone=31103220583
-(no text) -> https://instagram.com/ozadelektro
+Özad Elektrotechniek op LinkedIn -> https://linkedin.com/in/abdullah-aydemir-00a13a205/
+Stuur ons een WhatsApp-bericht -> https://api.whatsapp.com/send?phone=31103220583
+Özad Elektrotechniek op Instagram -> https://instagram.com/ozadelektro
 Alle vacatures -> /vacatures
 Alle projecten -> /projecten
 Over ons -> /over-ons

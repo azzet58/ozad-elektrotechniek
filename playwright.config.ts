@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { RESEND_MOCK_PORT } from "./tests/site";
 
 /**
  * Visual regression, content and layout checks. See README.md, "Testing".
@@ -74,6 +75,12 @@ export default defineConfig({
     : {
         command: `npm run start -- -p ${LOCAL_PORT}`,
         url: LOCAL_URL,
+        // The contact form sends to a local mock of the Resend API
+        // (tests/contact.spec.ts), never to the real service.
+        env: {
+          RESEND_API_KEY: "re_test_key",
+          RESEND_BASE_URL: `http://localhost:${RESEND_MOCK_PORT}`,
+        },
         // Always start a fresh server: a reused one can serve a stale build.
         reuseExistingServer: false,
         timeout: 60_000,

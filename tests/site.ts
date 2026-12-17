@@ -112,3 +112,6 @@ export async function settle(page: Page) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(800);
 }
+
+/** Port of the Resend API mock used by tests/contact.spec.ts. */
+export const RESEND_MOCK_PORT = 3199;

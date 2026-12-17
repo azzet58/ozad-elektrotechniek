@@ -5,7 +5,8 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import { FadeIn } from "@/components/animations/fade-in";
 import { navLinks } from "@/content/site";
 import { Container } from "@/components/layout/container";
@@ -27,12 +28,33 @@ export default function Navbar() {
     setMobileOpen(false);
   }
 
+  const lenis = useLenis();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // While the mobile menu is open: no page scrolling (also not by Lenis
+  // smooth scrolling), the page behind it cannot be reached with Tab, and
+  // Escape closes it.
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!mobileOpen) return;
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
+    const behindMenu = document.querySelectorAll<HTMLElement>("main, footer");
+    behindMenu.forEach((element) => (element.inert = true));
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMobileOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener("keydown", closeOnEscape);
+
     return () => {
       document.body.style.overflow = "";
+      lenis?.start();
+      behindMenu.forEach((element) => (element.inert = false));
+      document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, lenis]);
 
   useEffect(() => {
     const checkNavTheme = () => {
@@ -114,6 +136,9 @@ export default function Navbar() {
               })}
             </ul>
             <button
+              ref={menuButtonRef}
+              type="button"
+              aria-controls="mobile-menu"
               className={
                 isDark || mobileOpen
                   ? "text-white md:hidden"
@@ -133,7 +158,10 @@ export default function Navbar() {
         </Container>
       </nav>
       {mobileOpen && (
-        <div className="font-heading fixed inset-0 z-40 flex flex-col justify-center gap-6 bg-black px-6 md:hidden">
+        <div
+          id="mobile-menu"
+          className="font-heading fixed inset-0 z-40 flex flex-col justify-center gap-6 bg-black px-6 md:hidden"
+        >
           {navLinks.map((item) => {
             const isActive = isActiveLink(pathname, item.href);
             return (

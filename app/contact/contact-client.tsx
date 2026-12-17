@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
 import { FadeIn } from "@/components/animations/fade-in";
-import { useActionState, useEffect, useRef } from "react";
+import { startTransition, useActionState, useEffect, useRef } from "react";
 import { sendContactForm } from "@/app/actions/contact";
 
 export default function Contact() {
@@ -36,7 +36,17 @@ export default function Contact() {
             </p>
           </div>
 
-          <form action={formAction} ref={formRef}>
+          {/* Submitted via onSubmit, not action={formAction}: React clears a
+              form after its action, so a visitor would lose their message
+              when sending fails. It is cleared only after a success. */}
+          <form
+            ref={formRef}
+            onSubmit={(event) => {
+              event.preventDefault();
+              const formData = new FormData(event.currentTarget);
+              startTransition(() => formAction(formData));
+            }}
+          >
             <input
               type="text"
               name="honeypot"
@@ -55,6 +65,9 @@ export default function Contact() {
                       id="name"
                       name="name"
                       type="text"
+                      autoComplete="name"
+                      required
+                      maxLength={100}
                       className="h-12 md:!text-base 2xl:h-16 2xl:!text-xl"
                     />
                   </Field>
@@ -66,6 +79,8 @@ export default function Contact() {
                       id="phone"
                       name="phone"
                       type="tel"
+                      autoComplete="tel"
+                      maxLength={30}
                       className="h-12 md:!text-base 2xl:h-16 2xl:!text-xl"
                     />
                   </Field>
@@ -78,6 +93,9 @@ export default function Contact() {
                     id="email"
                     name="email"
                     type="email"
+                    autoComplete="email"
+                    required
+                    maxLength={254}
                     className="h-12 md:!text-base 2xl:h-16 2xl:!text-xl"
                   />
                 </Field>
@@ -88,19 +106,19 @@ export default function Contact() {
                   <Textarea
                     id="message"
                     name="message"
+                    required
+                    maxLength={5000}
                     className="h-36 md:!text-base 2xl:h-64 2xl:!text-xl"
                   />
                 </Field>
 
-                {state && (
-                  <p
-                    className={
-                      state.success ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    {state.message}
-                  </p>
-                )}
+                <p
+                  role="status"
+                  className={state?.success ? "text-green-600" : "text-red-500"}
+                  hidden={!state}
+                >
+                  {state?.message}
+                </p>
 
                 <Button
                   type="submit"

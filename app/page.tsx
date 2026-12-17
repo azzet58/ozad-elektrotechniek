@@ -4,8 +4,12 @@ import FeaturedProject from "@/components/sections/featured-project";
 import ProjectsCarousel from "@/components/sections/projects-carousel";
 import Careers from "@/components/sections/careers";
 import { FadeIn } from "@/components/animations/fade-in";
+import type { Metadata } from "next";
 
-// Title and description: the site defaults in app/layout.tsx.
+// Title, description and sharing tags: the site defaults in app/layout.tsx.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

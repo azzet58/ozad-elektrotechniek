@@ -35,11 +35,11 @@ export default function Footer() {
               </li>
             </ul>
             <ul className="flex gap-4">
-              {socialLinks.map(({ network, href }) => {
+              {socialLinks.map(({ network, label, href }) => {
                 const Icon = socialIcons[network];
                 return (
                   <li key={href}>
-                    <Link href={href}>
+                    <Link href={href} aria-label={label}>
                       <Icon className="size-7 transition-colors hover:text-white 2xl:size-8" />
                     </Link>
                   </li>
