@@ -1,0 +1,9 @@
+/*
+ * Applied only while Playwright takes a screenshot, equally to live and
+ * local. Elements with will-change get their own GPU layer, where Chromium's
+ * text anti-aliasing varies slightly between runs; turning it off makes
+ * screenshots repeatable without changing layout.
+ */
+* {
+  will-change: auto !important;
+}
