@@ -1,9 +1,9 @@
 name: CI
 
-# Runs on pull requests only: the visual suite compares the PR build against
-# the live site, which only equals main once Vercel has deployed it.
+# Builds the site and compares it against the approved baselines committed in
+# tests/__snapshots__. Does not touch the live site or deploy anything.
 on:
-  pull_request:
+  push:
   workflow_dispatch:
 
 concurrency:
@@ -39,10 +39,7 @@ jobs:
       - name: Install browser
         run: npx playwright install --with-deps chromium
 
-      - name: Capture baseline from the live site
-        run: npm run test:visual:baseline
-
-      - name: Compare this build against live
+      - name: Visual, content and layout checks
         run: npm run test:visual
 
       - name: Upload report (screenshots and diffs)

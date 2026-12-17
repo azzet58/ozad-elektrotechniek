@@ -9,6 +9,9 @@ import {
   settle,
 } from "./site";
 
+// Everything in this file uses normal rendering: real fonts and photos,
+// no screenshot CSS. Only analytics and the hero video are left out.
+
 test.describe("URLs", () => {
   for (const path of [...STATIC_ROUTES, ...PROJECT_ROUTES]) {
     test(`${path} returns 200`, async ({ request }) => {
@@ -25,8 +28,8 @@ test.describe("URLs", () => {
   test("all internal links on the home page resolve", async ({
     page,
     request,
-  }, testInfo) => {
-    await blockNoise(page, testInfo);
+  }) => {
+    await blockNoise(page);
     await page.goto("/");
     const hrefs = await page.$$eval("a[href^='/']", (links) =>
       links.map((link) => link.getAttribute("href") as string),
@@ -40,9 +43,9 @@ test.describe("URLs", () => {
 
 test.describe("No horizontal overflow", () => {
   for (const viewport of VIEWPORTS) {
-    test(`${viewport.width}px`, async ({ page }, testInfo) => {
+    test(`${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
-      await blockNoise(page, testInfo);
+      await blockNoise(page);
       for (const { path } of VISUAL_PAGES) {
         await page.goto(path, { waitUntil: "networkidle" });
         const { scrollWidth, clientWidth } = await page.evaluate(() => ({
@@ -55,53 +58,88 @@ test.describe("No horizontal overflow", () => {
   }
 });
 
-function collectErrors(page: Page, baseURL: string) {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+/** Console errors, uncaught exceptions and failed requests on our origin. */
+function collectProblems(page: Page, baseURL: string) {
+  const problems: string[] = [];
+  const ours = (url: string) => url.startsWith(baseURL);
+  const expected404 = (url: string) => url.endsWith(NOT_FOUND_ROUTE);
+
+  page.on("pageerror", (error) => problems.push(error.message));
   page.on("console", (message) => {
-    // Only our own origin; the map iframe and blocked media are not ours.
     const url = message.location().url;
     if (
       message.type() === "error" &&
-      url.startsWith(baseURL) &&
+      ours(url) &&
       !url.endsWith(".mp4") &&
-      // The 404 page's own 404 response is expected.
-      !(url.includes(NOT_FOUND_ROUTE) && message.text().includes("404"))
+      !(expected404(url) && message.text().includes("404"))
     ) {
-      errors.push(`${url}: ${message.text()}`);
+      problems.push(`console: ${url}: ${message.text()}`);
     }
   });
-  return errors;
+  page.on("response", (response) => {
+    const url = response.url();
+    if (ours(url) && response.status() >= 400 && !expected404(url)) {
+      problems.push(`HTTP ${response.status()}: ${url}`);
+    }
+  });
+  page.on("requestfailed", (request) => {
+    const url = request.url();
+    if (ours(url) && !url.endsWith(".mp4")) {
+      problems.push(`failed: ${url} (${request.failure()?.errorText})`);
+    }
+  });
+  return problems;
 }
 
-test.describe("No console errors", () => {
+/** Every image decoded and both brand fonts in use. */
+async function assetProblems(page: Page) {
+  return page.evaluate(() => {
+    const problems = Array.from(document.images)
+      .filter((img) => !(img.complete && img.naturalWidth > 0))
+      .map((img) => `image not loaded: ${img.currentSrc || img.src}`);
+    for (const family of ["Inter", "Anton"]) {
+      const faces = Array.from(document.fonts).filter(
+        (face) => face.family.replace(/["']/g, "") === family,
+      );
+      if (!faces.some((face) => face.status === "loaded")) {
+        problems.push(`font not loaded: ${family}`);
+      }
+    }
+    return problems;
+  });
+}
+
+test.describe("Normal rendering", () => {
   for (const viewport of [VIEWPORTS[1], VIEWPORTS[6]]) {
-    test(`${viewport.width}px`, async ({ page, baseURL }, testInfo) => {
+    test(`assets load, no errors, ${viewport.width}px`, async ({
+      page,
+      baseURL,
+    }) => {
       await page.setViewportSize(viewport);
-      await blockNoise(page, testInfo);
-      const errors = collectErrors(page, baseURL!);
+      await blockNoise(page);
+      const problems = collectProblems(page, baseURL!);
 
       for (const { path } of VISUAL_PAGES) {
         if (path === NOT_FOUND_ROUTE) continue; // covered by the test below
         await page.goto(path, { waitUntil: "networkidle" });
         await settle(page);
+        for (const problem of await assetProblems(page)) {
+          problems.push(`${path}: ${problem}`);
+        }
       }
 
-      expect(errors).toEqual([]);
+      expect(problems).toEqual([]);
     });
   }
 
-  test("404 page hydrates without errors", async ({
-    page,
-    baseURL,
-  }, testInfo) => {
+  test("404 page hydrates without errors", async ({ page, baseURL }) => {
     // KNOWN BUG (also on live): app/not-found.tsx renders usePathname() in the
     // breadcrumb; the prerendered path differs from the browser path, causing
     // React hydration error #418. Fixed in Phase 3; remove test.fail() then.
     test.fail();
-    await blockNoise(page, testInfo);
-    const errors = collectErrors(page, baseURL!);
+    await blockNoise(page);
+    const problems = collectProblems(page, baseURL!);
     await page.goto(NOT_FOUND_ROUTE, { waitUntil: "networkidle" });
-    expect(errors).toEqual([]);
+    expect(problems).toEqual([]);
   });
 });

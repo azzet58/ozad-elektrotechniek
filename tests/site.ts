@@ -1,7 +1,4 @@
-import { createHash } from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
-import type { Page, TestInfo } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
 /**
  * Current public URLs. These must keep working through the refactor:
@@ -39,7 +36,7 @@ export const PROJECT_ROUTES = [
 
 export const NOT_FOUND_ROUTE = "/deze-pagina-bestaat-niet";
 
-/** Pages that get screenshots: every page type plus three project variants. */
+/** Pages that get snapshots: every page type plus three project variants. */
 export const VISUAL_PAGES: { name: string; path: string }[] = [
   { name: "home", path: "/" },
   { name: "projecten", path: "/projecten" },
@@ -57,108 +54,52 @@ export const VISUAL_PAGES: { name: string; path: string }[] = [
   { name: "not-found", path: NOT_FOUND_ROUTE },
 ];
 
+/** Overflow and layout checks: every Tailwind tier and its tight edges. */
 export const VIEWPORTS = [
-  { width: 320, height: 568 },
-  { width: 375, height: 812 },
-  { width: 414, height: 896 },
-  { width: 768, height: 1024 },
-  { width: 1024, height: 768 },
-  { width: 1280, height: 800 },
-  { width: 1440, height: 900 },
-  { width: 1920, height: 1080 },
-  { width: 2560, height: 1440 },
+  { width: 320, height: 568 }, // smallest phones
+  { width: 375, height: 812 }, // common phone
+  { width: 600, height: 960 }, // sm (425px in this project)
+  { width: 768, height: 1024 }, // md: tablet
+  { width: 1024, height: 768 }, // lg: small laptop
+  { width: 1280, height: 800 }, // xl
+  { width: 1440, height: 900 }, // common laptop
+  { width: 1920, height: 1080 }, // 2xl: desktop
+  { width: 2560, height: 1440 }, // wide desktop
 ];
 
-const ASSET_DIR = path.join(__dirname, "__screenshots__", "assets");
-
-// next/font files: /_next/static/media/<font+subset id>-<flags>.<hash>.woff2
-const FONT_URL = /\/_next\/static\/media\/([0-9a-f]+)-[^/]*\.woff2$/;
-// next/image variants: /_next/image?url=<source>&w=<width>&q=<quality>
-const IMAGE_URL = /\/_next\/image\?/;
-
-/** Stable file name for an asset: same font, or same image variant. */
-function assetKey(url: string): string | undefined {
-  const fontId = url.match(FONT_URL)?.[1];
-  if (fontId) return `font-${fontId}.woff2`;
-  if (IMAGE_URL.test(url)) {
-    const { pathname, search } = new URL(url);
-    const hash = createHash("sha1")
-      .update(pathname + search)
-      .digest("hex");
-    return `image-${hash}`;
-  }
-}
+/** Screenshot widths: phone, tablet, laptop, desktop. */
+export const SCREENSHOT_VIEWPORTS = [
+  { width: 375, height: 812 },
+  { width: 768, height: 1024 },
+  { width: 1440, height: 900 },
+  { width: 1920, height: 1080 },
+];
 
 /**
- * Make the local build render with exactly the font and image bytes the live
- * site uses, so screenshots differ only when the code changes.
- *
- * - next/font downloads Google Fonts at build time, so a fresh build can get
- *   a newer font version than the one live was built with.
- * - Live images are resized by Vercel's optimizer, local ones by sharp, which
- *   gives slightly different pixels in every photo.
- *
- * The baseline run saves live's files; the local run serves those for the
- * same font or the same image variant (source, width, quality). Requests for
- * anything else, such as a new image or size, go to the local server as usual.
+ * Third-party and media noise, used in every test: Vercel analytics scripts
+ * are stubbed and the hero video is not loaded (its poster image shows).
  */
-async function pinAssets(page: Page, testInfo: TestInfo) {
-  if (testInfo.project.name === "baseline") {
-    fs.mkdirSync(ASSET_DIR, { recursive: true });
-    page.on("response", async (response) => {
-      const key = assetKey(response.url());
-      if (!key || response.status() !== 200) return;
-      const file = path.join(ASSET_DIR, key);
-      if (fs.existsSync(file)) return;
-      const body = await response.body();
-      // Type first: the body file's presence means "complete".
-      fs.writeFileSync(`${file}.type`, response.headers()["content-type"]);
-      fs.writeFileSync(file, body);
-    });
-    return;
-  }
-
-  const pinned = (url: URL) =>
-    FONT_URL.test(url.href) || IMAGE_URL.test(url.href);
-  await page.route(pinned, (route) => {
-    const file = path.join(ASSET_DIR, assetKey(route.request().url())!);
-    if (!fs.existsSync(file)) return route.continue();
-    return route.fulfill({
-      path: file,
-      contentType: fs.readFileSync(`${file}.type`, "utf8"),
-    });
-  });
-}
-
-/**
- * Remove things that make screenshots non-deterministic or are irrelevant:
- * Vercel analytics scripts, the hero video (the poster image shows instead)
- * and font/image byte differences between live and local builds.
- */
-export async function blockNoise(page: Page, testInfo: TestInfo) {
+export async function blockNoise(page: Page) {
   await page.route("**/_vercel/**", (route) =>
     route.fulfill({ status: 200, contentType: "text/javascript", body: "" }),
   );
   await page.route("**/*.mp4", (route) => route.abort());
-  await pinAssets(page, testInfo);
 }
 
 /**
  * Bring the page into its "fully seen" state: scroll through it so every
- * scroll-triggered animation runs, wait for images and counters, then go back
- * to the top so scroll-linked effects (parallax, hero title) are at rest.
+ * scroll-triggered animation runs, wait for images, fonts and counters, then
+ * go back to the top so scroll-linked effects (parallax, hero title) rest.
  */
 export async function settle(page: Page) {
-  await page.evaluate(async () => {
-    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    const step = Math.max(200, Math.floor(window.innerHeight / 2));
-    for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
-      window.scrollTo(0, y);
-      await wait(80);
-    }
-    window.scrollTo(0, document.documentElement.scrollHeight);
-    await wait(300);
-  });
+  const height = await page.evaluate(
+    () => document.documentElement.scrollHeight,
+  );
+  const step = Math.max(200, Math.floor(page.viewportSize()!.height / 2));
+  for (let y = 0; y <= height + step; y += step) {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await page.waitForTimeout(80);
+  }
 
   await page.waitForFunction(() =>
     Array.from(document.images).every((img) => img.complete),

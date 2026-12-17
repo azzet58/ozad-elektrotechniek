@@ -10,8 +10,9 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:visual:baseline": "playwright test --project=baseline --update-snapshots=all",
-    "test:visual": "playwright test --project=local"
+    "test:visual": "playwright test --project=local",
+    "test:visual:update": "playwright test --project=local tests/visual.spec.ts --update-snapshots=changed",
+    "test:visual:live": "playwright test --project=live"
   },
   "dependencies": {
     "@radix-ui/react-aspect-ratio": "^1.1.8",

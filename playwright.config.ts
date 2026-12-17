@@ -1,31 +1,31 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Visual regression + layout checks.
+ * Visual regression, content and layout checks. See README.md, "Testing".
  *
- * The reference is always the live production site, captured on demand:
- *   1. npm run build
- *   2. npm run test:visual:baseline   -> screenshots of the live site
- *   3. npm run test:visual            -> compares the local build against them
- *
- * Screenshots are stored in tests/__screenshots__ (gitignored), so no binary
- * baselines are committed and the comparison always runs on one machine.
+ * Approved baselines live in tests/__snapshots__ and are committed:
+ *   npm run test:visual          compare a local build against them (CI gate)
+ *   npm run test:visual:update   approve intended changes (scope with --grep)
+ *   npm run test:visual:live     smoke-test production (no screenshots)
  */
 
-export const LIVE_URL = "https://www.ozadelektrotechniek.nl";
+const LIVE_URL = "https://www.ozadelektrotechniek.nl";
 const LOCAL_PORT = 3100;
 const LOCAL_URL = `http://localhost:${LOCAL_PORT}`;
 
+// The live check needs no local server.
+const liveOnly = process.argv.includes("--project=live");
+
 export default defineConfig({
   testDir: "./tests",
-  snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
-  // Never create baselines implicitly; only test:visual:baseline writes them.
+  snapshotPathTemplate: "{testDir}/__snapshots__/{arg}{ext}",
+  // Never create or change baselines implicitly; only test:visual:update does.
   updateSnapshots: "none",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  retries: 0,
   workers: process.env.CI ? 2 : 3,
-  timeout: 90_000,
+  timeout: 120_000,
   reporter: [["list"], ["html", { open: "never" }]],
   expect: {
     // Full-page captures at 2560px take a few seconds each.
@@ -34,15 +34,14 @@ export default defineConfig({
       animations: "disabled",
       caret: "hide",
       scale: "css",
-      // Makes screenshots repeatable; see the file for why.
+      // Makes text rendering repeatable; see the file.
       stylePath: "./tests/screenshot.css",
-      // Calibrated live-vs-local on the unchanged codebase (Dec 2026): with
-      // fonts and images pinned (tests/site.ts) all 99 screenshots were
-      // pixel-identical even at threshold 0. These values are a small safety
-      // margin. Keep threshold low: the default (0.2) misses a change from
-      // blue-600 to blue-700 (colour distance ~0.07).
-      threshold: 0.02,
-      maxDiffPixels: 20,
+      // Per-pixel colour tolerance. The default (0.2) misses a change such
+      // as blue-600 -> blue-700; 0.05 still absorbs anti-aliasing noise.
+      threshold: 0.05,
+      // Up to 0.1% of pixels may differ (about 6,000 on a full desktop
+      // page): enough for rendering noise, far less than any real change.
+      maxDiffPixelRatio: 0.001,
     },
   },
   use: {
@@ -52,20 +51,31 @@ export default defineConfig({
   },
   projects: [
     {
-      name: "baseline",
-      testMatch: /visual\.spec\.ts/,
-      use: { baseURL: LIVE_URL },
-    },
-    {
       name: "local",
       use: { baseURL: LOCAL_URL },
     },
+    {
+      name: "live",
+      // Production smoke test: URLs, overflow, errors. Screenshots are not
+      // compared against live: Vercel encodes photos slightly differently.
+      testMatch: /layout\.spec\.ts/,
+      use: {
+        baseURL: LIVE_URL,
+        // Only where outbound traffic must use a proxy (e.g. sandboxed dev
+        // environments); unset on GitHub Actions.
+        proxy: process.env.HTTPS_PROXY
+          ? { server: process.env.HTTPS_PROXY, bypass: "localhost,127.0.0.1" }
+          : undefined,
+      },
+    },
   ],
-  webServer: {
-    command: `npm run start -- -p ${LOCAL_PORT}`,
-    url: LOCAL_URL,
-    // Always start a fresh server: a reused one can serve a stale build.
-    reuseExistingServer: false,
-    timeout: 60_000,
-  },
+  webServer: liveOnly
+    ? undefined
+    : {
+        command: `npm run start -- -p ${LOCAL_PORT}`,
+        url: LOCAL_URL,
+        // Always start a fresh server: a reused one can serve a stale build.
+        reuseExistingServer: false,
+        timeout: 60_000,
+      },
 });

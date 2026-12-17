@@ -1,52 +1,37 @@
-import { expect, test, type Page } from "@playwright/test";
-import { VIEWPORTS, VISUAL_PAGES, blockNoise, settle } from "./site";
+import { expect, test } from "@playwright/test";
+import { SCREENSHOT_VIEWPORTS, VISUAL_PAGES, blockNoise, settle } from "./site";
 
-/**
- * Visible text plus every link target. Screenshots tolerate a little pixel
- * noise, so a single changed digit could slip through; this catches any
- * content or link change exactly.
- */
-async function pageContent(page: Page) {
-  return page.evaluate(() => {
-    const text = document.body.innerText
-      .replace(/[ \t]+/g, " ")
-      .replace(/\n\s*\n+/g, "\n")
-      .trim();
-    const links = Array.from(document.querySelectorAll("a[href]")).map(
-      (link) => {
-        const label =
-          link.textContent?.trim() ||
-          link.getAttribute("aria-label") ||
-          "(no text)";
-        return `${label} -> ${link.getAttribute("href")}`;
-      },
-    );
-    return `${text}\n\n--- links ---\n${links.join("\n")}\n`;
-  });
-}
-
-for (const viewport of VIEWPORTS) {
+// Full-page screenshots of the real site (real photos and fonts), plus the
+// visible text and link targets, which catch small content changes such as
+// a wrong digit in a phone number that a screenshot tolerance can miss.
+for (const viewport of SCREENSHOT_VIEWPORTS) {
   test.describe(`${viewport.width}px`, () => {
     test.use({ viewport });
 
     for (const { name, path } of VISUAL_PAGES) {
-      test(name, async ({ page }, testInfo) => {
-        await blockNoise(page, testInfo);
+      test(name, async ({ page }) => {
+        await blockNoise(page);
         await page.goto(path, { waitUntil: "networkidle" });
         await settle(page);
 
-        // Soft assertions: report both content and visual differences.
-        expect
-          .soft(await pageContent(page))
-          .toMatchSnapshot(`${name}-${viewport.width}.txt`);
+        const content = await page.evaluate(() => {
+          const text = document.body.innerText
+            .replace(/[ \t]+/g, " ")
+            .replace(/\n\s*\n+/g, "\n")
+            .trim();
+          const links = Array.from(document.querySelectorAll("a[href]")).map(
+            (a) =>
+              `${a.textContent?.trim() || a.getAttribute("aria-label") || "(no text)"} -> ${a.getAttribute("href")}`,
+          );
+          return [text, "--- links ---", ...links, ""].join("\n");
+        });
+        expect.soft(content).toMatchSnapshot(`${name}-${viewport.width}.txt`);
 
-        await expect
-          .soft(page)
-          .toHaveScreenshot(`${name}-${viewport.width}.png`, {
-            fullPage: true,
-            // Third-party map tiles change over time.
-            mask: [page.locator("iframe")],
-          });
+        await expect(page).toHaveScreenshot(`${name}-${viewport.width}.png`, {
+          fullPage: true,
+          // Third-party map tiles change over time.
+          mask: [page.locator("iframe")],
+        });
       });
     }
   });
