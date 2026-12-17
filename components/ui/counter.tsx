@@ -28,10 +28,18 @@ export function Counter({
     return () => controls.stop();
   }, [inView, from, to]);
 
+  // The final value, invisible, reserves the width so the layout does not
+  // shift while counting, whatever the number.
   return (
-    <span ref={ref}>
-      {value.toLocaleString("nl-NL")}
-      {suffix}
+    <span ref={ref} className="inline-grid">
+      <span className="invisible col-start-1 row-start-1" aria-hidden="true">
+        {to.toLocaleString("nl-NL")}
+        {suffix}
+      </span>
+      <span className="col-start-1 row-start-1">
+        {value.toLocaleString("nl-NL")}
+        {suffix}
+      </span>
     </span>
   );
 }

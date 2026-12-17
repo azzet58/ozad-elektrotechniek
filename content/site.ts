@@ -80,3 +80,10 @@ export const certificates = [
   { alt: "SBB Logo", src: "/images/logos/certificates/sbb-logo.webp" },
   { alt: "vca Logo", src: "/images/logos/certificates/vca-logo.webp" },
 ];
+
+/** Key figures on the home page; they count up when scrolled into view. */
+export const stats = [
+  { value: 2000, suffix: "+", label: "Woningen" },
+  { value: 30, suffix: "+", label: "Medewerkers" },
+  { value: 20, suffix: "+", label: "Opdrachtgevers" },
+];

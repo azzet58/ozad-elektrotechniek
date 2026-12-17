@@ -34,7 +34,7 @@ export default function Footer() {
                 <b>BTW:</b> {company.btw}
               </li>
             </ul>
-            <ul className="flex gap-4">
+            <ul className="flex flex-wrap gap-4">
               {socialLinks.map(({ network, label, href }) => {
                 const Icon = socialIcons[network];
                 return (
@@ -78,7 +78,7 @@ export default function Footer() {
               />
             </Link>
           </div>
-          <ul className="flex items-center gap-4 grayscale">
+          <ul className="flex flex-wrap items-center gap-4 grayscale">
             {certificates.map((item) => (
               <li key={item.alt}>
                 <Image
@@ -97,7 +97,7 @@ export default function Footer() {
           <p>
             ©{new Date().getFullYear()} {company.legalName}
           </p>
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((item) => (
               <li key={item.href}>
                 <Link

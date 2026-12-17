@@ -125,6 +125,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Long words (Dutch compounds, e-mail addresses) wrap instead of
+       running out of their column. Has no effect on text that fits. */
+    overflow-wrap: break-word;
   }
   ::selection {
     @apply text-primary-foreground bg-black;

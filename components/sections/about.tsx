@@ -3,6 +3,7 @@ import { FadeIn } from "@/components/animations/fade-in";
 import { TypingText } from "@/components/animations/typing-text";
 import { ParallaxImage } from "@/components/animations/parallax-image";
 import { Container } from "@/components/layout/container";
+import { stats } from "@/content/site";
 
 export default function About() {
   return (
@@ -25,35 +26,25 @@ export default function About() {
                 betrouwbare en innovatieve oplossingen voor bedrijven.
               </p>
             </FadeIn>
-            <div className="flex place-content-between md:place-content-start md:space-x-24 lg:place-content-between">
-              <div className="md:space-y-1 2xl:space-y-2">
-                <h3 className="font-heading text-3xl md:w-12 md:text-4xl 2xl:w-36 2xl:text-6xl">
-                  <Counter to={2000} suffix="+" />
-                </h3>
-                <p className="text-xs font-medium md:text-sm 2xl:text-xl">
-                  Woningen
-                </p>
-              </div>
-              <div className="md:space-y-1 2xl:space-y-2">
-                <h3 className="font-heading text-3xl md:w-12 md:text-4xl 2xl:w-36 2xl:text-6xl">
-                  <Counter to={30} suffix="+" />
-                </h3>
-                <p className="text-xs font-medium md:text-sm 2xl:text-xl">
-                  Medewerkers
-                </p>
-              </div>
-              <div className="md:space-y-1 2xl:space-y-2">
-                <h3 className="font-heading text-3xl md:w-12 md:text-4xl 2xl:w-36 2xl:text-6xl">
-                  <Counter to={20} suffix="+" />
-                </h3>
-                <p className="text-xs font-medium md:text-sm 2xl:text-xl">
-                  Opdrachtgevers
-                </p>
-              </div>
+            <div className="flex flex-wrap justify-between gap-x-6 gap-y-6 md:justify-start md:gap-x-20 lg:justify-between">
+              {stats.map((stat) => (
+                <div key={stat.label} className="md:space-y-1 2xl:space-y-2">
+                  <h3 className="font-heading text-3xl md:text-4xl 2xl:text-6xl">
+                    <Counter to={stat.value} suffix={stat.suffix} />
+                  </h3>
+                  <p className="text-xs font-medium md:text-sm 2xl:text-xl">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
           <div>
-            <div className="relative h-64 w-full overflow-hidden rounded-md sm:h-80 md:h-96 lg:absolute lg:top-24 lg:right-8 lg:h-3/4 lg:w-[45%] 2xl:top-36">
+            {/* From lg the photo is positioned against the section; the
+                right edge and width follow the 1700px content width, so on
+                wide screens it lines up with the menu instead of the
+                window edge. */}
+            <div className="relative h-64 w-full overflow-hidden rounded-md sm:h-80 md:h-96 lg:absolute lg:top-24 lg:right-[max(2rem,calc((100%_-_1700px)/2_+_2rem))] lg:h-3/4 lg:w-[calc(min(100%,1700px)*0.45)] 2xl:top-36">
               <ParallaxImage
                 src="/images/about/over-ozad-elektrotechniek-1.webp"
                 alt="Over Özad Elektrotechniek"

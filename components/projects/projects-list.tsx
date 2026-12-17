@@ -45,7 +45,7 @@ export default function ProjectsList() {
           ))}
         </div>
         <Pagination className="mt-12 md:mt-24">
-          <PaginationContent className="flex w-full justify-between">
+          <PaginationContent className="@container flex w-full justify-between">
             <PaginationItem className={currentPage === 1 ? "invisible" : ""}>
               <PaginationPrevious
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}

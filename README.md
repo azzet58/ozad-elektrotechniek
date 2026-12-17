@@ -36,6 +36,7 @@ Most content lives in two files in `content/`. Edit, then check with `npm run de
 - `footerColumns`, `legalLinks`: footer links.
 - `socialLinks`: footer icons (`linkedin`, `whatsapp` or `instagram`).
 - `certificates`: footer logos.
+- `stats`: the key figures on the home page (number, `+` suffix, label). Add or remove entries freely; the row wraps.
 
 **Projects: `content/projects.ts`**
 

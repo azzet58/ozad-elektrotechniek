@@ -4,13 +4,16 @@ import { ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/animations/fade-in";
 import { ParallaxImage } from "@/components/animations/parallax-image";
 
+// Phones: photo, then the blue panel with the text, overlapping the photo's
+// bottom edge; heights follow the content. From md: photo left (starting
+// at the 1700px content edge on wide screens), panel right.
 export default function Careers() {
   return (
-    <section className="relative pt-24 pb-12 sm:py-24 lg:py-36 2xl:py-64">
+    <section className="relative pt-12 md:py-24 lg:py-36 2xl:py-64">
       <div className="mx-auto max-w-[1700px] px-4 lg:px-12">
         <div className="grid md:grid-cols-2 md:gap-36 lg:gap-48 2xl:gap-80">
           <div>
-            <div className="absolute top-12 right-4 left-4 h-2/5 overflow-hidden rounded-md sm:h-1/2 md:top-24 md:right-auto md:left-8 md:h-3/4 md:w-1/2 lg:h-3/4 2xl:top-46">
+            <div className="relative h-46 overflow-hidden rounded-md sm:h-72 md:absolute md:top-24 md:right-[calc(50%_-_2rem)] md:left-[max(2rem,calc((100%_-_1700px)/2_+_2rem))] md:h-3/4 2xl:top-46">
               <ParallaxImage
                 src="/images/services/uitnodiging-ozad-elektrotechniek.webp"
                 alt="Over Özad Elektrotechniek"
@@ -18,9 +21,9 @@ export default function Careers() {
               />
             </div>
           </div>
-          <div className="z-10 space-y-12 md:space-y-36 md:py-0 2xl:space-y-64">
+          <div className="z-10 -mx-4 -mt-12 space-y-12 bg-blue-600/90 px-4 pt-14 pb-12 md:mx-0 md:mt-0 md:space-y-36 md:bg-transparent md:p-0 2xl:space-y-64">
             <FadeIn>
-              <h2 className="pt-36 text-4xl leading-tight font-bold text-white md:pt-12 md:text-4xl 2xl:pt-12 2xl:text-7xl">
+              <h2 className="text-4xl leading-tight font-bold text-white md:pt-12 md:text-4xl 2xl:text-7xl">
                 Sluit jij je aan bij Özad familie?
               </h2>
             </FadeIn>
@@ -38,7 +41,7 @@ export default function Careers() {
               </Button>
             </FadeIn>
           </div>
-          <div className="absolute right-0 bottom-0 h-3/5 w-full bg-blue-600/90 md:h-9/10 md:w-1/2 md:rounded-tl-md"></div>
+          <div className="absolute right-0 bottom-0 hidden h-9/10 w-1/2 rounded-tl-md bg-blue-600/90 md:block"></div>
         </div>
       </div>
     </section>

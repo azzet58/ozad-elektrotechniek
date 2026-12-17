@@ -76,7 +76,9 @@ function PaginationPrevious({
       {...props}
     >
       <ArrowLeft className="size-3 md:size-4" />
-      <span>Vorige</span>
+      {/* Hidden in a narrow @container (projects list on phones), so
+          several page numbers fit; the aria-label still names it. */}
+      <span className="@max-[20rem]:hidden">Vorige</span>
     </PaginationLink>
   );
 }
@@ -92,7 +94,7 @@ function PaginationNext({
       className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
       {...props}
     >
-      <span>Volgende</span>
+      <span className="@max-[20rem]:hidden">Volgende</span>
       <ArrowRight className="size-3 md:size-4" />
     </PaginationLink>
   );

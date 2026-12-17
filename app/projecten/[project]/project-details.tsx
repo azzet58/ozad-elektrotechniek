@@ -34,7 +34,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
             )}
           </div>
           <div className="rounded-b-md bg-blue-600 p-4 lg:p-8 2xl:p-12">
-            <div className="grid grid-cols-2 text-xs md:grid-cols-3 md:text-sm lg:text-base 2xl:text-xl">
+            <div className="grid grid-cols-2 gap-x-4 text-xs md:grid-cols-3 md:text-sm lg:gap-x-8 lg:text-base 2xl:text-xl">
               <div className="space-y-12">
                 {project.client && (
                   <div>
