@@ -55,6 +55,8 @@ Most content lives in two files in `content/`. Edit, then check with `npm run de
 
 After a content change the visual tests show the difference; approve it as described under Testing.
 
+Open questions for the client (missing sections, certification band, contact sender) are listed in [docs/client-decisions.md](docs/client-decisions.md).
+
 ## Testing
 
 Playwright checks a local production build against approved baselines committed in `tests/__snapshots__/`.
