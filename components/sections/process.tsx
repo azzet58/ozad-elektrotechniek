@@ -61,7 +61,10 @@ export default function Process({
               <div className="max-w-3xl space-y-2 2xl:space-y-4">
                 <h3
                   className={cn(
-                    "text-lg font-bold md:text-xl 2xl:text-3xl",
+                    "text-lg font-bold md:text-xl",
+                    // One size smaller in the row, so long words such as
+                    // "Werkvoorbereiding" fit a fifth of the width.
+                    inRow ? "2xl:text-2xl" : "2xl:text-3xl",
                     dark && "text-white",
                   )}
                 >

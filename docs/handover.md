@@ -213,5 +213,5 @@ A pushed commit can be undone with `git revert <commit>`, which adds a commit th
 - **Projects pagination** is not in the URL: after opening a project from page 2, going back shows page 1.
 - **Map** on the contact page is a Google Maps embed of Rotterdam (third-party, not the exact address).
 - **Contact form sender** is still Resend's test address until the domain is verified (see `docs/client-decisions.md`).
-- **Open client decisions**: draft service descriptions, missing activities, the role of brandveiligheid, the SBB logo quality: `docs/client-decisions.md`.
+- **Open client decisions**: confirmation of the Woningbouw copy, Utiliteitsbouw activities, the role of brandveiligheid, the SBB logo quality: `docs/client-decisions.md`.
 - **Visual tests** compare exact screenshots; run them in the Playwright Docker image (README) for reliable results. Locally `npm run start` logs 404s for Vercel's analytics scripts; they only exist on Vercel.

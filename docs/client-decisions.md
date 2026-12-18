@@ -4,29 +4,29 @@ Items waiting for the client. Last updated: 18 December 2026.
 
 ## 1. Onze werkwijze (built, Over ons page)
 
-Built in Phase 4C as a numbered list of the five steps the client supplied, on the Over ons page between the text and the photos ("Ontwerp en engineering" left out, as asked). The steps and their wording are the client's, unchanged; they are in `content/services.ts` (`processSteps`).
+A numbered list of five steps on the Over ons page, between the text and the photos. Content in `content/services.ts` (`processSteps`); "Ontwerp en engineering" stays out.
 
-Open:
+The steps were rewritten in our own wording on 18 December 2026, at the client's request: part of the original reference text came from another installation company's website. Same five steps and order: Inventarisatie en advies, Werkvoorbereiding en planning, Uitvoering, Controle en ingebruikname, Oplevering en service. The client delegated placement to us; the current placement is approved.
 
-- **Heading.** "Onze werkwijze" is our choice. Confirm or give another.
-- **"Both process sections".** The client's request mentioned two process sections; the site had none. It now has one. Ask whether the steps should also appear elsewhere (the component can be placed on any page).
+## 2. Onze diensten (built, home page)
 
-## 2. Onze diensten (built, home page, partly draft copy)
-
-Built in Phase 4C on the home page, after the "Gespecialiseerd in…" block and before "Uitgelicht project": three text-only blocks (Woningbouw, Utiliteitsbouw, Renovatie). The footer's "Diensten" column links to it ("Onze diensten", `/#diensten`). Content in `content/services.ts` (`services`).
+Three text-only blocks on the home page, after the "Gespecialiseerd in…" block and before "Uitgelicht project". The footer's "Diensten" column links to it (`/#diensten`). Content in `content/services.ts` (`services`). All descriptions and activities were rewritten in our own wording on 18 December 2026, at the client's request (see item 1). Placement delegated to us and approved.
 
 Status of the copy:
 
-- **Renovatie**: the client's description and four activities, unchanged.
-- **Woningbouw** (draft, not approved): "Elektrotechnische installaties voor nieuwbouwwoningen en appartementencomplexen."
-- **Utiliteitsbouw** (draft, not approved): "Elektrotechnische installaties voor bedrijfs- en utiliteitsgebouwen."
+- **Woningbouw: awaiting final client confirmation.** The longer description and the four activities are proposed copy (the client asked for a more extensive Woningbouw section):
+  - Aanleggen van complete elektrotechnische installaties in nieuwbouwwoningen.
+  - Realiseren van elektrische installaties in appartementencomplexen.
+  - Aanleggen van elektra, verlichting en aansluitpunten.
+  - Installeren en aansluiten van meterkasten en verdeelinrichtingen.
+- **Utiliteitsbouw: activities pending.** The description is in place; the block shows no activity list until the client supplies the activities.
+- **Renovatie**: rewritten description and four activities, covering the same work as the client's original list.
 
 Needed from the client:
 
-- Approval of, or replacement for, the two draft descriptions.
-- Activities for Woningbouw and Utiliteitsbouw, if they want lists like Renovatie's. Without them those two blocks show only their description.
+- Confirmation of, or changes to, the Woningbouw description and activities.
+- Activities for Utiliteitsbouw.
 - **Brandveiligheid.** The home heading and the site's description name brandveiligheid as a specialism; it is not one of the three services. Left unchanged: is it a separate service (then: description and activities), part of another, or should the heading change?
-- **Heading.** "Onze diensten" is our choice. Confirm or give another.
 - **Photos (optional).** The blocks are text-only, as agreed. If the client wants a photo per service, they supply one of their own work for each; no stock or unrelated project photos.
 
 ## 3. Certification logo strip (built, home page)

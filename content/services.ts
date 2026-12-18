@@ -3,9 +3,10 @@
  * (Over ons page). Add, remove or reorder entries freely: the layout and
  * the step numbers follow. See README, "Updating content".
  *
- * Status of the copy (docs/client-decisions.md): the Renovatie text and the
- * five steps are the client's; the Woningbouw and Utiliteitsbouw
- * descriptions are provisional drafts awaiting client approval.
+ * Status of the copy (docs/client-decisions.md): all text is our own
+ * wording, written at the client's request (18 December 2026). The
+ * Woningbouw description and activities await final client confirmation;
+ * Utiliteitsbouw activities follow when the client supplies them.
  */
 
 /** Section heading, and the anchor the footer links to (/#diensten). */
@@ -24,24 +25,30 @@ export type Service = {
 export const services: Service[] = [
   {
     title: "Woningbouw",
-    // Draft, awaiting client approval; activities to come from the client.
+    // Description and activities await final client confirmation.
     description:
-      "Elektrotechnische installaties voor nieuwbouwwoningen en appartementencomplexen.",
+      "Wij verzorgen elektrotechnische installaties voor uiteenlopende woningbouwprojecten, van individuele nieuwbouwwoningen tot grootschalige appartementencomplexen. Daarbij richten wij ons op veilige, betrouwbare en functionele installaties die aansluiten bij de eisen van het project.",
+    items: [
+      "Aanleggen van complete elektrotechnische installaties in nieuwbouwwoningen.",
+      "Realiseren van elektrische installaties in appartementencomplexen.",
+      "Aanleggen van elektra, verlichting en aansluitpunten.",
+      "Installeren en aansluiten van meterkasten en verdeelinrichtingen.",
+    ],
   },
   {
     title: "Utiliteitsbouw",
-    // Draft, awaiting client approval; activities to come from the client.
+    // Activities follow when the client supplies them.
     description:
-      "Elektrotechnische installaties voor bedrijfs- en utiliteitsgebouwen.",
+      "Wij realiseren elektrotechnische installaties voor bedrijfspanden en andere utiliteitsgebouwen, afgestemd op de functie en behoeften van het gebouw.",
   },
   {
     title: "Renovatie",
     description:
-      "Het vernieuwen, uitbreiden en vervangen van elektrotechnische installaties in bestaande woningen.",
+      "Wij vernieuwen en moderniseren elektrotechnische installaties in bestaande woningen, afgestemd op de werkzaamheden en de toekomstige woonsituatie.",
     items: [
-      "Elektrotechnische renovatie van woningen.",
-      "Badkamer-, keuken- en toiletrenovatie (BKT).",
-      "Uitbreiden en/of nieuw plaatsen van meterkasten.",
+      "Vernieuwen van elektrische installaties in bestaande woningen.",
+      "Aanpassen van installaties bij badkamer-, keuken- en toiletrenovaties (BKT).",
+      "Uitbreiden of nieuw plaatsen van meterkasten.",
       "Aanleggen van nieuwe elektrotechnische installaties na sloopwerkzaamheden.",
     ],
   },
@@ -54,26 +61,28 @@ export const processSection = {
 /** The steps in order; they are numbered 01, 02, … automatically. */
 export const processSteps = [
   {
-    title: "Advies en inventarisatie",
+    title: "Inventarisatie en advies",
     description:
-      "Wij brengen de scope, uitgangspunten en randvoorwaarden in kaart.",
+      "We bespreken de wensen, beoordelen de situatie en bepalen samen de uitgangspunten voor het project.",
   },
   {
-    title: "Calculatie en voorbereiding",
-    description: "Werkbegroting, materiaalstaten, planning en logistiek.",
-  },
-  {
-    title: "Realisatie",
+    title: "Werkvoorbereiding en planning",
     description:
-      "Uitvoering met aandacht voor veiligheid, kwaliteit en samenwerking op de bouwlocatie.",
+      "We brengen de kosten en benodigde materialen in kaart en stemmen de planning en logistiek af voor een goed voorbereide uitvoering.",
   },
   {
-    title: "Testen en inbedrijfstelling",
+    title: "Uitvoering",
     description:
-      "Beproeven, instellen en gecontroleerd in bedrijf nemen van installaties.",
+      "We realiseren de elektrotechnische installaties met oog voor veiligheid, kwaliteit en samenwerking op de bouwplaats.",
   },
   {
-    title: "Oplevering en nazorg",
-    description: "Documentatie, overdracht, garantie en service na oplevering.",
+    title: "Controle en ingebruikname",
+    description:
+      "We testen de installaties, controleren de werking en stellen alles zorgvuldig in voor ingebruikname.",
+  },
+  {
+    title: "Oplevering en service",
+    description:
+      "We verzorgen de overdracht en bijbehorende documentatie, maken duidelijke garantieafspraken en bieden ondersteuning na oplevering.",
   },
 ];
