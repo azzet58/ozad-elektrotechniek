@@ -91,6 +91,10 @@ export async function blockNoise(page: Page) {
  * scroll-triggered animation runs, wait for images, fonts and counters, then
  * go back to the top so scroll-linked effects (parallax, hero title) rest.
  */
+/** The moving row of the logo strip below the home page hero. */
+export const LOGO_STRIP_ROW =
+  'section[aria-label="Certificeringen en erkenningen"] ul';
+
 export async function settle(page: Page) {
   const height = await page.evaluate(
     () => document.documentElement.scrollHeight,

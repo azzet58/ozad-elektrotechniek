@@ -31,7 +31,7 @@ Needed from the client:
 
 ## 3. Certification logo strip (built, home page)
 
-Rebuilt after the client's reference video (17 December 2026): the GPI, SBB ("Wij leiden vakmensen op") and VCA logos in their own colours move slowly from right to left on a light strip with thin dividers, directly below the hero and above the About block. No heading. A small pause button sits in the strip's corner. Only these three logos; the other certifications in the reference video were examples and are not on the site.
+Rebuilt after the client's reference video (17 December 2026): the GPI, SBB ("Wij leiden vakmensen op") and VCA logos in their own colours move slowly from right to left on a light strip with thin dividers, directly below the hero and above the About block. No heading. A small pause button sits in the strip's corner. Visitors whose device asks for reduced motion see the logos standing still, with a play button to start them. Only these three logos; the other certifications in the reference video were examples and are not on the site.
 
 Open:
 
