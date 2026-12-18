@@ -8,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { ProjectCard } from "@/components/projects/project-card";
 import { useIsDesktop } from "@/lib/use-is-desktop";
+import { projectsSection } from "@/content/home";
 
 /** Home page project row; on desktop it slides sideways while scrolling. */
 export default function ProjectsCarousel() {
@@ -26,24 +27,25 @@ export default function ProjectsCarousel() {
   );
 
   return (
-    <section className="bg-neutral-50 pt-0 pb-12 lg:pt-0 lg:pb-24 2xl:pt-0 2xl:pb-36">
+    <section className="bg-neutral-50 pb-12 lg:pb-24 2xl:pb-36">
       <Container wide>
         <div className="mb-8 items-center justify-between space-y-4 md:flex lg:mb-12">
           <h2 className="text-xl font-bold md:text-2xl 2xl:text-4xl">
-            Projecten
+            {projectsSection.heading}
           </h2>
           <Link
             href="/projecten"
             className="flex items-center gap-1 text-xs font-bold hover:text-neutral-600 md:text-sm lg:gap-2 2xl:text-lg"
           >
-            Bekijk alle projecten <ArrowRight className="size-3 md:size-4" />
+            {projectsSection.linkLabel}{" "}
+            <ArrowRight className="size-3 md:size-4" />
           </Link>
         </div>
       </Container>
       <div ref={containerRef} className="overflow-hidden">
         <motion.div
           style={{ x }}
-          className="flex flex-col gap-4 bg-neutral-50 pr-4 pl-4 will-change-transform md:pr-8 md:pl-8 lg:flex-row lg:pl-64"
+          className="flex flex-col gap-4 bg-neutral-50 px-4 will-change-transform md:px-8 lg:flex-row lg:pl-64"
         >
           {getHomeProjects().map((project) => (
             <ProjectCard

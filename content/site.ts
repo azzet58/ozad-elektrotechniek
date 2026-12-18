@@ -84,11 +84,3 @@ export const certificates = [
   },
   { alt: "VCA", src: "/images/logos/certificates/vca-logo.webp" },
 ];
-
-/** Key figures on the home page; they count up when scrolled into view. */
-export const stats = [
-  { value: 2000, suffix: "+", label: "Woningen" },
-  { value: 50, suffix: "+", label: "Medewerkers" },
-  { value: 20, suffix: "+", label: "Opdrachtgevers" },
-  { value: 15, suffix: "+", label: "Projecten per jaar" },
-];

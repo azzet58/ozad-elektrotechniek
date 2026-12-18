@@ -27,7 +27,21 @@ Production client site for Özad Elektrotechniek - an electrician company.
 
 ## Updating content
 
-Most content lives in two files in `content/`. Edit, then check with `npm run dev`.
+Text, photos, figures and links live in `content/`. Edit, then check with `npm run dev`. A step-by-step guide with examples is in [docs/handover.md](docs/handover.md).
+
+**Home page: `content/home.ts`**
+
+- `hero`: the title on the video (`highlight` is shown in blue), video and still image.
+- `about`: heading, text, photo and `stats` (the key figures, counted up on scroll; any number of entries, two columns or four on tablets).
+- `projectsSection`: headings of the project blocks. Which projects appear: `content/projects.ts`.
+- `careers`: heading, button and photo of the blue vacancies block.
+
+**Subpages: `content/pages.ts`**
+
+- `aboutPage` (Over ons): title, text blocks (`heading` plus `paragraphs`), photos.
+- `vacanciesPage`: title and `vacancies`, one block per open position.
+- `contactPage`, `projectsPage`, `notFoundPage`: titles and short texts.
+- The legal pages (`app/disclaimer/page.tsx`, `app/privacyverklaring/page.tsx`) keep their text in the page file.
 
 **Company details and links: `content/site.ts`**
 
@@ -36,7 +50,6 @@ Most content lives in two files in `content/`. Edit, then check with `npm run de
 - `footerColumns`, `legalLinks`: footer links.
 - `socialLinks`: footer icons (`linkedin`, `whatsapp` or `instagram`).
 - `certificates`: certification and training logos, shown in the footer and in the scrolling band below the home page hero. To add one, put the logo (official file, transparent background) in `public/images/logos/certificates/` and add `{ alt, src }`; `alt` says what the logo is. The band repeats and spaces the logos itself.
-- `stats`: the key figures on the home page (number, `+` suffix, label), counted up on scroll. Add or remove entries freely: they show in two columns, or four on tablets.
 
 **Projects: `content/projects.ts`**
 
@@ -51,7 +64,7 @@ Most content lives in two files in `content/`. Edit, then check with `npm run de
 
 **Sitemap**: `app/sitemap.ts` lists the main pages and every project automatically. Add a new top-level page there.
 
-**Other text** is still in the page and section files (`app/`, `components/sections/`).
+**Layout**: subpages use `PageLayout` (`components/layout/page-layout.tsx`: spacing, content width, breadcrumb, title); running text uses `Prose` (`components/layout/prose.tsx`). The content width is set once in `app/globals.css` (`--container-site`).
 
 After a content change the visual tests show the difference; approve it as described under Testing.
 

@@ -5,11 +5,14 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
-import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
+import { PageHeader } from "@/components/layout/page-layout";
 import { FadeIn } from "@/components/animations/fade-in";
 import { startTransition, useActionState, useEffect, useRef } from "react";
 import { sendContactForm } from "@/app/actions/contact";
+import { contactPage } from "@/content/pages";
 
+// Title and intro: content/pages.ts (`contactPage`). Not PageLayout: the
+// map runs full width below the form, so there is no bottom padding.
 export default function Contact() {
   const [state, formAction, isPending] = useActionState(sendContactForm, null);
 
@@ -24,17 +27,11 @@ export default function Contact() {
   return (
     <div data-nav-theme="light" className="pt-24 lg:pt-36">
       <Container>
-        <PageBreadcrumb current="Contact" />
+        <PageHeader title={contactPage.title} breadcrumb="Contact" />
         <FadeIn>
-          <h1 className="font-heading mb-12 text-4xl md:text-5xl 2xl:mb-24 2xl:text-7xl">
-            Neem contact op
-          </h1>
-          <div className="mb-12 max-w-3xl lg:mb-24">
-            <p className="font-medium text-neutral-500 2xl:text-2xl">
-              Heeft u vragen of wilt u meer informatie? Neem dan gerust contact
-              met ons op via het contactformulier hieronder of via WhatsApp.
-            </p>
-          </div>
+          <p className="mb-12 max-w-3xl font-medium text-neutral-500 lg:mb-24 2xl:text-2xl">
+            {contactPage.intro}
+          </p>
 
           {/* Submitted via onSubmit, not action={formAction}: React clears a
               form after its action, so a visitor would lose their message
@@ -68,7 +65,7 @@ export default function Contact() {
                       autoComplete="name"
                       required
                       maxLength={100}
-                      className="h-12 md:!text-base 2xl:h-16 2xl:!text-xl"
+                      className="h-12 md:text-base 2xl:h-16 2xl:text-xl"
                     />
                   </Field>
                   <Field>
@@ -81,7 +78,7 @@ export default function Contact() {
                       type="tel"
                       autoComplete="tel"
                       maxLength={30}
-                      className="h-12 md:!text-base 2xl:h-16 2xl:!text-xl"
+                      className="h-12 md:text-base 2xl:h-16 2xl:text-xl"
                     />
                   </Field>
                 </div>
@@ -96,7 +93,7 @@ export default function Contact() {
                     autoComplete="email"
                     required
                     maxLength={254}
-                    className="h-12 md:!text-base 2xl:h-16 2xl:!text-xl"
+                    className="h-12 md:text-base 2xl:h-16 2xl:text-xl"
                   />
                 </Field>
                 <Field>
@@ -108,7 +105,7 @@ export default function Contact() {
                     name="message"
                     required
                     maxLength={5000}
-                    className="h-36 md:!text-base 2xl:h-64 2xl:!text-xl"
+                    className="h-36 md:text-base 2xl:h-64 2xl:text-xl"
                   />
                 </Field>
 

@@ -105,7 +105,7 @@ export default function Navbar() {
                 }
               />
             </Link>
-            <ul className="flex hidden items-center gap-6 font-medium md:flex 2xl:gap-8 2xl:text-xl">
+            <ul className="hidden items-center gap-6 font-medium md:flex 2xl:gap-8 2xl:text-xl">
               {navLinks.map((item) => {
                 const isActive = isActiveLink(pathname, item.href);
                 return (
@@ -179,10 +179,10 @@ export default function Navbar() {
                   <FadeIn>
                     <Link
                       href={item.href}
-                      className={`flex items-center gap-1 text-3xl font-medium text-white transition-colors ${
+                      className={`flex items-center gap-1 text-3xl font-medium transition-colors ${
                         isActive
                           ? "text-blue-600"
-                          : "text-black hover:text-blue-600"
+                          : "text-white hover:text-blue-600"
                       }`}
                     >
                       {item.title}
