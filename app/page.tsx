@@ -1,4 +1,5 @@
 import Hero from "@/components/sections/hero";
+import CertificatesStrip from "@/components/sections/certificates-strip";
 import About from "@/components/sections/about";
 import Services from "@/components/sections/services";
 import FeaturedProject from "@/components/sections/featured-project";
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <CertificatesStrip />
       <About />
       <Services />
       <FadeIn>

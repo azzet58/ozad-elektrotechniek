@@ -29,15 +29,14 @@ Needed from the client:
 - **Heading.** "Onze diensten" is our choice. Confirm or give another.
 - **Photos (optional).** The blocks are text-only, as agreed. If the client wants a photo per service, they supply one of their own work for each; no stock or unrelated project photos.
 
-## 3. Certification band (removed, may return)
+## 3. Certification logo strip (built, home page)
 
-A scrolling band of the GPI, SBB ("Wij leiden vakmensen op") and VCA logos was built below the home page hero in Phase 4 and removed again after review (Phase 4B). The logos remain in the footer and in `content/site.ts` (`certificates`); the removed component is in the git history (commit a693bf4, `components/sections/certificates-band.tsx`).
+Rebuilt after the client's reference video (17 December 2026): the GPI, SBB ("Wij leiden vakmensen op") and VCA logos in their own colours move slowly from right to left on a light strip with thin dividers, directly below the hero and above the About block. No heading. A small pause button sits in the strip's corner. Only these three logos; the other certifications in the reference video were examples and are not on the site.
 
-Open if the band returns:
+Open:
 
-- **Placement.** Below the hero, inside the hero, or after the "Gespecialiseerd in…" section.
-- **SBB logo quality.** The file is 109×109 px and looks slightly soft on high-resolution screens (also in the footer). Needed: the official SBB "Erkend leerbedrijf" logo at 400 px or more (or SVG), from the client or SBB. Do not download an unofficial copy.
-- **Colour and heading.** Grey like the footer, or full colour; a visible heading only with wording the client approves.
+- **SBB logo quality.** The file is 109×109 px and looks slightly soft on high-resolution screens (strip and footer). Needed: the official SBB "Erkend leerbedrijf" logo at 400 px or more (or SVG), from the client or SBB. Do not download an unofficial copy.
+- **Speed.** Matches the reference (about 75 seconds before a logo repeats). Easy to change if the client finds it too slow.
 
 ## 4. Contact form sender (waiting on domain verification)
 

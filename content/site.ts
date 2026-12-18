@@ -79,13 +79,26 @@ export const socialLinks = [
   },
 ] as const;
 
-/** Certification and training logos in the footer (files in
- * public/images/logos/certificates/). */
+/** Certification and training logos: the strip below the home page hero and
+ * the footer. Files in public/images/logos/certificates/, without empty
+ * margins; `width` and `height` are the file's size in pixels. */
 export const certificates = [
-  { alt: "GPI", src: "/images/logos/certificates/gpi-logo.webp" },
+  {
+    alt: "GPI",
+    src: "/images/logos/certificates/gpi.webp",
+    width: 800,
+    height: 448,
+  },
   {
     alt: "SBB: Wij leiden vakmensen op, erkend leerbedrijf",
-    src: "/images/logos/certificates/sbb-logo.webp",
+    src: "/images/logos/certificates/sbb.webp",
+    width: 109,
+    height: 109,
   },
-  { alt: "VCA", src: "/images/logos/certificates/vca-logo.webp" },
+  {
+    alt: "VCA",
+    src: "/images/logos/certificates/vca.webp",
+    width: 799,
+    height: 372,
+  },
 ];

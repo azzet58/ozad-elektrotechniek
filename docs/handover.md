@@ -33,6 +33,7 @@ Pages and sections contain layout; `content/` contains what visitors read and se
 | Footer                    | all pages            | `components/layout/footer.tsx`                                         | `content/site.ts` (`company`, `footerColumns`, `legalLinks`, `socialLinks`, `certificates`) |
 | Home                      | `/`                  | `app/page.tsx` (order of sections)                                     | `content/home.ts`                                                                           |
 | – Hero (video, title)     |                      | `components/sections/hero.tsx`                                         | `content/home.ts` (`hero`)                                                                  |
+| – Certification logos     |                      | `components/sections/certificates-strip.tsx`                           | `content/site.ts` (`certificates`)                                                          |
 | – About Us block, figures |                      | `components/sections/about.tsx`                                        | `content/home.ts` (`about`)                                                                 |
 | – Onze diensten           | `/#diensten`         | `components/sections/services.tsx`                                     | `content/services.ts` (`servicesSection`, `services`)                                       |
 | – Featured project        |                      | `components/sections/featured-project.tsx`                             | `content/projects.ts` (`featured: true`)                                                    |
@@ -60,7 +61,7 @@ Pages and sections contain layout; `content/` contains what visitors read and se
 | Key figures (stats)                   | `content/home.ts`, `about.stats`                                                                                                                                          |
 | Services and work process steps       | `content/services.ts`: `services` (title, description, optional `items` list) and `processSteps` (title, description; numbered automatically)                             |
 | Projects                              | `content/projects.ts` (see README, "Updating content")                                                                                                                    |
-| Certification logos                   | `content/site.ts`, `certificates`; files in `public/images/logos/certificates/`                                                                                           |
+| Certification logos                   | `content/site.ts`, `certificates` (strip below the hero and footer); files in `public/images/logos/certificates/`                                                         |
 | Phone, e-mail, KvK, BTW, social links | `content/site.ts`                                                                                                                                                         |
 | Menu and footer links                 | `content/site.ts`                                                                                                                                                         |
 | Search engine title and description   | the `pageMetadata({ … })` call at the top of each `app/<page>/page.tsx`                                                                                                   |
@@ -206,10 +207,11 @@ A pushed commit can be undone with `git revert <commit>`, which adds a commit th
 - **About and vacancies blocks**: from tablet/desktop the photo's height follows the text beside it, so a very short text gives a short photo.
 - **Four or more services** between 1024 and 1279px: three fit in a row, so a fourth sits alone on the next row. From 1280px four fit in one row. A content-only change; if it matters, adjust the column width in `services.tsx`.
 - **Six or more process steps** show as a list at every width (five is the most that stays readable in one row).
-- **Reduced motion** only covers the fade-ins. The parallax photo, the project carousel, the counting figures, the typing text and smooth scrolling still move.
+- **Logo strip**: logos need a transparent background and no empty margin around the logo, or they look smaller and off-centre; enter each file's size in pixels (`width`, `height`). The speed is set in `app/globals.css` (`--animate-logo-strip`, seconds per set of logos). The strip stops for visitors who ask for reduced motion.
+- **Reduced motion** only covers the fade-ins and the logo strip. The parallax photo, the project carousel, the counting figures, the typing text and smooth scrolling still move.
 - **Very long single words** in large headings break mid-word on narrow phones instead of overflowing.
 - **Projects pagination** is not in the URL: after opening a project from page 2, going back shows page 1.
 - **Map** on the contact page is a Google Maps embed of Rotterdam (third-party, not the exact address).
 - **Contact form sender** is still Resend's test address until the domain is verified (see `docs/client-decisions.md`).
-- **Open client decisions**: draft service descriptions, missing activities, the role of brandveiligheid, the certification band (removed, may return), logo quality: `docs/client-decisions.md`.
+- **Open client decisions**: draft service descriptions, missing activities, the role of brandveiligheid, the SBB logo quality: `docs/client-decisions.md`.
 - **Visual tests** compare exact screenshots; run them in the Playwright Docker image (README) for reliable results. Locally `npm run start` logs 404s for Vercel's analytics scripts; they only exist on Vercel.
