@@ -56,7 +56,7 @@ export default function Contact() {
             />
             <FieldSet className="mb-12 lg:mb-24">
               <FieldGroup>
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid gap-6 sm:grid-cols-2">
                   <Field>
                     <FieldLabel htmlFor="name" className="2xl:text-xl">
                       Naam

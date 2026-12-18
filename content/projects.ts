@@ -227,6 +227,16 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * The three projects in the home page carousel, by slug, in display order.
+ * The other projects are on /projecten.
+ */
+export const homeProjectSlugs = [
+  "canvas-living-brainpark",
+  "corantijn",
+  "steegsche-velden",
+];
+
 export function projectPath(project: Project) {
   return `/projecten/${project.slug}`;
 }
@@ -237,4 +247,17 @@ export function getProject(slug: string) {
 
 export function getFeaturedProject() {
   return projects.find((project) => project.featured);
+}
+
+/** The home page carousel projects; a mistyped slug stops the build. */
+export function getHomeProjects() {
+  return homeProjectSlugs.map((slug) => {
+    const project = getProject(slug);
+    if (!project) {
+      throw new Error(
+        `homeProjectSlugs in content/projects.ts: no project with slug "${slug}".`,
+      );
+    }
+    return project;
+  });
 }

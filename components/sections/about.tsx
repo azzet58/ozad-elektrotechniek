@@ -26,7 +26,9 @@ export default function About() {
                 betrouwbare en innovatieve oplossingen voor bedrijven.
               </p>
             </FadeIn>
-            <div className="flex flex-wrap justify-between gap-x-6 gap-y-6 md:justify-start md:gap-x-20 lg:justify-between">
+            {/* Two columns, or four where the text runs full width (md);
+                never an uneven 3 + 1. */}
+            <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 lg:grid-cols-2 2xl:gap-y-12">
               {stats.map((stat) => (
                 <div key={stat.label} className="md:space-y-1 2xl:space-y-2">
                   <h3 className="font-heading text-3xl md:text-4xl 2xl:text-6xl">

@@ -1,4 +1,5 @@
 import type { Project } from "@/content/projects";
+import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layout/container";
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
@@ -6,7 +7,39 @@ import { FadeIn } from "@/components/animations/fade-in";
 import { TypingText } from "@/components/animations/typing-text";
 import { ParallaxImage } from "@/components/animations/parallax-image";
 
+type Detail = { label: string; value?: string | number };
+
+/** A detail only when it has a value. */
+function detail(label: string, value?: string | number): Detail[] {
+  return value === undefined || value === "" ? [] : [{ label, value }];
+}
+
+/**
+ * The project's details in three columns: who, what and where, when.
+ * Columns without details are left out, so the rest move up instead of
+ * leaving a gap.
+ */
+function getDetailColumns(project: Project) {
+  return [
+    [
+      ...detail("Opdrachtgever", project.client),
+      ...detail("Aannemer", project.contractor),
+    ],
+    [
+      ...detail("Locatie", project.location),
+      ...detail("Woningen", project.homes),
+      ...detail("Appartementen", project.apartments),
+      ...(project.stats ?? [])
+        .filter((stat) => stat.label || stat.value)
+        .map((stat) => ({ label: stat.label ?? "", value: stat.value })),
+    ],
+    [...detail("Looptijd", project.term)],
+  ].filter((column) => column.length > 0);
+}
+
 export default function ProjectDetails({ project }: { project: Project }) {
+  const detailColumns = getDetailColumns(project);
+
   return (
     <div data-nav-theme="light" className="py-24 lg:py-36">
       <Container>
@@ -34,64 +67,32 @@ export default function ProjectDetails({ project }: { project: Project }) {
             )}
           </div>
           <div className="rounded-b-md bg-blue-600 p-4 lg:p-8 2xl:p-12">
-            <div className="grid grid-cols-2 gap-x-4 text-xs md:grid-cols-3 md:text-sm lg:gap-x-8 lg:text-base 2xl:text-xl">
-              <div className="space-y-12">
-                {project.client && (
-                  <div>
-                    <p className="text-neutral-300">Opdrachtgever</p>
-                    <p className="text-white">{project.client}</p>
+            {detailColumns.length > 0 && (
+              <div className="grid grid-cols-2 gap-x-4 text-xs md:grid-cols-3 md:text-sm lg:gap-x-8 lg:text-base 2xl:text-xl">
+                {detailColumns.map((column, columnIndex) => (
+                  <div key={columnIndex} className="space-y-12">
+                    {column.map((detail, index) => (
+                      <div key={index}>
+                        <p className="text-neutral-300">{detail.label}</p>
+                        {detail.value !== undefined && (
+                          <p className="text-white">{detail.value}</p>
+                        )}
+                      </div>
+                    ))}
                   </div>
-                )}
-                {project.contractor && (
-                  <div>
-                    <p className="text-neutral-300">Aannemer</p>
-                    <p className="text-white">{project.contractor}</p>
-                  </div>
-                )}
+                ))}
               </div>
-              <div className="space-y-12">
-                {project.location && (
-                  <div>
-                    <p className="text-neutral-300">Locatie</p>
-                    <p className="text-white">{project.location}</p>
-                  </div>
+            )}
+            {project.description && (
+              <p
+                className={cn(
+                  "text-lg text-white md:text-2xl 2xl:text-4xl",
+                  detailColumns.length > 0 && "mt-12 lg:mt-24",
                 )}
-                {project.homes && (
-                  <div>
-                    <p className="text-neutral-300">Woningen</p>
-                    <p className="text-white">{project.homes}</p>
-                  </div>
-                )}
-                {project.apartments && (
-                  <div>
-                    <p className="text-neutral-300">Appartementen</p>
-                    <p className="text-white">{project.apartments}</p>
-                  </div>
-                )}
-                {project.stats &&
-                  project.stats.map((s, i) => (
-                    <div key={i}>
-                      <p className="text-neutral-300">{s.label}</p>
-                      {s.value && <p className="text-white">{s.value}</p>}
-                    </div>
-                  ))}
-              </div>
-              <div className="space-y-12">
-                {project.term && (
-                  <div>
-                    <p className="text-neutral-300">Looptijd</p>
-                    <p className="text-white">{project.term}</p>
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="mt-12 lg:mt-24">
-              {project.description && (
-                <p className="text-lg text-white md:text-2xl 2xl:text-4xl">
-                  {project.description}
-                </p>
-              )}
-            </div>
+              >
+                {project.description}
+              </p>
+            )}
           </div>
           {project.sections?.some(
             (section) => section.heading || section.paragraph || section.list,

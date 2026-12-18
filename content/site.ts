@@ -74,16 +74,21 @@ export const socialLinks = [
   },
 ] as const;
 
-/** Certificate logos in the footer (files in public/images/logos/). */
+/** Certification and training logos: in the footer and in the scrolling band
+ * below the home page hero (files in public/images/logos/certificates/). */
 export const certificates = [
-  { alt: "gpi Logo", src: "/images/logos/certificates/gpi-logo.webp" },
-  { alt: "SBB Logo", src: "/images/logos/certificates/sbb-logo.webp" },
-  { alt: "vca Logo", src: "/images/logos/certificates/vca-logo.webp" },
+  { alt: "GPI", src: "/images/logos/certificates/gpi-logo.webp" },
+  {
+    alt: "SBB: Wij leiden vakmensen op, erkend leerbedrijf",
+    src: "/images/logos/certificates/sbb-logo.webp",
+  },
+  { alt: "VCA", src: "/images/logos/certificates/vca-logo.webp" },
 ];
 
 /** Key figures on the home page; they count up when scrolled into view. */
 export const stats = [
   { value: 2000, suffix: "+", label: "Woningen" },
-  { value: 30, suffix: "+", label: "Medewerkers" },
+  { value: 50, suffix: "+", label: "Medewerkers" },
   { value: 20, suffix: "+", label: "Opdrachtgevers" },
+  { value: 15, suffix: "+", label: "Projecten per jaar" },
 ];

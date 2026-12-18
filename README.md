@@ -35,8 +35,8 @@ Most content lives in two files in `content/`. Edit, then check with `npm run de
 - `navLinks`: the main menu.
 - `footerColumns`, `legalLinks`: footer links.
 - `socialLinks`: footer icons (`linkedin`, `whatsapp` or `instagram`).
-- `certificates`: footer logos.
-- `stats`: the key figures on the home page (number, `+` suffix, label). Add or remove entries freely; the row wraps.
+- `certificates`: certification and training logos, shown in the footer and in the scrolling band below the home page hero. To add one, put the logo (official file, transparent background) in `public/images/logos/certificates/` and add `{ alt, src }`; `alt` says what the logo is. The band repeats and spaces the logos itself.
+- `stats`: the key figures on the home page (number, `+` suffix, label), counted up on scroll. Add or remove entries freely: they show in two columns, or four on tablets.
 
 **Projects: `content/projects.ts`**
 
@@ -44,8 +44,10 @@ Most content lives in two files in `content/`. Edit, then check with `npm run de
 - `slug` is the page address: `slug: "hat"` gives `/projecten/hat`. Do not change the slug of a published project; that breaks links and search results.
 - Put photos in `public/images/projects/` and refer to them as `/images/projects/<file>.webp`.
 - `featured: true` puts a project in the featured block on the home page. Give it to one project only.
+- `homeProjectSlugs`: the three projects in the home page carousel, in order. A slug that does not exist stops the build with a message.
+- Optional details (client, contractor, location, numbers, term, description) can be left out; the project page closes up around missing ones.
 
-**Page titles and descriptions**: each page calls `pageMetadata({ title, description, path })` from `lib/metadata.ts`, which also sets the canonical URL and the title, description and image shown when the page is shared. `app/layout.tsx` adds " | Özad Elektrotechniek" to the title. Pages without a title, such as the home page, use the defaults in `app/layout.tsx`.
+**Page titles and descriptions**: each page calls `pageMetadata({ title, description, path })` from `lib/metadata.ts`, which also sets the canonical URL and the title, description and image shown when the page is shared. Project pages share their own photo; other pages share `public/images/og-image.jpg` (hero photo with logo, 1200×630). `app/layout.tsx` adds " | Özad Elektrotechniek" to the title. Pages without a title, such as the home page, use the defaults in `app/layout.tsx`.
 
 **Sitemap**: `app/sitemap.ts` lists the main pages and every project automatically. Add a new top-level page there.
 
