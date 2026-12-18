@@ -3,6 +3,8 @@
  * Change them here; every page picks them up. See README, "Updating content".
  */
 
+import { servicesSection } from "@/content/services";
+
 export const company = {
   name: "Özad Elektrotechniek",
   legalName: "Özad Elektrotechniek B.V.",
@@ -34,7 +36,10 @@ export const navLinks: NavLink[] = [
 export const footerColumns = [
   {
     heading: "Diensten",
-    links: [{ title: "Alle vacatures", href: "/vacatures" }],
+    links: [
+      { title: "Onze diensten", href: `/#${servicesSection.id}` },
+      { title: "Alle vacatures", href: "/vacatures" },
+    ],
   },
   {
     heading: "Projecten",

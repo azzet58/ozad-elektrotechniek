@@ -1,41 +1,33 @@
 # Open client decisions
 
-Items waiting for the client. Nothing here is built yet. Last updated: 18 December 2026.
+Items waiting for the client. Last updated: 18 December 2026.
 
-## 1. Process sections (pending)
+## 1. Onze werkwijze (built, Over ons page)
 
-The client asked to remove "Ontwerp en engineering" from "both process sections" and renumber the steps. The site has no process sections: not in the code, its history or the live site. The phrase appears nowhere.
+Built in Phase 4C as a numbered list of the five steps the client supplied, on the Over ons page between the text and the photos ("Ontwerp en engineering" left out, as asked). The steps and their wording are the client's, unchanged; they are in `content/services.ts` (`processSteps`).
 
-Needed from the client:
+Open:
 
-- Do they want process sections added? If so, on which pages, and where on the page?
-- Is there a design or example (another site, a mockup) they are referring to?
+- **Heading.** "Onze werkwijze" is our choice. Confirm or give another.
+- **"Both process sections".** The client's request mentioned two process sections; the site had none. It now has one. Ask whether the steps should also appear elsewhere (the component can be placed on any page).
 
-Copy the client supplied (keep for when this is decided):
+## 2. Onze diensten (built, home page, partly draft copy)
 
-1. **Advies en inventarisatie**: Wij brengen de scope, uitgangspunten en randvoorwaarden in kaart.
-2. **Calculatie en voorbereiding**: Werkbegroting, materiaalstaten, planning en logistiek.
-3. **Realisatie**: Uitvoering met aandacht voor veiligheid, kwaliteit en samenwerking op de bouwlocatie.
-4. **Testen en inbedrijfstelling**: Beproeven, instellen en gecontroleerd in bedrijf nemen van installaties.
-5. **Oplevering en nazorg**: Documentatie, overdracht, garantie en service na oplevering.
+Built in Phase 4C on the home page, after the "Gespecialiseerd in…" block and before "Uitgelicht project": three text-only blocks (Woningbouw, Utiliteitsbouw, Renovatie). The footer's "Diensten" column links to it ("Onze diensten", `/#diensten`). Content in `content/services.ts` (`services`).
 
-## 2. Renovatie service (pending)
+Status of the copy:
 
-The client asked to add Renovatie "alongside Woningbouw and Utiliteitsbouw wherever the service categories are presented". The site has no service categories. "Nieuwbouw, utiliteitsbouw, renovatie & brandveiligheid" appears only in the home page heading and the site's meta description.
+- **Renovatie**: the client's description and four activities, unchanged.
+- **Woningbouw** (draft, not approved): "Elektrotechnische installaties voor nieuwbouwwoningen en appartementencomplexen."
+- **Utiliteitsbouw** (draft, not approved): "Elektrotechnische installaties voor bedrijfs- en utiliteitsgebouwen."
 
 Needed from the client:
 
-- Do they want a services section? If so, where?
-- Descriptions and activities for Woningbouw and Utiliteitsbouw (only Renovatie has copy).
-
-Copy the client supplied for Renovatie:
-
-> Het vernieuwen, uitbreiden en vervangen van elektrotechnische installaties in bestaande woningen.
->
-> - Elektrotechnische renovatie van woningen.
-> - Badkamer-, keuken- en toiletrenovatie (BKT).
-> - Uitbreiden en/of nieuw plaatsen van meterkasten.
-> - Aanleggen van nieuwe elektrotechnische installaties na sloopwerkzaamheden.
+- Approval of, or replacement for, the two draft descriptions.
+- Activities for Woningbouw and Utiliteitsbouw, if they want lists like Renovatie's. Without them those two blocks show only their description.
+- **Brandveiligheid.** The home heading and the site's description name brandveiligheid as a specialism; it is not one of the three services. Left unchanged: is it a separate service (then: description and activities), part of another, or should the heading change?
+- **Heading.** "Onze diensten" is our choice. Confirm or give another.
+- **Photos (optional).** The blocks are text-only, as agreed. If the client wants a photo per service, they supply one of their own work for each; no stock or unrelated project photos.
 
 ## 3. Certification band (removed, may return)
 

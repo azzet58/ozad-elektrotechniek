@@ -1,6 +1,7 @@
 import { PageLayout } from "@/components/layout/page-layout";
 import { Prose, ProseHeading } from "@/components/layout/prose";
 import { ImageGrid } from "@/components/layout/image-grid";
+import Process from "@/components/sections/process";
 import { FadeIn } from "@/components/animations/fade-in";
 import { TypingText } from "@/components/animations/typing-text";
 import type { Metadata } from "next";
@@ -42,6 +43,7 @@ export default function About() {
           );
         })}
       </Prose>
+      <Process dark className="mb-12 md:mb-24 2xl:mb-36" />
       <FadeIn>
         <ImageGrid images={aboutPage.images} />
       </FadeIn>

@@ -40,6 +40,7 @@ info@ozadelektrotechniek.nl
 KvK: 94848181
 BTW: NL866912459B01
 Diensten
+Onze diensten
 Alle vacatures
 Projecten
 Alle projecten
@@ -68,6 +69,7 @@ OpgeleverdNieuw KralingenRotterdam93 Woningen -> /projecten/nieuw-kralingen
 Özad Elektrotechniek op LinkedIn -> https://linkedin.com/in/abdullah-aydemir-00a13a205/
 Stuur ons een WhatsApp-bericht -> https://api.whatsapp.com/send?phone=31103220583
 Özad Elektrotechniek op Instagram -> https://instagram.com/ozadelektro
+Onze diensten -> /#diensten
 Alle vacatures -> /vacatures
 Alle projecten -> /projecten
 Over ons -> /over-ons

@@ -1,10 +1,11 @@
 import "./globals.css";
 import { anton, antonExt, inter, interExt } from "./fonts";
-import { ReactLenis, ScrollToTop } from "@/components/layout/smooth-scroll";
+import { ScrollToTop, SmoothScroll } from "@/components/layout/smooth-scroll";
 import "lenis/dist/lenis.css";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import { FadeIn } from "@/components/animations/fade-in";
+import { MotionPreferences } from "@/components/animations/motion-preferences";
 import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
@@ -51,18 +52,20 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col font-sans antialiased">
-        <ReactLenis root>
-          <ScrollToTop />
-          <header>
-            <Navbar />
-          </header>
-          <main className="grow">{children}</main>
-          <footer className="bg-neutral-900">
-            <FadeIn>
-              <Footer />
-            </FadeIn>
-          </footer>
-        </ReactLenis>
+        <SmoothScroll>
+          <MotionPreferences>
+            <ScrollToTop />
+            <header>
+              <Navbar />
+            </header>
+            <main className="grow">{children}</main>
+            <footer className="bg-neutral-900">
+              <FadeIn>
+                <Footer />
+              </FadeIn>
+            </footer>
+          </MotionPreferences>
+        </SmoothScroll>
         <Analytics />
         <SpeedInsights />
       </body>

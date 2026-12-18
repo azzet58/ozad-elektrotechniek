@@ -36,6 +36,12 @@ Text, photos, figures and links live in `content/`. Edit, then check with `npm r
 - `projectsSection`: headings of the project blocks. Which projects appear: `content/projects.ts`.
 - `careers`: heading, button and photo of the blue vacancies block.
 
+**Services and work process: `content/services.ts`**
+
+- `services`: the "Onze diensten" blocks on the home page, in order. Each has a `title`, a `description` and optionally `items` (a bullet list). Add a service by copying an entry.
+- `processSteps`: the "Onze werkwijze" steps on the Over ons page, numbered automatically in order.
+- `servicesSection`, `processSection`: the headings; `servicesSection.id` is the anchor the footer links to (`/#diensten`).
+
 **Subpages: `content/pages.ts`**
 
 - `aboutPage` (Over ons): title, text blocks (`heading` plus `paragraphs`), photos.

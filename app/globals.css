@@ -136,6 +136,12 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    /* In-page links land below the top of the window when the browser
+       handles them itself. Keep equal to ANCHOR_OFFSET in
+       components/layout/smooth-scroll.tsx. */
+    scroll-padding-top: 6rem;
+  }
   body {
     @apply bg-background text-foreground;
     /* Long words (Dutch compounds, e-mail addresses) wrap instead of

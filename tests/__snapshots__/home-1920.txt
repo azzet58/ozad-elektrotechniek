@@ -13,6 +13,17 @@ Medewerkers
 Opdrachtgevers
 15+
 Projecten per jaar
+Onze diensten
+Woningbouw
+Elektrotechnische installaties voor nieuwbouwwoningen en appartementencomplexen.
+Utiliteitsbouw
+Elektrotechnische installaties voor bedrijfs- en utiliteitsgebouwen.
+Renovatie
+Het vernieuwen, uitbreiden en vervangen van elektrotechnische installaties in bestaande woningen.
+Elektrotechnische renovatie van woningen.
+Badkamer-, keuken- en toiletrenovatie (BKT).
+Uitbreiden en/of nieuw plaatsen van meterkasten.
+Aanleggen van nieuwe elektrotechnische installaties na sloopwerkzaamheden.
 Uitgelicht project
 ODUM Merwede
 779 Appartementen
@@ -36,6 +47,7 @@ info@ozadelektrotechniek.nl
 KvK: 94848181
 BTW: NL866912459B01
 Diensten
+Onze diensten
 Alle vacatures
 Projecten
 Alle projecten
@@ -60,6 +72,7 @@ Bekijk onze vacatures -> /vacatures
 Özad Elektrotechniek op LinkedIn -> https://linkedin.com/in/abdullah-aydemir-00a13a205/
 Stuur ons een WhatsApp-bericht -> https://api.whatsapp.com/send?phone=31103220583
 Özad Elektrotechniek op Instagram -> https://instagram.com/ozadelektro
+Onze diensten -> /#diensten
 Alle vacatures -> /vacatures
 Alle projecten -> /projecten
 Over ons -> /over-ons

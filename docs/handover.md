@@ -1,6 +1,6 @@
 # Handover: structure, content and layout
 
-A practical guide to the codebase after the refactoring (phases 0–4B). For running the tests and approving visual changes, see the README, "Testing".
+A practical guide to the codebase after the refactoring (phases 0–4C). For running the tests and approving visual changes, see the README, "Testing".
 
 ## 1. Codebase structure
 
@@ -34,10 +34,12 @@ Pages and sections contain layout; `content/` contains what visitors read and se
 | Home                      | `/`                  | `app/page.tsx` (order of sections)                                     | `content/home.ts`                                                                           |
 | – Hero (video, title)     |                      | `components/sections/hero.tsx`                                         | `content/home.ts` (`hero`)                                                                  |
 | – About Us block, figures |                      | `components/sections/about.tsx`                                        | `content/home.ts` (`about`)                                                                 |
+| – Onze diensten           | `/#diensten`         | `components/sections/services.tsx`                                     | `content/services.ts` (`servicesSection`, `services`)                                       |
 | – Featured project        |                      | `components/sections/featured-project.tsx`                             | `content/projects.ts` (`featured: true`)                                                    |
 | – Project carousel        |                      | `components/sections/projects-carousel.tsx`                            | `content/projects.ts` (`homeProjectSlugs`)                                                  |
 | – Vacancies block         |                      | `components/sections/careers.tsx`                                      | `content/home.ts` (`careers`)                                                               |
 | Over ons                  | `/over-ons`          | `app/over-ons/page.tsx`                                                | `content/pages.ts` (`aboutPage`)                                                            |
+| – Onze werkwijze (steps)  |                      | `components/sections/process.tsx`                                      | `content/services.ts` (`processSection`, `processSteps`)                                    |
 | Vacatures                 | `/vacatures`         | `app/vacatures/page.tsx`                                               | `content/pages.ts` (`vacanciesPage`)                                                        |
 | Projecten                 | `/projecten`         | `components/projects/projects-list.tsx`                                | `content/projects.ts`                                                                       |
 | Project page              | `/projecten/<slug>`  | `app/projecten/[project]/project-details.tsx`                          | `content/projects.ts`                                                                       |
@@ -56,13 +58,14 @@ Pages and sections contain layout; `content/` contains what visitors read and se
 | Legal texts                           | `app/disclaimer/page.tsx`, `app/privacyverklaring/page.tsx`                                                                                                               |
 | Images                                | Put the file in `public/images/…` and change the path (`src`) in the content file; `/images/x.webp` means `public/images/x.webp`. Give each image an `alt` describing it. |
 | Key figures (stats)                   | `content/home.ts`, `about.stats`                                                                                                                                          |
+| Services and work process steps       | `content/services.ts`: `services` (title, description, optional `items` list) and `processSteps` (title, description; numbered automatically)                             |
 | Projects                              | `content/projects.ts` (see README, "Updating content")                                                                                                                    |
 | Certification logos                   | `content/site.ts`, `certificates`; files in `public/images/logos/certificates/`                                                                                           |
 | Phone, e-mail, KvK, BTW, social links | `content/site.ts`                                                                                                                                                         |
 | Menu and footer links                 | `content/site.ts`                                                                                                                                                         |
 | Search engine title and description   | the `pageMetadata({ … })` call at the top of each `app/<page>/page.tsx`                                                                                                   |
 
-Texts can be longer or shorter than now: sections grow with their content, and lists (figures, vacancies, text blocks, photos, logos, projects) accept any number of items.
+Texts can be longer or shorter than now: sections grow with their content, and lists (figures, vacancies, text blocks, photos, logos, projects, services, steps) accept any number of items.
 
 ## 4. Shared layout, spacing and responsive styles
 
@@ -73,7 +76,9 @@ Texts can be longer or shorter than now: sections grow with their content, and l
 - **Photo grid**: `ImageGrid` in `components/layout/image-grid.tsx` (Over ons, project pages).
 - **Breakpoints** (Tailwind prefixes): `sm` 425px (custom, set in `app/globals.css`), `md` 768px, `lg` 1024px, `xl` 1280px, `2xl` 1536px. Classes without a prefix apply to phones; a prefixed class applies from that width up, e.g. `text-4xl md:text-5xl 2xl:text-7xl`.
 - **Colours and fonts**: blue is Tailwind's `blue-600`; headings use `font-heading` (Anton), body text Inter. Set in `app/globals.css` and `app/fonts.ts`.
-- **Animations**: `components/animations/`.
+- **Services and steps**: `services.tsx` places the services side by side from 1024px, as many columns as fit at about 256px each; below that they stack. `process.tsx` shows up to five steps in one row from 1280px; with six or more, or below 1280px, they form a numbered list with the full width for each description. The step component takes `dark` for black pages and can be placed on any page.
+- **In-page links** (e.g. `/#diensten`): give the section an `id` and link to `/#<id>`. Smooth scrolling handles the jump and lands 96px below the top of the window (`ANCHOR_OFFSET` in `components/layout/smooth-scroll.tsx`, `scroll-padding-top` in `app/globals.css`; keep them equal).
+- **Animations**: `components/animations/`. Visitors who ask their system for reduced motion get fade-ins without the upward movement (`components/animations/motion-preferences.tsx`).
 
 ## 5. Example: updating the homepage About Us section
 
@@ -103,7 +108,7 @@ Then check it with `npm run dev` (section 7). The photo's height follows the tex
 
 ## 6. Example: adding a new section with the existing patterns
 
-The example adds a short "Veelgestelde vragen" block to the home page; it only shows the pattern (it is not a planned section).
+`components/sections/services.tsx` with `content/services.ts` is a real, small example of this pattern. The example below adds a short "Veelgestelde vragen" block to the home page; it only shows the pattern (it is not a planned section).
 
 1. Add the content to `content/home.ts`:
 
@@ -199,9 +204,12 @@ A pushed commit can be undone with `git revert <commit>`, which adds a commit th
 - **Careers photo `alt`** is "Over Özad Elektrotechniek", which does not describe the photo. A content choice; change it in `content/home.ts`.
 - **Project carousel** (home): cards have fixed widths on desktop (500px, 1024px from 2xl) so the row can slide sideways while scrolling; it is tuned for three projects. More projects work, but the last may not fully slide into view.
 - **About and vacancies blocks**: from tablet/desktop the photo's height follows the text beside it, so a very short text gives a short photo.
+- **Four or more services** between 1024 and 1279px: three fit in a row, so a fourth sits alone on the next row. From 1280px four fit in one row. A content-only change; if it matters, adjust the column width in `services.tsx`.
+- **Six or more process steps** show as a list at every width (five is the most that stays readable in one row).
+- **Reduced motion** only covers the fade-ins. The parallax photo, the project carousel, the counting figures, the typing text and smooth scrolling still move.
 - **Very long single words** in large headings break mid-word on narrow phones instead of overflowing.
 - **Projects pagination** is not in the URL: after opening a project from page 2, going back shows page 1.
 - **Map** on the contact page is a Google Maps embed of Rotterdam (third-party, not the exact address).
 - **Contact form sender** is still Resend's test address until the domain is verified (see `docs/client-decisions.md`).
-- **Open client decisions**: process and service sections, the certification band (removed, may return), logo quality: `docs/client-decisions.md`.
+- **Open client decisions**: draft service descriptions, missing activities, the role of brandveiligheid, the certification band (removed, may return), logo quality: `docs/client-decisions.md`.
 - **Visual tests** compare exact screenshots; run them in the Playwright Docker image (README) for reliable results. Locally `npm run start` logs 404s for Vercel's analytics scripts; they only exist on Vercel.
