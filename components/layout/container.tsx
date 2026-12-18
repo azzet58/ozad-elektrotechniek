@@ -1,10 +1,12 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The site's content width and side padding; every page and section uses
- * it, so content lines up with the menu. `wide` is used by the home page
- * project blocks, which run wider than the rest of the page. The widths are
- * set in app/globals.css (--container-site, --container-site-wide).
+ * The site's content width and side padding; pages and sections use it,
+ * so content lines up with the menu. The home About and Careers sections
+ * line up through --site-edge instead, so their photos can run wider.
+ * `wide` is used by the home page project blocks, which run wider than the
+ * rest of the page. The widths are set in app/globals.css
+ * (--container-site, --container-site-wide).
  */
 export function Container({
   wide = false,

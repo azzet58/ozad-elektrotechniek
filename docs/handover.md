@@ -33,7 +33,6 @@ Pages and sections contain layout; `content/` contains what visitors read and se
 | Footer                    | all pages            | `components/layout/footer.tsx`                                         | `content/site.ts` (`company`, `footerColumns`, `legalLinks`, `socialLinks`, `certificates`) |
 | Home                      | `/`                  | `app/page.tsx` (order of sections)                                     | `content/home.ts`                                                                           |
 | – Hero (video, title)     |                      | `components/sections/hero.tsx`                                         | `content/home.ts` (`hero`)                                                                  |
-| – Certification logos     |                      | `components/sections/certificates-band.tsx`                            | `content/site.ts` (`certificates`)                                                          |
 | – About Us block, figures |                      | `components/sections/about.tsx`                                        | `content/home.ts` (`about`)                                                                 |
 | – Featured project        |                      | `components/sections/featured-project.tsx`                             | `content/projects.ts` (`featured: true`)                                                    |
 | – Project carousel        |                      | `components/sections/projects-carousel.tsx`                            | `content/projects.ts` (`homeProjectSlugs`)                                                  |
@@ -67,14 +66,14 @@ Texts can be longer or shorter than now: sections grow with their content, and l
 
 ## 4. Shared layout, spacing and responsive styles
 
-- **Content width**: `app/globals.css`, `--container-site` (1700px) and `--container-site-wide` (2200px, home project blocks). Used by `Container` (`components/layout/container.tsx`), which also sets the side padding (16px on phones, 32px from 768px). Every page and section uses it, so everything lines up with the menu.
-- **Photos against the content edge** (home About and vacancies block): `--site-edge` in `app/globals.css`.
+- **Content width**: `app/globals.css`, `--container-site` (1700px) and `--container-site-wide` (2200px, home project blocks). Used by `Container` (`components/layout/container.tsx`), which also sets the side padding (16px on phones, 32px from 768px). Every page and section uses it, so everything lines up with the menu; the home About and vacancies blocks line up through `--site-edge` instead (below).
+- **Photos running past the content width** (home About and vacancies block): these two sections are split into two halves of the window with CSS Grid. The text keeps to the content edge through `--site-edge` (`app/globals.css`); the photo fills its half to near the window edge, and its height follows the text. Both sections carry the `@container` class, which `--site-edge` measures against.
 - **Subpage frame**: `PageLayout` in `components/layout/page-layout.tsx`: space below the menu and above the footer, content width, breadcrumb, title (h1) and the space under it (`textPage` for pages that are mainly text). `PageHeader` is the breadcrumb and title alone (used by the contact page, where the map runs full width).
 - **Running text**: `Prose`, `ProseSection` and `ProseHeading` in `components/layout/prose.tsx`: centred column, text size and colour, heading style, and automatic styling of links and bullet lists.
 - **Photo grid**: `ImageGrid` in `components/layout/image-grid.tsx` (Over ons, project pages).
 - **Breakpoints** (Tailwind prefixes): `sm` 425px (custom, set in `app/globals.css`), `md` 768px, `lg` 1024px, `xl` 1280px, `2xl` 1536px. Classes without a prefix apply to phones; a prefixed class applies from that width up, e.g. `text-4xl md:text-5xl 2xl:text-7xl`.
 - **Colours and fonts**: blue is Tailwind's `blue-600`; headings use `font-heading` (Anton), body text Inter. Set in `app/globals.css` and `app/fonts.ts`.
-- **Animations**: `components/animations/`. Each respects the visitor's reduced-motion setting where it moves continuously (certificate band).
+- **Animations**: `components/animations/`.
 
 ## 5. Example: updating the homepage About Us section
 
@@ -199,10 +198,10 @@ A pushed commit can be undone with `git revert <commit>`, which adds a commit th
 - **Content inconsistency for the client**: the About Us text and the Over ons page say "meer dan 1000 woningen", the figures say 2.000+. Not changed; it is the client's text.
 - **Careers photo `alt`** is "Over Özad Elektrotechniek", which does not describe the photo. A content choice; change it in `content/home.ts`.
 - **Project carousel** (home): cards have fixed widths on desktop (500px, 1024px from 2xl) so the row can slide sideways while scrolling; it is tuned for three projects. More projects work, but the last may not fully slide into view.
-- **About and vacancies blocks**: from desktop the photo is positioned against the section and takes ¾ of its height, so a very short text gives a short photo.
+- **About and vacancies blocks**: from tablet/desktop the photo's height follows the text beside it, so a very short text gives a short photo.
 - **Very long single words** in large headings break mid-word on narrow phones instead of overflowing.
 - **Projects pagination** is not in the URL: after opening a project from page 2, going back shows page 1.
 - **Map** on the contact page is a Google Maps embed of Rotterdam (third-party, not the exact address).
 - **Contact form sender** is still Resend's test address until the domain is verified (see `docs/client-decisions.md`).
-- **Open client decisions**: process and service sections, certification band placement and logo quality: `docs/client-decisions.md`.
+- **Open client decisions**: process and service sections, the certification band (removed, may return), logo quality: `docs/client-decisions.md`.
 - **Visual tests** compare exact screenshots; run them in the Playwright Docker image (README) for reliable results. Locally `npm run start` logs 404s for Vercel's analytics scripts; they only exist on Vercel.

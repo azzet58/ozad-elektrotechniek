@@ -49,7 +49,7 @@ Text, photos, figures and links live in `content/`. Edit, then check with `npm r
 - `navLinks`: the main menu.
 - `footerColumns`, `legalLinks`: footer links.
 - `socialLinks`: footer icons (`linkedin`, `whatsapp` or `instagram`).
-- `certificates`: certification and training logos, shown in the footer and in the scrolling band below the home page hero. To add one, put the logo (official file, transparent background) in `public/images/logos/certificates/` and add `{ alt, src }`; `alt` says what the logo is. The band repeats and spaces the logos itself.
+- `certificates`: certification and training logos, shown in the footer. To add one, put the logo (official file, transparent background) in `public/images/logos/certificates/` and add `{ alt, src }`; `alt` says what the logo is.
 
 **Projects: `content/projects.ts`**
 

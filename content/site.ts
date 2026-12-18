@@ -74,8 +74,8 @@ export const socialLinks = [
   },
 ] as const;
 
-/** Certification and training logos: in the footer and in the scrolling band
- * below the home page hero (files in public/images/logos/certificates/). */
+/** Certification and training logos in the footer (files in
+ * public/images/logos/certificates/). */
 export const certificates = [
   { alt: "GPI", src: "/images/logos/certificates/gpi-logo.webp" },
   {

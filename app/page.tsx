@@ -1,6 +1,5 @@
 import Hero from "@/components/sections/hero";
 import About from "@/components/sections/about";
-import CertificatesBand from "@/components/sections/certificates-band";
 import FeaturedProject from "@/components/sections/featured-project";
 import ProjectsCarousel from "@/components/sections/projects-carousel";
 import Careers from "@/components/sections/careers";
@@ -16,7 +15,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <CertificatesBand />
       <About />
       <FadeIn>
         <FeaturedProject />

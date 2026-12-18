@@ -11,13 +11,6 @@
 }
 
 @theme inline {
-  /* Certificates band: each row moves its own width, then repeats. */
-  --animate-marquee: marquee 40s linear infinite;
-  @keyframes marquee {
-    to {
-      transform: translateX(-100%);
-    }
-  }
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-mono: var(--font-geist-mono);
@@ -65,11 +58,12 @@
 }
 
 :root {
-  /* Distance from the window edge to the content edge, for photos that are
-     positioned against a full-width section (home About and Careers): the
-     Container padding (2rem from md), plus the margin left over on screens
-     wider than the content width. */
-  --site-edge: max(2rem, calc((100% - var(--container-site)) / 2 + 2rem));
+  /* Distance from the section edge to the content edge, for full-width
+     sections whose photos run past the content width (home About and
+     Careers): the Container padding (2rem from md) plus the margin left
+     over on screens wider than the content width. 100cqw is the width of
+     the nearest element with the `@container` class (the section). */
+  --site-edge: max(2rem, calc((100cqw - var(--container-site)) / 2 + 2rem));
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

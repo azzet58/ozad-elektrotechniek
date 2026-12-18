@@ -37,16 +37,15 @@ Copy the client supplied for Renovatie:
 > - Uitbreiden en/of nieuw plaatsen van meterkasten.
 > - Aanleggen van nieuwe elektrotechnische installaties na sloopwerkzaamheden.
 
-## 3. Certification band (built, to confirm)
+## 3. Certification band (removed, may return)
 
-Built in Phase 4: GPI, SBB ("Wij leiden vakmensen op") and VCA logos scrolling below the home page hero (`components/sections/certificates-band.tsx`, logos in `content/site.ts`).
+A scrolling band of the GPI, SBB ("Wij leiden vakmensen op") and VCA logos was built below the home page hero in Phase 4 and removed again after review (Phase 4B). The logos remain in the footer and in `content/site.ts` (`certificates`); the removed component is in the git history (commit a693bf4, `components/sections/certificates-band.tsx`).
 
-To confirm with the client:
+Open if the band returns:
 
-- **Placement.** Directly below the hero. On desktop the hero fills the screen, so the band is the first thing seen after scrolling. Alternative: inside the hero, or after the "Gespecialiseerd in…" section.
-- **SBB logo quality.** The file is 109×109 px and looks slightly soft on high-resolution screens. Needed: the official SBB "Erkend leerbedrijf" logo at 400 px or more (or SVG), from the client or SBB. Do not download an unofficial copy.
-- **Colour.** Logos are grey, matching the footer. Full colour is a one-line change.
-- **Heading.** The band has no visible heading (screen readers hear "Certificeringen en opleiding"). Add a visible one only with wording the client approves.
+- **Placement.** Below the hero, inside the hero, or after the "Gespecialiseerd in…" section.
+- **SBB logo quality.** The file is 109×109 px and looks slightly soft on high-resolution screens (also in the footer). Needed: the official SBB "Erkend leerbedrijf" logo at 400 px or more (or SVG), from the client or SBB. Do not download an unofficial copy.
+- **Colour and heading.** Grey like the footer, or full colour; a visible heading only with wording the client approves.
 
 ## 4. Contact form sender (waiting on domain verification)
 
