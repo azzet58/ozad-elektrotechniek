@@ -75,7 +75,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
                 <div key={columnIndex} className="space-y-12">
                   {column.map((detail, index) => (
                     <div key={index}>
-                      <p className="text-neutral-300">{detail.label}</p>
+                      <p className="text-neutral-100">{detail.label}</p>
                       {detail.value !== undefined && (
                         <p className="text-white">{detail.value}</p>
                       )}

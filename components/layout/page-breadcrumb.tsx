@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { Fragment } from "react";
 import {
   Breadcrumb,
@@ -25,7 +26,12 @@ export function PageBreadcrumb({
 
   return (
     <Breadcrumb className="mb-4 lg:mb-6">
-      <BreadcrumbList className="text-xs md:text-sm 2xl:text-base">
+      <BreadcrumbList
+        className={cn(
+          "text-xs md:text-sm 2xl:text-base",
+          dark && "text-neutral-400",
+        )}
+      >
         {trail.map((item) => (
           <Fragment key={item.href}>
             <BreadcrumbItem>

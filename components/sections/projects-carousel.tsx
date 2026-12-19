@@ -8,12 +8,18 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { ProjectCard } from "@/components/projects/project-card";
 import { useIsDesktop } from "@/lib/use-is-desktop";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { projectsSection } from "@/content/home";
 
-/** Home page project row; on desktop it slides sideways while scrolling. */
+/**
+ * Home page project row; on desktop it slides sideways while scrolling. With
+ * reduced motion it stands still and scrolls sideways by itself instead, so
+ * every project stays reachable.
+ */
 export default function ProjectsCarousel() {
   const containerRef = useRef(null);
   const isDesktop = useIsDesktop();
+  const reduced = usePrefersReducedMotion() === true;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -23,7 +29,7 @@ export default function ProjectsCarousel() {
   const x = useTransform(
     scrollYProgress,
     [0, 1],
-    isDesktop ? ["0%", "-40%"] : ["0%", "0%"],
+    isDesktop && !reduced ? ["0%", "-40%"] : ["0%", "0%"],
   );
 
   return (
@@ -42,7 +48,10 @@ export default function ProjectsCarousel() {
           </Link>
         </div>
       </Container>
-      <div ref={containerRef} className="overflow-hidden">
+      <div
+        ref={containerRef}
+        className={reduced ? "overflow-x-auto" : "overflow-hidden"}
+      >
         <motion.div
           style={{ x }}
           className="flex flex-col gap-4 bg-neutral-50 px-4 will-change-transform md:px-8 lg:flex-row lg:pl-64"

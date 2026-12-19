@@ -23,8 +23,22 @@ export default function Footer() {
         <div className="justify-between gap-12 space-y-12 text-sm font-medium lg:flex 2xl:text-base">
           <div className="space-y-8 text-neutral-300 lg:space-y-8">
             <ul className="text-white">
-              <li>{company.phone}</li>
-              <li>{company.email}</li>
+              <li>
+                <a
+                  href={`tel:${company.phoneLink}`}
+                  className="transition-colors hover:text-neutral-300"
+                >
+                  {company.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${company.email}`}
+                  className="transition-colors hover:text-neutral-300"
+                >
+                  {company.email}
+                </a>
+              </li>
             </ul>
             <ul>
               <li>
@@ -49,19 +63,21 @@ export default function Footer() {
           </div>
           <div className="grid grid-cols-2 gap-12 text-sm font-medium text-neutral-300 md:grid-cols-3 2xl:text-base">
             {footerColumns.map((column) => (
-              <ul key={column.heading} className="space-y-2">
+              <div key={column.heading}>
                 <p className="mb-4 font-bold text-white">{column.heading}</p>
-                {column.links.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="transition-colors hover:text-white"
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                <ul className="space-y-2">
+                  {column.links.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="transition-colors hover:text-white"
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>

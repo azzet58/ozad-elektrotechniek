@@ -29,9 +29,9 @@ export default function About() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 lg:grid-cols-2 2xl:gap-y-12">
           {about.stats.map((stat) => (
             <div key={stat.label} className="md:space-y-1 2xl:space-y-2">
-              <h3 className="font-heading text-3xl md:text-4xl 2xl:text-6xl">
+              <p className="font-heading text-3xl md:text-4xl 2xl:text-6xl">
                 <Counter to={stat.value} suffix={stat.suffix} />
-              </h3>
+              </p>
               <p className="text-xs font-medium md:text-sm 2xl:text-xl">
                 {stat.label}
               </p>

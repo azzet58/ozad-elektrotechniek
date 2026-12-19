@@ -11,6 +11,7 @@ import {
 import { Pause, Play } from "lucide-react";
 import { certificates } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 /**
  * Certification and training logos (content/site.ts, `certificates`) moving
@@ -48,22 +49,6 @@ const logos = Array.from({ length: LOGO_SETS }, (_, set) =>
     lastOfSet: index === certificates.length - 1,
   })),
 ).flat();
-
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-
-/** The visitor's reduced-motion setting, followed live. `null` until known
- * (server render and first client render), so both render the same. */
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState<boolean | null>(null);
-  useEffect(() => {
-    const query = window.matchMedia(REDUCED_MOTION);
-    const update = () => setReduced(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return reduced;
-}
 
 export default function CertificatesStrip() {
   const reduced = usePrefersReducedMotion();
@@ -177,7 +162,7 @@ export default function CertificatesStrip() {
         aria-label={playing ? "Pauzeer de animatie" : "Start de animatie"}
         // In the corner, in the strip's padding, clear of the logos.
         className={cn(
-          "absolute right-1 bottom-1 flex size-6 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition-colors hover:text-neutral-800 md:right-2 md:bottom-2 md:size-7",
+          "absolute right-1 bottom-1 flex size-6 cursor-pointer items-center justify-center rounded-full text-neutral-500 transition-colors hover:text-neutral-800 md:right-2 md:bottom-2 md:size-7",
           unknown && "motion-reduce:hidden",
         )}
       >

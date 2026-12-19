@@ -70,7 +70,12 @@ export default function Process({
                 >
                   {step.title}
                 </h3>
-                <p className="font-medium text-neutral-500 2xl:text-xl">
+                <p
+                  className={cn(
+                    "font-medium 2xl:text-xl",
+                    dark ? "text-neutral-400" : "text-neutral-500",
+                  )}
+                >
                   {step.description}
                 </p>
               </div>

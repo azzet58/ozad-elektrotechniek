@@ -22,7 +22,7 @@ export default function Careers() {
           className="absolute inset-0 object-cover"
         />
       </div>
-      <div className="z-10 col-start-1 row-start-2 row-end-4 min-w-0 space-y-12 bg-blue-600/90 px-4 pt-14 pb-12 md:col-start-2 md:col-end-4 md:row-start-1 md:row-end-2 md:space-y-36 md:rounded-tl-md md:pt-24 md:pr-(--site-edge) md:pb-24 md:pl-18 lg:pt-36 lg:pb-36 lg:pl-24 2xl:space-y-64 2xl:pt-50 2xl:pb-64 2xl:pl-40">
+      <div className="z-10 col-start-1 row-start-2 row-end-4 min-w-0 space-y-12 bg-blue-600/90 px-4 pt-14 pb-12 [--focus-color:var(--color-white)] md:col-start-2 md:col-end-4 md:row-start-1 md:row-end-2 md:space-y-36 md:rounded-tl-md md:pt-24 md:pr-(--site-edge) md:pb-24 md:pl-18 lg:pt-36 lg:pb-36 lg:pl-24 2xl:space-y-64 2xl:pt-50 2xl:pb-64 2xl:pl-40">
         <FadeIn>
           <h2 className="text-4xl leading-tight font-bold text-white 2xl:text-7xl">
             {careers.heading}

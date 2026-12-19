@@ -130,6 +130,7 @@ export default function Navbar() {
                     ) : (
                       <Link
                         href={item.href}
+                        aria-current={isActive ? "page" : undefined}
                         className={`flex items-center gap-1 transition-colors ${
                           isActive
                             ? "text-blue-600"
@@ -189,6 +190,7 @@ export default function Navbar() {
                   <FadeIn>
                     <Link
                       href={item.href}
+                      aria-current={isActive ? "page" : undefined}
                       className={`flex items-center gap-1 text-3xl font-medium transition-colors ${
                         isActive
                           ? "text-blue-600"

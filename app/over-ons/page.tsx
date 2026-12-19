@@ -24,7 +24,7 @@ export default function About() {
 
   return (
     <PageLayout title={aboutPage.title} breadcrumb="Over ons" dark textPage>
-      <Prose className="mb-12 md:mb-24 2xl:mb-36">
+      <Prose className="mb-12 text-neutral-400 md:mb-24 2xl:mb-36">
         {aboutPage.sections.map((section) => {
           const headingDelay = step++ * STEP;
           return (

@@ -1,3 +1,4 @@
+Naar de inhoud
 Vacatures
 Projecten
 Over ons
@@ -22,6 +23,7 @@ Contact
 Disclaimer
 Privacyverklaring
 --- links ---
+Naar de inhoud -> #inhoud
 (no text) -> /
 Vacatures -> /vacatures
 Projecten -> /projecten
@@ -31,6 +33,8 @@ Home -> /
 Stuur ons een WhatsApp-bericht -> https://api.whatsapp.com/send?phone=31103220583
 Bel ons -> tel:+31103220583
 Stuur ons een e-mail -> mailto:info@ozadelektrotechniek.nl
++31 10 3220583 -> tel:+31103220583
+info@ozadelektrotechniek.nl -> mailto:info@ozadelektrotechniek.nl
 Özad Elektrotechniek op LinkedIn -> https://linkedin.com/in/abdullah-aydemir-00a13a205/
 Stuur ons een WhatsApp-bericht -> https://api.whatsapp.com/send?phone=31103220583
 Özad Elektrotechniek op Instagram -> https://instagram.com/ozadelektro

@@ -152,3 +152,13 @@
     @apply text-primary-foreground bg-black;
   }
 }
+
+/* Keyboard focus: a clear blue outline around every link, button and field,
+   also those whose classes switch the outline off (deliberately outside the
+   layers, so no utility class overrides it). Sections with a blue background
+   set --focus-color to white. Not on elements that only receive focus from
+   code (tabindex="-1"), such as the projects list after paging. */
+:focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--focus-color, var(--color-blue-600));
+  outline-offset: 2px;
+}

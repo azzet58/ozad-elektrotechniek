@@ -21,7 +21,16 @@ for (const viewport of SCREENSHOT_VIEWPORTS) {
         await settle(page);
 
         const content = await page.evaluate(() => {
-          const text = document.body.innerText
+          // Text hidden from screen readers is left out: animated copies
+          // (letter-by-letter headings, counters, repeated logos) have a
+          // readable version next to them, which is recorded once.
+          const hidden = document.createElement("style");
+          hidden.textContent =
+            '[aria-hidden="true"] { display: none !important; }';
+          document.head.append(hidden);
+          const rawText = document.body.innerText;
+          hidden.remove();
+          const text = rawText
             .replace(/[ \t]+/g, " ")
             .replace(/\n\s*\n+/g, "\n")
             .trim();

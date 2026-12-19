@@ -12,6 +12,14 @@ import { Analytics } from "@vercel/analytics/next";
 import { company } from "@/content/site";
 import { sharedOpenGraph } from "@/lib/metadata";
 
+// Elements that animate in start invisible (inline opacity 0); counters
+// show their final value.
+const NO_SCRIPT_CSS = [
+  '[style*="opacity:0"]{opacity:1!important;transform:none!important}',
+  "[data-counter-value]{display:none}",
+  "[data-counter-final]{visibility:visible!important}",
+].join("");
+
 export const metadata: Metadata = {
   metadataBase: new URL(company.url),
   // Pages set only their own name, e.g. "Contact" -> "Contact | Özad
@@ -52,13 +60,28 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col font-sans antialiased">
+        {/* Without JavaScript nothing fades in or counts up: show it all. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: `<style>${NO_SCRIPT_CSS}</style>`,
+          }}
+        />
         <SmoothScroll>
           <MotionPreferences>
             <ScrollToTop />
+            {/* First stop for the Tab key: skips the menu. */}
+            <a
+              href="#inhoud"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-60 focus:rounded-full focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+            >
+              Naar de inhoud
+            </a>
             <header>
               <Navbar />
             </header>
-            <main className="grow">{children}</main>
+            <main id="inhoud" tabIndex={-1} className="grow outline-none">
+              {children}
+            </main>
             <footer className="bg-neutral-900">
               <FadeIn>
                 <Footer />

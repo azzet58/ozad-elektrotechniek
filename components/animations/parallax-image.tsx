@@ -5,6 +5,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useIsDesktop } from "@/lib/use-is-desktop";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 export function ParallaxImage({
   src,
@@ -27,7 +28,10 @@ export function ParallaxImage({
   priority?: boolean;
 }) {
   const sectionRef = useRef(null);
+  // Only on desktop, and not for visitors who prefer reduced motion.
   const isDesktop = useIsDesktop();
+  const reduced = usePrefersReducedMotion();
+  const moves = isDesktop && reduced === false;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -37,7 +41,7 @@ export function ParallaxImage({
   const y = useTransform(
     scrollYProgress,
     [0, 1],
-    isDesktop ? [from, to] : ["0%", "0%"],
+    moves ? [from, to] : ["0%", "0%"],
   );
 
   return (
@@ -46,7 +50,7 @@ export function ParallaxImage({
         style={{ y }}
         className={cn(
           "absolute inset-0 will-change-transform",
-          isDesktop ? "h-[140%]" : "h-full",
+          moves ? "h-[140%]" : "h-full",
         )}
       >
         <Image
