@@ -1,2 +1,12 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Text files use LF line endings in the repository and in every checkout,
+# also on Windows. Prettier's check and the text snapshots
+# (tests/__snapshots__/*.txt) compare line endings, so CRLF copies fail.
+* text=auto eol=lf
+
+# Never converted.
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.mp4 binary
+*.woff2 binary

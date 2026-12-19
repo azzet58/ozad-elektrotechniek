@@ -22,8 +22,9 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
  * looks identical, so the loop has no seam. Every logo is followed by the
  * same gap, also the last of a set, and logo widths are rounded to whole
  * pixels, so all sets are equally wide. The set width is measured from the
- * rendered row and follows screen size changes. Eight sets fill screens up
- * to about 4400px wide.
+ * rendered row and follows screen size changes. The number of sets follows
+ * from the logos (LOGO_SETS below), so adding or removing a logo needs no
+ * other change.
  *
  * Pausing (button, or the mouse over the strip) stops the row where it is.
  * The row also stops while it is off screen. With reduced motion the logos
@@ -31,11 +32,38 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
  *
  * Only the first set is read out by screen readers.
  */
-const LOGO_SETS = 8;
+// Widest screen the strip fills without a gap (e.g. 4K and ultra-wide).
+const MAX_SCREEN_WIDTH = 4400;
 
-// Seconds to move one set of logos: about the client's reference speed.
-// Lower is faster.
-const SECONDS_PER_SET = 75;
+// Logo height and gap per screen size, in px; keep equal to the
+// --logo-height and mr-* classes on the row below.
+const LAYOUTS = [
+  { upTo: 767, height: 40, gap: 72 }, // below md
+  { upTo: 1535, height: 48, gap: 88 }, // md
+  { upTo: MAX_SCREEN_WIDTH, height: 64, gap: 120 }, // 2xl
+];
+
+/**
+ * Sets needed so the row is always at least one set wider than the screen
+ * (the loop moves one set before jumping back): calculated from the logos'
+ * widths at each screen size, for the widest screen of that size.
+ */
+const LOGO_SETS = Math.max(
+  2,
+  ...LAYOUTS.map(({ upTo, height, gap }) => {
+    const setWidth = certificates.reduce(
+      (total, logo) =>
+        total + Math.round((height * logo.width) / logo.height) + gap,
+      0,
+    );
+    return Math.ceil(upTo / setWidth) + 1;
+  }),
+);
+
+// Seconds to move one logo further: about the client's reference speed,
+// the same with more or fewer logos. Lower is faster.
+const SECONDS_PER_LOGO = 25;
+const SECONDS_PER_SET = SECONDS_PER_LOGO * certificates.length;
 
 // Height of the logos at the largest size (--logo-height at 2xl); next/image
 // uses it to choose the file size.
