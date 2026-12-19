@@ -119,3 +119,6 @@ export async function settle(page: Page) {
 
 /** Port of the Resend API mock used by tests/contact.spec.ts. */
 export const RESEND_MOCK_PORT = 3199;
+
+/** Port of a second test server without a Resend API key. */
+export const NO_KEY_PORT = 3101;

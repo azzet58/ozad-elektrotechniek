@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { certificates } from "../content/site";
 import {
   NOT_FOUND_ROUTE,
   PROJECT_ROUTES,
@@ -191,7 +192,9 @@ test.describe("Logo strip", () => {
   test("stands still with reduced motion until started", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page);
-    await expect(page.locator(`${LOGO_STRIP_ROW} li:visible`)).toHaveCount(3);
+    await expect(page.locator(`${LOGO_STRIP_ROW} li:visible`)).toHaveCount(
+      certificates.length,
+    );
 
     const start = await position(page);
     await page.waitForTimeout(1500);

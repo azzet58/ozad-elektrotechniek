@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { RESEND_MOCK_PORT } from "./tests/site";
+import { NO_KEY_PORT, RESEND_MOCK_PORT } from "./tests/site";
 
 /**
  * Visual regression, content and layout checks. See README.md, "Testing".
@@ -72,17 +72,31 @@ export default defineConfig({
   ],
   webServer: liveOnly
     ? undefined
-    : {
-        command: `npm run start -- -p ${LOCAL_PORT}`,
-        url: LOCAL_URL,
-        // The contact form sends to a local mock of the Resend API
-        // (tests/contact.spec.ts), never to the real service.
-        env: {
-          RESEND_API_KEY: "re_test_key",
-          RESEND_BASE_URL: `http://localhost:${RESEND_MOCK_PORT}`,
+    : [
+        {
+          command: `npm run start -- -p ${LOCAL_PORT}`,
+          url: LOCAL_URL,
+          // The contact form sends to a local mock of the Resend API
+          // (tests/contact.spec.ts), never to the real service.
+          env: {
+            RESEND_API_KEY: "re_test_key",
+            RESEND_BASE_URL: `http://localhost:${RESEND_MOCK_PORT}`,
+          },
+          // Always start a fresh server: a reused one can serve a stale build.
+          reuseExistingServer: false,
+          timeout: 60_000,
         },
-        // Always start a fresh server: a reused one can serve a stale build.
-        reuseExistingServer: false,
-        timeout: 60_000,
-      },
+        {
+          // The same build without a Resend API key, for the contact form's
+          // "not configured" case (tests/contact.spec.ts).
+          command: `npm run start -- -p ${NO_KEY_PORT}`,
+          url: `http://localhost:${NO_KEY_PORT}`,
+          env: {
+            RESEND_API_KEY: "",
+            RESEND_BASE_URL: `http://localhost:${RESEND_MOCK_PORT}`,
+          },
+          reuseExistingServer: false,
+          timeout: 60_000,
+        },
+      ],
 });

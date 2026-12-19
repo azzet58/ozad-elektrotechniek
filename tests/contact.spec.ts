@@ -1,6 +1,6 @@
 import http from "node:http";
 import { expect, test, type Page } from "@playwright/test";
-import { RESEND_MOCK_PORT, blockNoise } from "./site";
+import { NO_KEY_PORT, RESEND_MOCK_PORT, blockNoise } from "./site";
 
 // The test server sends contact form mail to this mock instead of Resend
 // (see webServer.env in playwright.config.ts). No real email is sent.
@@ -33,9 +33,13 @@ test.beforeEach(() => {
   reply = { status: 200, body: { id: "test-email-id" } };
 });
 
-async function fillForm(page: Page, email = "jan@example.com") {
+async function fillForm(
+  page: Page,
+  email = "jan@example.com",
+  url = "/contact",
+) {
   await blockNoise(page);
-  await page.goto("/contact");
+  await page.goto(url);
   await page.getByLabel("Naam").fill("Jan <b>de Vries</b>");
   await page.getByLabel("Telefoonnummer").fill("010 123 45 67");
   await page.getByLabel("E-mailadres").fill(email);
@@ -113,5 +117,53 @@ test("server rejects an invalid email address without sending", async ({
   await page.getByRole("button", { name: "Versturen" }).click();
 
   await expect(status(page)).toHaveText("Vul een geldig e-mailadres in.");
+  expect(received).toHaveLength(0);
+});
+
+test("a filled-in honeypot is rejected without sending", async ({ page }) => {
+  await fillForm(page);
+  await page
+    .locator('input[name="honeypot"]')
+    .evaluate((input: HTMLInputElement) => (input.value = "spam"));
+  await page.getByRole("button", { name: "Versturen" }).click();
+
+  await expect(status(page)).toHaveText("Er is iets misgegaan.");
+  expect(received).toHaveLength(0);
+});
+
+test("without an API key nothing is sent and the input stays", async ({
+  page,
+}) => {
+  await fillForm(
+    page,
+    "jan@example.com",
+    `http://localhost:${NO_KEY_PORT}/contact`,
+  );
+  await page.getByRole("button", { name: "Versturen" }).click();
+
+  await expect(status(page)).toHaveText(
+    "Er is iets misgegaan. Probeer het opnieuw.",
+  );
+  await expect(page.getByLabel("Naam")).toHaveValue("Jan <b>de Vries</b>");
+  expect(received).toHaveLength(0);
+});
+
+test("a refused request (rate limit) shows an error, not success", async ({
+  page,
+}) => {
+  await fillForm(page);
+  // What Vercel's firewall answers once the rate limit is reached.
+  await page.route("**/contact", (route) =>
+    route.request().method() === "POST"
+      ? route.fulfill({ status: 429, body: "Too Many Requests" })
+      : route.continue(),
+  );
+  await page.getByRole("button", { name: "Versturen" }).click();
+
+  await expect(status(page)).toHaveText(
+    "Er is iets misgegaan. Probeer het later opnieuw.",
+  );
+  await expect(page.getByLabel("Naam")).toHaveValue("Jan <b>de Vries</b>");
+  await expect(page.getByLabel("E-mailadres")).toHaveValue("jan@example.com");
   expect(received).toHaveLength(0);
 });
