@@ -16,7 +16,7 @@ export default function FeaturedProject() {
         </h2>
       </Container>
       <Container wide>
-        <ProjectCard project={project} variant="featured" priority />
+        <ProjectCard project={project} variant="featured" />
       </Container>
     </section>
   );

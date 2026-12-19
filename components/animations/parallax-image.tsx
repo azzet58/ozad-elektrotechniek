@@ -15,6 +15,7 @@ export function ParallaxImage({
   from = "-20%",
   to = "-5%",
   priority = false,
+  sizes = "100vw",
 }: {
   src: string;
   alt: string;
@@ -26,6 +27,9 @@ export function ParallaxImage({
   from?: string;
   to?: string;
   priority?: boolean;
+  /** How wide the image is drawn, for choosing the file size (next/image
+   * `sizes`). Default: the full window width. */
+  sizes?: string;
 }) {
   const sectionRef = useRef(null);
   // Only on desktop, and not for visitors who prefer reduced motion.
@@ -59,6 +63,7 @@ export function ParallaxImage({
           alt={alt}
           className="object-cover"
           priority={priority}
+          sizes={sizes}
         />
       </motion.div>
     </div>

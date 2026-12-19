@@ -73,6 +73,8 @@ export default function Vacancies() {
                   fill
                   alt={vacancy.image.alt}
                   className="object-cover"
+                  // Next to the text from md: under half the window wide.
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   priority={index === 0}
                 />
               </div>

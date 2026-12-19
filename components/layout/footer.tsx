@@ -89,7 +89,6 @@ export default function Footer() {
                 width={175}
                 height={175}
                 alt="Özad Elektrotechniek Logo"
-                priority
                 className="w-24 2xl:w-36"
               />
             </Link>
@@ -102,7 +101,6 @@ export default function Footer() {
                   width={100}
                   height={100}
                   alt={item.alt}
-                  priority
                   className="w-16 2xl:w-24"
                 />
               </li>

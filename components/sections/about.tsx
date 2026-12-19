@@ -44,6 +44,9 @@ export default function About() {
           src={about.image.src}
           alt={about.image.alt}
           className="absolute inset-0 object-cover"
+          // Drawn at most about 72% of the window wide from lg (measured
+          // with the parallax height), the full width below.
+          sizes="(min-width: 1024px) 75vw, 100vw"
         />
       </div>
     </section>
