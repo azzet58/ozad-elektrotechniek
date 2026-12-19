@@ -20,10 +20,10 @@ Production client site for Özad Elektrotechniek - an electrician company.
 ## Features
 
 - Fully responsive design
-- Framer Motion animations
-- Contact form with spam protection
+- Framer Motion animations, with a calmer version for visitors who ask their device for reduced motion
+- Keyboard accessible (skip link, visible focus outline)
+- Contact form with a hidden spam trap; rate limiting is a Vercel firewall rule (see [docs/handover.md](docs/handover.md), section 10)
 - SEO optimized
-- 90+ PageSpeed score on mobile and desktop
 
 ## Updating content
 
@@ -55,7 +55,7 @@ Text, photos, figures and links live in `content/`. Edit, then check with `npm r
 - `navLinks`: the main menu.
 - `footerColumns`, `legalLinks`: footer links.
 - `socialLinks`: footer icons (`linkedin`, `whatsapp` or `instagram`).
-- `certificates`: certification and training logos, shown in the moving strip below the home page hero and in the footer. To add one, put the logo (official file, transparent background, no empty margin around it) in `public/images/logos/certificates/` and add `{ alt, src, width, height }`; `alt` says what the logo is, `width` and `height` are the file's size in pixels.
+- `certificates`: certification and training logos, shown in the moving strip below the home page hero and in the footer. To add one, put the logo (official file, transparent background, no empty margin around it) in `public/images/logos/certificates/` and add `{ alt, src, width, height }`; `alt` says what the logo is, `width` and `height` are the file's size in pixels. The strip adapts by itself: it repeats the logos as often as needed and keeps the same speed.
 
 **Projects: `content/projects.ts`**
 
@@ -74,7 +74,7 @@ Text, photos, figures and links live in `content/`. Edit, then check with `npm r
 
 After a content change the visual tests show the difference; approve it as described under Testing.
 
-Open questions for the client (missing sections, certification band, contact sender) are listed in [docs/client-decisions.md](docs/client-decisions.md).
+Open questions for the client (service copy, brandveiligheid, SBB logo, contact sender) are listed in [docs/client-decisions.md](docs/client-decisions.md).
 
 ## Testing
 
@@ -92,7 +92,10 @@ What is checked:
 - Every URL returns 200, unknown pages return 404, internal links work.
 - No horizontal scrolling at 9 widths (320–2560px).
 - Normal rendering: images and fonts load, no console errors or failed requests.
-- Contact form: success, a Resend error, and server-side validation. Tests use a local mock of the Resend API (`tests/contact.spec.ts`), so no real email is sent.
+- Behaviour (`tests/behaviour.spec.ts`): mobile menu (Escape, resizing), projects pagination, the `/#diensten` link, skip link, normal and reduced motion, logo strip logos.
+- Contact form: success, Resend errors (API error, unreadable answer, unreachable), server-side validation, the spam trap, a missing API key and a refused (rate-limited) request. Tests use a local mock of the Resend API (`tests/contact.spec.ts`), so no real email is sent. The test run starts two servers: port 3100 with a test key and port 3101 without one.
+
+Text snapshots leave out text hidden from screen readers (`aria-hidden`), such as the letter-by-letter copies of animated headings; the readable version next to it is recorded once.
 
 Screenshots depend on the browser and system fonts, so baselines are made and checked in the official Playwright image, which CI also uses. With Docker installed, on any OS:
 
@@ -119,4 +122,7 @@ Notes:
 - The contact form needs `RESEND_API_KEY` in the environment (set in Vercel). Without it, the form shows an error and the server logs `[contact] Not sent: RESEND_API_KEY is not set.`
 - Fonts (Inter, Anton) are self-hosted in `app/fonts/` with their licences (SIL Open Font License). The Latin Extended files load only on pages that use such characters (e.g. Turkish ş, ğ, İ).
 - Screenshots disable `will-change` (`tests/screenshot.css`) so text renders the same on every run.
+- Screenshots allow 0.1% of pixels to differ. A small change, such as one added footer link, can stay under that; the text snapshots catch changed text and links.
+- Windows: `.gitattributes` keeps LF line endings in every checkout, which the formatting check and the text snapshots need. A copy cloned before that file existed may still have CRLF files: clone it again (after pushing or saving your own changes).
+- `tests/contact.spec.ts` runs its Resend mock on a fixed port (3199), so do not run it with `--repeat-each` and more than one worker.
 - When upgrading `@playwright/test`, change the image version in `.github/workflows/ci.yml` and in the command above, and regenerate the baselines.

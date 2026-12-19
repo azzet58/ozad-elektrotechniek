@@ -1,6 +1,6 @@
 # Handover: structure, content and layout
 
-A practical guide to the codebase after the refactoring (phases 0–4C). For running the tests and approving visual changes, see the README, "Testing".
+A practical guide to the codebase after the refactoring (phases 0–6). For running the tests and approving visual changes, see the README, "Testing".
 
 ## 1. Codebase structure
 
@@ -17,7 +17,7 @@ components/
   animations/         Fade-in, typing text, parallax photo, hero title
   ui/                 shadcn/ui base components (button, input, …) and the counter
 content/              All editable text, photos, figures, projects and links
-lib/                  Small helpers: page metadata, desktop check, class merging
+lib/                  Small helpers: page metadata, desktop and reduced-motion checks, class merging
 public/               Images, video, icons
 tests/                Playwright tests and approved screenshots
 docs/                 This guide and the open client decisions
@@ -66,7 +66,12 @@ Pages and sections contain layout; `content/` contains what visitors read and se
 | Menu and footer links                 | `content/site.ts`                                                                                                                                                         |
 | Search engine title and description   | the `pageMetadata({ … })` call at the top of each `app/<page>/page.tsx`                                                                                                   |
 
-Texts can be longer or shorter than now: sections grow with their content, and lists (figures, vacancies, text blocks, photos, logos, projects, services, steps) accept any number of items.
+Texts can be longer or shorter than now: sections grow with their content. Lists accept more or fewer items, with these limits:
+
+- **Figures, vacancies, text blocks, photos, logos**: any number. Figures look best in even numbers (two columns, four on tablets). The logo strip repeats the logos as often as needed.
+- **Projects**: any number; the projects page shows nine per page. The home carousel shows the three projects in `homeProjectSlugs` (tuned for three; see section 9).
+- **Services**: any number; four or more leave one alone on a row between 1024 and 1279px (section 9).
+- **Steps**: up to five in one row from 1280px; six or more show as a list at every width.
 
 ## 4. Shared layout, spacing and responsive styles
 
@@ -79,7 +84,8 @@ Texts can be longer or shorter than now: sections grow with their content, and l
 - **Colours and fonts**: blue is Tailwind's `blue-600`; headings use `font-heading` (Anton), body text Inter. Set in `app/globals.css` and `app/fonts.ts`.
 - **Services and steps**: `services.tsx` places the services side by side from 1024px, as many columns as fit at about 256px each; below that they stack. `process.tsx` shows up to five steps in one row from 1280px; with six or more, or below 1280px, they form a numbered list with the full width for each description. The step component takes `dark` for black pages and can be placed on any page.
 - **In-page links** (e.g. `/#diensten`): give the section an `id` and link to `/#<id>`. Smooth scrolling handles the jump and lands 96px below the top of the window (`ANCHOR_OFFSET` in `components/layout/smooth-scroll.tsx`, `scroll-padding-top` in `app/globals.css`; keep them equal).
-- **Animations**: `components/animations/`. Visitors who ask their system for reduced motion get fade-ins without the upward movement (`components/animations/motion-preferences.tsx`).
+- **Animations**: `components/animations/`. Visitors who ask their system for reduced motion (`lib/use-prefers-reduced-motion.ts`) get: fade-ins without the upward movement (`components/animations/motion-preferences.tsx`), normal mouse-wheel scrolling and instant jumps to in-page links, no parallax, a still project row that scrolls sideways by itself, final figures and whole headings straight away, and the hero video and logo strip standing still, each with a button to start them. Everyone else sees the full animations.
+- **Keyboard focus**: a 2px blue outline on every link, button and field (`app/globals.css`, end of file). Sections with a blue background set `--focus-color` to white (see `careers.tsx`).
 
 ## 5. Example: updating the homepage About Us section
 
@@ -165,10 +171,11 @@ Requirements: Node.js 22 (the version CI uses) and Git.
 ```bash
 git clone https://github.com/azzet58/ozad-elektrotechniek.git
 cd ozad-elektrotechniek
-git checkout claude/great-mendel-7mejs7
 npm ci
 npm run dev
 ```
+
+This gives `main`, the version on the live site. To look at work that is not merged yet, switch to its branch first: `git switch <branch>`.
 
 Open http://localhost:3000. Changes to files appear immediately. The contact form only sends with `RESEND_API_KEY` set; without it, it shows an error, which is expected locally.
 
@@ -179,7 +186,7 @@ npm run build
 npm run start
 ```
 
-**Online preview without touching production**: Vercel builds every commit pushed to this branch as a separate Preview deployment. Find its address on GitHub: open the branch's latest commit, then the Vercel check ("Details"), or the repository's "Deployments" list (environment "Preview"). The live site (www.ozadelektrotechniek.nl) is built only from `main`, so previews never change it. Vercel may ask you to log in to see a preview.
+**Online preview without touching production**: Vercel builds every commit pushed to a branch other than `main` as a separate Preview deployment. Find its address on GitHub: open the branch's latest commit, then the Vercel check ("Details"), or the repository's "Deployments" list (environment "Preview"). The live site (www.ozadelektrotechniek.nl) is built only from `main`, so previews never change it. Vercel may ask you to log in to see a preview.
 
 ## 8. Making temporary changes and reverting them
 
@@ -194,24 +201,67 @@ git restore .                    # undo all uncommitted changes
 
 To keep an experiment aside: `git stash` (put away), `git stash pop` (bring back), `git stash drop` (discard).
 
-To try something larger, make a separate branch: `git switch -c try-something`; go back with `git switch claude/great-mendel-7mejs7`, and delete it with `git branch -D try-something`.
+To try something larger, make a separate branch: `git switch -c try-something`; go back to the branch you were on with `git switch -`, and delete it with `git branch -D try-something`.
 
-A pushed commit can be undone with `git revert <commit>`, which adds a commit that reverses it and keeps the history. Pushing to this branch creates a new preview, never a production deployment.
+A pushed commit can be undone with `git revert <commit>`, which adds a commit that reverses it and keeps the history. Pushing to a branch other than `main` creates a new preview, never a production deployment.
 
 ## 9. Limitations and fragile areas
 
 - **Legal texts** (disclaimer, privacy statement) are in their page files, with links written in the text. Edit carefully, or ask a developer.
 - **Content inconsistency for the client**: the About Us text and the Over ons page say "meer dan 1000 woningen", the figures say 2.000+. Not changed; it is the client's text.
 - **Careers photo `alt`** is "Over Özad Elektrotechniek", which does not describe the photo. A content choice; change it in `content/home.ts`.
-- **Project carousel** (home): cards have fixed widths on desktop (500px, 1024px from 2xl) so the row can slide sideways while scrolling; it is tuned for three projects. More projects work, but the last may not fully slide into view.
+- **Project carousel** (home): cards have fixed widths on desktop (500px, 1024px from 2xl) so the row can slide sideways while scrolling; it is tuned for three projects. More projects work, but the last may not fully slide into view. With reduced motion the row scrolls sideways by itself, so every project is reachable.
 - **About and vacancies blocks**: from tablet/desktop the photo's height follows the text beside it, so a very short text gives a short photo.
 - **Four or more services** between 1024 and 1279px: three fit in a row, so a fourth sits alone on the next row. From 1280px four fit in one row. A content-only change; if it matters, adjust the column width in `services.tsx`.
 - **Six or more process steps** show as a list at every width (five is the most that stays readable in one row).
-- **Logo strip**: logos need a transparent background and no empty margin around the logo, or they look smaller and off-centre; enter each file's size in pixels (`width`, `height`). The movement uses Motion (`SECONDS_PER_SET` in `components/sections/certificates-strip.tsx` sets the speed; lower is faster). For visitors who ask for reduced motion the logos stand still, with a button to start them. The visual tests cover the strip's look but not the moving logo row; its movement is tested in `tests/layout.spec.ts`.
-- **Reduced motion** only covers the fade-ins and the logo strip. The parallax photo, the project carousel, the counting figures, the typing text and smooth scrolling still move.
+- **Logo strip**: logos need a transparent background and no empty margin around the logo, or they look smaller and off-centre; enter each file's size in pixels (`width`, `height`). The movement uses Motion: `SECONDS_PER_LOGO` in `components/sections/certificates-strip.tsx` sets the speed (lower is faster). The number of repeated sets is calculated from the logos, for screens up to 4400px wide (`MAX_SCREEN_WIDTH`); the logo sizes and gaps used for that (`LAYOUTS`) must match the classes in the same file. With reduced motion one set stands still in the centre; a set wider than a phone screen is then cut off at the sides. The visual tests cover the strip's look but not the moving logo row; its movement is tested in `tests/layout.spec.ts`, the logos in `tests/behaviour.spec.ts`.
+- **Hero video**: starts from code once the page knows the visitor's motion setting, a moment after loading (the still image shows until then). Without JavaScript only the still image shows.
+- **Without JavaScript**: text, photos and final figures show, but on phones the menu button does nothing (the footer links still work), and on light pages the menu text is white until the page has loaded.
+- **Over ons fade-ins** appear one after another, 0.3 s apart, at most 1.2 s after the first (`MAX_DELAY` in `app/over-ons/page.tsx`).
 - **Very long single words** in large headings break mid-word on narrow phones instead of overflowing.
 - **Projects pagination** is not in the URL: after opening a project from page 2, going back shows page 1.
 - **Map** on the contact page is a Google Maps embed of Rotterdam (third-party, not the exact address).
 - **Contact form sender** is still Resend's test address until the domain is verified (see `docs/client-decisions.md`).
+- **Contact form abuse**: the form has a hidden spam trap and server-side validation. Limiting how often one visitor can submit is a Vercel firewall rule, set up by hand (section 10); the site shows "Er is iets misgegaan. Probeer het later opnieuw." and keeps the text when the rule blocks a submission.
+- **Security headers** (`next.config.ts`): `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`. There is no Content-Security-Policy: a strict one needs per-request nonces for Next.js's inline scripts, which would make every page dynamic instead of static.
 - **Open client decisions**: confirmation of the Woningbouw copy, Utiliteitsbouw activities, the role of brandveiligheid, the SBB logo quality: `docs/client-decisions.md`.
 - **Visual tests** compare exact screenshots; run them in the Playwright Docker image (README) for reliable results. Locally `npm run start` logs 404s for Vercel's analytics scripts; they only exist on Vercel.
+
+## 10. Production configuration done by hand
+
+### Rate limit for the contact form (Vercel firewall)
+
+The contact form is a Next.js Server Action. Its request is a `POST` with a `Next-Action` header. Tested on this build: the action runs for a `POST` to **any** address of the site (`/`, `/over-ons`, even an unknown page), not only `/contact`. A rule that matches only the path `/contact` can therefore be bypassed; match the header instead.
+
+**Turn the rule on only once the contact form's 429 handling (Phase 6, `app/contact/contact-client.tsx`) is live.** Before that, a blocked submission breaks the page to the generic error screen and the visitor's text is lost.
+
+In the Vercel dashboard: the project, then **Firewall**, then **Configure** (or **Rules**), then **New Rule**. Labels may differ slightly from these:
+
+| Setting          | Value                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| Name             | Contact form rate limit                                                                                       |
+| If               | **Method** equals `POST`                                                                                      |
+| And              | **Request Header** `next-action` **exists** (if "exists" is not offered: path does not start with `/_vercel`) |
+| Then             | **Rate Limit**                                                                                                |
+| Algorithm        | Fixed window                                                                                                  |
+| Time window      | 600 seconds (10 minutes)                                                                                      |
+| Request limit    | 5                                                                                                             |
+| Key              | IP address                                                                                                    |
+| Follow-up action | Deny (answers 429)                                                                                            |
+
+Why these values: a visitor needs one submission, a few at most after a typo or an error message; five in ten minutes leaves room for that and stops scripted bulk sending. The `/_vercel` exception in the fallback keeps Vercel Analytics and Speed Insights, which also send `POST` requests, out of the limit. The site has no other `POST` requests.
+
+Expected behaviour: the first five submissions in ten minutes from one IP address go through as now; further ones get a 429. The form then shows "Er is iets misgegaan. Probeer het later opnieuw.", keeps the visitor's text and shows no success message (tested in `tests/contact.spec.ts`).
+
+Checking it without sending email:
+
+1. Optionally start with the rule's action on **Log** to see what it would block, then switch to **Deny**.
+2. On the live contact page, fill in the form with the phone number `abc`. The browser accepts it; the server rejects it ("Vul een geldig telefoonnummer in.") before anything is sent, but the request still counts for the rule.
+3. Send it six times within ten minutes. The first five show the phone message; the sixth shows "Er is iets misgegaan. Probeer het later opnieuw.". The firewall's overview shows the blocked request.
+4. Wait ten minutes (or test from another network); the form works again.
+
+Rate limiting in custom rules depends on the Vercel plan; check the plan's limits if the option is missing.
+
+### Resend
+
+Unchanged: the API key is `RESEND_API_KEY` in the Vercel project's environment variables. The sender and recipient stay as they are until the client's domain is verified (`docs/client-decisions.md`, item 4).

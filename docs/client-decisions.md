@@ -1,6 +1,6 @@
 # Open client decisions
 
-Items waiting for the client. Last updated: 18 December 2026.
+Items waiting for the client. Last updated: 19 December 2026. Technical corrections are not listed here; see `docs/handover.md`.
 
 ## 1. Onze werkwijze (built, Over ons page)
 
@@ -36,8 +36,14 @@ Rebuilt after the client's reference video (17 December 2026): the GPI, SBB ("Wi
 Open:
 
 - **SBB logo quality.** The file is 109×109 px and looks slightly soft on high-resolution screens (strip and footer). Needed: the official SBB "Erkend leerbedrijf" logo at 400 px or more (or SVG), from the client or SBB. Do not download an unofficial copy.
-- **Speed.** Matches the reference (about 75 seconds before a logo repeats). Easy to change if the client finds it too slow.
+- **Speed.** Matches the reference (about 75 seconds before a logo repeats, 25 seconds per logo). Easy to change if the client finds it too slow.
 
 ## 4. Contact form sender (waiting on domain verification)
 
 Emails are sent from Resend's test address (`onboarding@resend.dev`) to the current recipient. Once the client's domain is verified in Resend, move the sender and recipient to environment variables and use a sender on the client's domain. Unchanged until then.
+
+## 5. Other open points (no change made)
+
+- **1,000 or 2,000 homes.** The home text, the Over ons text and the Over ons search description say "meer dan 1000 woningen"; the home figures say 2.000+ (`content/home.ts`, `content/pages.ts`, `app/over-ons/page.tsx`). Which number is right?
+- **LinkedIn.** The footer icon links to a personal LinkedIn profile, not a company page (`content/site.ts`, `socialLinks`). Keep it, or use a company page?
+- **Privacy statement and Google Maps.** The privacy statement says the site uses no cookies or similar techniques. The contact page embeds a Google Maps map, which loads from Google and can set Google's cookies, and the site uses Vercel Analytics and Speed Insights (no cookies, but visits are measured). The client should decide, with their privacy adviser if needed, whether to update the statement, load the map only after a click, or replace it with a static image and a link.
