@@ -8,13 +8,30 @@ import { Container } from "@/components/layout/container";
 import { PageHeader } from "@/components/layout/page-layout";
 import { FadeIn } from "@/components/animations/fade-in";
 import { startTransition, useActionState, useEffect, useRef } from "react";
-import { sendContactForm } from "@/app/actions/contact";
+import { sendContactForm, type ContactFormState } from "@/app/actions/contact";
 import { contactPage } from "@/content/pages";
+
+// When the request itself fails (no connection, or the server refuses it,
+// e.g. Vercel's rate limit answering 429), the form shows an error and keeps
+// the visitor's text, instead of the page breaking.
+async function submit(
+  prevState: ContactFormState,
+  formData: FormData,
+): Promise<ContactFormState> {
+  try {
+    return await sendContactForm(prevState, formData);
+  } catch {
+    return {
+      success: false,
+      message: "Er is iets misgegaan. Probeer het later opnieuw.",
+    };
+  }
+}
 
 // Title and intro: content/pages.ts (`contactPage`). Not PageLayout: the
 // map runs full width below the form, so there is no bottom padding.
 export default function Contact() {
-  const [state, formAction, isPending] = useActionState(sendContactForm, null);
+  const [state, formAction, isPending] = useActionState(submit, null);
 
   const formRef = useRef<HTMLFormElement>(null);
 

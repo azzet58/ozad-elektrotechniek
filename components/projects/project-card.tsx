@@ -91,13 +91,13 @@ export function ProjectCard({
                   {project.location}
                 </li>
               )}
-              {project.homes && (
+              {!!project.homes && (
                 <li className={figureClass}>
                   <span className="font-bold">{project.homes}</span>{" "}
                   <span className="font-semibold">Woningen</span>
                 </li>
               )}
-              {project.apartments && (
+              {!!project.apartments && (
                 <li className={figureClass}>
                   <span className="font-bold">{project.apartments}</span>{" "}
                   <span className="font-semibold">Appartementen</span>

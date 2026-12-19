@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import type Lenis from "lenis";
 import { ReactLenis, useLenis } from "lenis/react";
 
 // In-page links (e.g. /#diensten) land this far below the top of the window,
@@ -20,6 +21,18 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 }
 
 /**
+ * Jumps without animation to `target` (ANCHOR_OFFSET below the top of the
+ * window), or to the top of the page when there is no target.
+ */
+export function jumpTo(target: Element | null, lenis?: Lenis) {
+  const top = target
+    ? target.getBoundingClientRect().top + window.scrollY - ANCHOR_OFFSET
+    : 0;
+  lenis?.scrollTo(top, { immediate: true, duration: 0, force: true });
+  window.scrollTo(0, top);
+}
+
+/**
  * After each navigation, jumps to the top of the page, or to the section
  * named in the address.
  */
@@ -30,14 +43,7 @@ export function ScrollToTop() {
   useEffect(() => {
     requestAnimationFrame(() => {
       const id = decodeURIComponent(window.location.hash.slice(1));
-      const target = id ? document.getElementById(id) : null;
-      const top = target
-        ? target.getBoundingClientRect().top + window.scrollY - ANCHOR_OFFSET
-        : 0;
-      if (lenis) {
-        lenis.scrollTo(top, { immediate: true, duration: 0, force: true });
-      }
-      window.scrollTo(0, top);
+      jumpTo(id ? document.getElementById(id) : null, lenis);
     });
   }, [pathname, lenis]);
 

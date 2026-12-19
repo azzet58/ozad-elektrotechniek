@@ -11,6 +11,9 @@ import { FadeIn } from "@/components/animations/fade-in";
 import { navLinks } from "@/content/site";
 import { Container } from "@/components/layout/container";
 
+// The `md` breakpoint, where the desktop menu replaces the mobile one.
+const DESKTOP_MENU = "(min-width: 48rem)";
+
 function isActiveLink(pathname: string, href: string) {
   return pathname === href || (pathname.startsWith(href) && href !== "/");
 }
@@ -33,9 +36,15 @@ export default function Navbar() {
 
   // While the mobile menu is open: no page scrolling (also not by Lenis
   // smooth scrolling), the page behind it cannot be reached with Tab, and
-  // Escape closes it.
+  // Escape closes it. It also closes when the window grows to the desktop
+  // menu (md), where it is hidden, so the page does not stay locked.
   useEffect(() => {
     if (!mobileOpen) return;
+    const desktop = window.matchMedia(DESKTOP_MENU);
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
     document.body.style.overflow = "hidden";
     lenis?.stop();
     const behindMenu = document.querySelectorAll<HTMLElement>("main, footer");
@@ -53,6 +62,7 @@ export default function Navbar() {
       lenis?.start();
       behindMenu.forEach((element) => (element.inert = false));
       document.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
     };
   }, [mobileOpen, lenis]);
 

@@ -12,7 +12,9 @@ type Detail = { label: string; value?: string | number };
 
 /** A detail only when it has a value. */
 function detail(label: string, value?: string | number): Detail[] {
-  return value === undefined || value === "" ? [] : [{ label, value }];
+  return value === undefined || value === "" || value === 0
+    ? []
+    : [{ label, value }];
 }
 
 /**
@@ -40,6 +42,10 @@ function getDetailColumns(project: Project) {
 
 export default function ProjectDetails({ project }: { project: Project }) {
   const detailColumns = getDetailColumns(project);
+  // Photos per text section; sections without photos get no empty grid.
+  const imageSets = (project.sections ?? [])
+    .map((section) => section.images ?? [])
+    .filter((images) => images.length > 0);
 
   return (
     <PageLayout
@@ -119,18 +125,13 @@ export default function ProjectDetails({ project }: { project: Project }) {
             ))}
           </Prose>
         )}
-        {project.sections?.some(
-          (section) => section.images && section.images.length > 0,
-        ) && (
+        {imageSets.length > 0 && (
           <div className="mt-12 md:mt-24 2xl:mt-36">
-            {project.sections.map((section, sectionIndex) => (
+            {imageSets.map((images, setIndex) => (
               <ImageGrid
-                key={sectionIndex}
+                key={setIndex}
                 className="mb-8"
-                images={(section.images ?? []).map((src) => ({
-                  src,
-                  alt: project.title,
-                }))}
+                images={images.map((src) => ({ src, alt: project.title }))}
               />
             ))}
           </div>

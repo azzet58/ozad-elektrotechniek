@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import { projects } from "@/content/projects";
 import { projectsPage } from "@/content/pages";
 import { FadeIn } from "@/components/animations/fade-in";
 import { PageLayout } from "@/components/layout/page-layout";
 import { ProjectCard } from "@/components/projects/project-card";
+import { jumpTo } from "@/components/layout/smooth-scroll";
 import {
   Pagination,
   PaginationContent,
@@ -19,6 +21,17 @@ const PROJECTS_PER_PAGE = 9;
 
 export default function ProjectsList() {
   const [currentPage, setCurrentPage] = useState(1);
+  const listRef = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
+
+  // A new page starts at its first project, not at the pagination below.
+  // Focus moves to the list too, so screen readers and the Tab key continue
+  // from the new projects.
+  const goToPage = (page: number) => {
+    setCurrentPage(page);
+    jumpTo(listRef.current, lenis);
+    listRef.current?.focus({ preventScroll: true });
+  };
 
   const totalPages = Math.ceil(projects.length / PROJECTS_PER_PAGE);
   const start = (currentPage - 1) * PROJECTS_PER_PAGE;
@@ -26,7 +39,11 @@ export default function ProjectsList() {
 
   return (
     <PageLayout title={projectsPage.title}>
-      <div className="flex flex-col gap-4 overflow-hidden lg:gap-8 2xl:gap-12">
+      <div
+        ref={listRef}
+        tabIndex={-1}
+        className="flex flex-col gap-4 overflow-hidden outline-none lg:gap-8 2xl:gap-12"
+      >
         {visibleProjects.map((project, index) => (
           <FadeIn key={project.slug}>
             <ProjectCard
@@ -41,7 +58,7 @@ export default function ProjectsList() {
         <PaginationContent className="@container flex w-full justify-between">
           <PaginationItem className={currentPage === 1 ? "invisible" : ""}>
             <PaginationPrevious
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              onClick={() => goToPage(Math.max(1, currentPage - 1))}
               className={`${
                 currentPage === 1
                   ? "pointer-events-none opacity-50"
@@ -54,7 +71,7 @@ export default function ProjectsList() {
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
               <PaginationItem key={page}>
                 <PaginationLink
-                  onClick={() => setCurrentPage(page)}
+                  onClick={() => goToPage(page)}
                   isActive={currentPage === page}
                   className={`cursor-pointer rounded-full text-xs md:text-sm lg:text-base xl:p-5 xl:text-lg 2xl:text-xl ${
                     currentPage === page
@@ -72,7 +89,7 @@ export default function ProjectsList() {
             className={currentPage === totalPages ? "invisible" : ""}
           >
             <PaginationNext
-              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              onClick={() => goToPage(Math.min(totalPages, currentPage + 1))}
               className={`${
                 currentPage === totalPages
                   ? "pointer-events-none opacity-50"
