@@ -45,7 +45,7 @@ export default function Vacancies() {
         {vacanciesPage.vacancies.map((vacancy, index) => (
           <FadeIn key={vacancy.title}>
             <div className="grid md:grid-cols-2">
-              <div className="space-y-12 rounded-t-md bg-zinc-800 px-12 py-12 md:rounded-t-none md:rounded-l-md md:py-24 lg:py-36 2xl:space-y-24 2xl:py-64">
+              <div className="space-y-12 rounded-t-md bg-zinc-800 px-12 py-12 [--focus-color:var(--color-white)] md:rounded-t-none md:rounded-l-md md:py-24 lg:py-36 2xl:space-y-24 2xl:py-64">
                 <h2 className="text-center text-xl font-semibold text-white md:text-2xl lg:text-3xl 2xl:text-5xl">
                   {vacancy.title}
                 </h2>

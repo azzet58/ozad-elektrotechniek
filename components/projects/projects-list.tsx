@@ -42,7 +42,7 @@ export default function ProjectsList() {
       <div
         ref={listRef}
         tabIndex={-1}
-        className="flex flex-col gap-4 overflow-hidden outline-none lg:gap-8 2xl:gap-12"
+        className="flex flex-col gap-4 outline-none lg:gap-8 2xl:gap-12"
       >
         {visibleProjects.map((project, index) => (
           <FadeIn key={project.slug}>

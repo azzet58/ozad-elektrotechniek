@@ -142,6 +142,129 @@ test.describe("Keyboard", () => {
   });
 });
 
+test.describe("Focus outline", () => {
+  // Reduced motion: no fade-in movement or smooth scrolling while the
+  // screenshot is taken; the outline itself is the same in both modes.
+  test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+
+  /**
+   * Share of each side of the element (its middle 30%) where a pixel 1-5px
+   * outside the box has the outline colour, read from a real screenshot:
+   * checks what is painted, not only the computed style. Also the
+   * outline's contrast with the background beside it.
+   */
+  async function paintedOutline(page: Page, selector: string) {
+    const element = page.locator(selector).first();
+    await element.scrollIntoViewIfNeeded();
+    await element.focus();
+    await expect(element).toBeInViewport({ ratio: 1 });
+    // Colour transitions (e.g. footer links) have ended.
+    await page.waitForTimeout(500);
+    const box = await element.evaluate((el) => {
+      const { left, top, width, height } = el.getBoundingClientRect();
+      return {
+        left,
+        top,
+        width,
+        height,
+        color: getComputedStyle(el).outlineColor,
+      };
+    });
+    const screenshot = (await page.screenshot()).toString("base64");
+
+    return page.evaluate(
+      async ({ screenshot, box }) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${screenshot}`;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext("2d")!;
+        context.drawImage(image, 0, 0);
+        const pixels = context.getImageData(0, 0, image.width, image.height);
+        // The outline colour as the screenshot shows it.
+        context.fillStyle = box.color;
+        context.fillRect(0, 0, 1, 1);
+        const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+        const matches = (x: number, y: number) => {
+          const i = (Math.round(y) * image.width + Math.round(x)) * 4;
+          const d = pixels.data;
+          return (
+            Math.abs(d[i] - r) +
+              Math.abs(d[i + 1] - g) +
+              Math.abs(d[i + 2] - b) <
+            90
+          );
+        };
+        const share = (points: (offset: number) => [number, number][]) => {
+          const lines = [1, 2, 3, 4, 5].map(points);
+          const painted = lines[0].filter((_, i) =>
+            lines.some((line) => matches(...line[i])),
+          );
+          return painted.length / lines[0].length;
+        };
+        const along = (start: number, length: number) =>
+          Array.from(
+            { length: 31 },
+            (_, i) => start + length * (0.35 + i / 100),
+          );
+        const { left, top, width, height } = box;
+        const right = left + width - 1;
+        const bottom = top + height - 1;
+        // Contrast between the outline and the background 8px beside it.
+        const i =
+          (Math.round(top + height / 2) * image.width + Math.round(left - 8)) *
+          4;
+        const luminance = (rgb: number[]) => {
+          const [lr, lg, lb] = rgb.map((v) => {
+            const c = v / 255;
+            return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+        };
+        const l1 = luminance([r, g, b]);
+        const l2 = luminance(Array.from(pixels.data.slice(i, i + 3)));
+        const contrast = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        return {
+          contrast,
+          top: share((o) => along(left, width).map((x) => [x, top - o])),
+          bottom: share((o) => along(left, width).map((x) => [x, bottom + o])),
+          left: share((o) => along(top, height).map((y) => [left - o, y])),
+          right: share((o) => along(top, height).map((y) => [right + o, y])),
+        };
+      },
+      { screenshot, box },
+    );
+  }
+
+  for (const { name, path, selector } of [
+    // Links around a block: Chromium paints no outline around an inline one.
+    { name: "project card", path: "/projecten", selector: "main article a" },
+    { name: "footer icon", path: "/", selector: "footer a[aria-label]" },
+    { name: "footer logo", path: "/", selector: 'footer a[href="/"]' },
+    // White outline on the dark vacancy panel.
+    {
+      name: "vacancy button",
+      path: "/vacatures",
+      selector: "main .bg-zinc-800 a",
+    },
+  ]) {
+    test(`is painted on every side: ${name}`, async ({ page }) => {
+      await blockNoise(page);
+      await page.goto(path, { waitUntil: "networkidle" });
+      // Keyboard use, so focus() shows the outline (:focus-visible).
+      await page.keyboard.press("Tab");
+      const { contrast, ...sides } = await paintedOutline(page, selector);
+      for (const share of Object.values(sides)) {
+        expect(share, JSON.stringify(sides)).toBeGreaterThanOrEqual(0.9);
+      }
+      // WCAG non-text contrast against the colour around it.
+      expect(contrast).toBeGreaterThanOrEqual(3);
+    });
+  }
+});
+
 test.describe("Reduced motion", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 

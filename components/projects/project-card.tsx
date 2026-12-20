@@ -46,7 +46,9 @@ export function ProjectCard({
 
   return (
     <article>
-      <Link href={projectPath(project)} className="group">
+      {/* Block-level: Chromium paints no focus outline around an inline link
+          that wraps a block. */}
+      <Link href={projectPath(project)} className="group block">
         <div
           className={cn(
             "relative w-full overflow-hidden rounded-md",

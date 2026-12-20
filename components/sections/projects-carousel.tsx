@@ -9,6 +9,7 @@ import { Container } from "@/components/layout/container";
 import { ProjectCard } from "@/components/projects/project-card";
 import { useIsDesktop } from "@/lib/use-is-desktop";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import { cn } from "@/lib/utils";
 import { projectsSection } from "@/content/home";
 
 /**
@@ -50,7 +51,12 @@ export default function ProjectsCarousel() {
       </Container>
       <div
         ref={containerRef}
-        className={reduced ? "overflow-x-auto" : "overflow-hidden"}
+        // -my-1 py-1: the clip edge lies 4px beyond the cards, so their focus
+        // outline shows; the layout does not move.
+        className={cn(
+          "-my-1 py-1",
+          reduced ? "overflow-x-auto" : "overflow-hidden",
+        )}
       >
         <motion.div
           style={{ x }}

@@ -53,7 +53,7 @@ export default function Footer() {
                 const Icon = socialIcons[network];
                 return (
                   <li key={href}>
-                    <Link href={href} aria-label={label}>
+                    <Link href={href} aria-label={label} className="block">
                       <Icon className="size-7 transition-colors hover:text-white 2xl:size-8" />
                     </Link>
                   </li>
@@ -83,7 +83,7 @@ export default function Footer() {
         </div>
         <div className="mt-24 items-center justify-between space-y-8 text-white md:mt-24 md:mb-12 md:flex md:space-y-0 2xl:mt-48">
           <div>
-            <Link href="/">
+            <Link href="/" className="block w-fit">
               <Image
                 src="/images/logos/ozad-elektrotechniek-logo-white.webp"
                 width={175}
