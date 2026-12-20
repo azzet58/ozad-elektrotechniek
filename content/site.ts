@@ -81,8 +81,14 @@ export const socialLinks = [
 
 /** Certification and training logos: the strip below the home page hero and
  * the footer. Files in public/images/logos/certificates/, without empty
- * margins; `width` and `height` are the file's size in pixels. */
-export const certificates = [
+ * margins; `width` and `height` are the file's size in pixels. The list may
+ * be empty (`[]`): the strip and the footer's logo row are then left out. */
+export const certificates: {
+  alt: string;
+  src: string;
+  width: number;
+  height: number;
+}[] = [
   {
     alt: "GPI",
     src: "/images/logos/certificates/gpi.webp",
