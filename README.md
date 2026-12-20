@@ -92,7 +92,7 @@ What is checked:
 - Every URL returns 200, unknown pages return 404, internal links work.
 - No horizontal scrolling at 9 widths (320–2560px).
 - Normal rendering: images and fonts load, no console errors or failed requests.
-- Behaviour (`tests/behaviour.spec.ts`): mobile menu (Escape, resizing), projects pagination, the `/#diensten` link, skip link, normal and reduced motion, logo strip logos.
+- Behaviour (`tests/behaviour.spec.ts`): mobile menu (Escape, resizing), projects pagination, the `/#diensten` link, skip link, focus outline painted and with enough contrast, normal and reduced motion, the hero video button when the browser refuses to play, logo strip logos.
 - Contact form: success, Resend errors (API error, unreadable answer, unreachable), server-side validation, the spam trap, a missing API key and a refused (rate-limited) request. Tests use a local mock of the Resend API (`tests/contact.spec.ts`), so no real email is sent. The test run starts two servers: port 3100 with a test key and port 3101 without one.
 
 Text snapshots leave out text hidden from screen readers (`aria-hidden`), such as the letter-by-letter copies of animated headings; the readable version next to it is recorded once.

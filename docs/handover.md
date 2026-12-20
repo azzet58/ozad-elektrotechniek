@@ -68,7 +68,7 @@ Pages and sections contain layout; `content/` contains what visitors read and se
 
 Texts can be longer or shorter than now: sections grow with their content. Lists accept more or fewer items, with these limits:
 
-- **Figures, vacancies, text blocks, photos, logos**: any number. Figures look best in even numbers (two columns, four on tablets). The logo strip repeats the logos as often as needed.
+- **Figures, vacancies, text blocks, photos, logos**: any number. Figures look best in even numbers (two columns, four on tablets). The logo strip repeats the logos as often as needed; with no logos the strip and the footer's logo row are left out.
 - **Projects**: any number; the projects page shows nine per page. The home carousel shows the three projects in `homeProjectSlugs` (tuned for three; see section 9).
 - **Services**: any number; four or more leave one alone on a row between 1024 and 1279px (section 9).
 - **Steps**: up to five in one row from 1280px; six or more show as a list at every width.
@@ -85,7 +85,11 @@ Texts can be longer or shorter than now: sections grow with their content. Lists
 - **Services and steps**: `services.tsx` places the services side by side from 1024px, as many columns as fit at about 256px each; below that they stack. `process.tsx` shows up to five steps in one row from 1280px; with six or more, or below 1280px, they form a numbered list with the full width for each description. The step component takes `dark` for black pages and can be placed on any page.
 - **In-page links** (e.g. `/#diensten`): give the section an `id` and link to `/#<id>`. Smooth scrolling handles the jump and lands 96px below the top of the window (`ANCHOR_OFFSET` in `components/layout/smooth-scroll.tsx`, `scroll-padding-top` in `app/globals.css`; keep them equal).
 - **Animations**: `components/animations/`. Visitors who ask their system for reduced motion (`lib/use-prefers-reduced-motion.ts`) get: fade-ins without the upward movement (`components/animations/motion-preferences.tsx`), normal mouse-wheel scrolling and instant jumps to in-page links, no parallax, a still project row that scrolls sideways by itself, final figures and whole headings straight away, and the hero video and logo strip standing still, each with a button to start them. Everyone else sees the full animations.
-- **Keyboard focus**: a 2px blue outline on every link, button and field (`app/globals.css`, end of file). Sections with a blue background set `--focus-color` to white (see `careers.tsx`).
+- **Keyboard focus**: a 2px blue outline, 2px outside the element, on every link, button and field (`app/globals.css`, end of file). Sections with a blue or dark background set `--focus-color` to white (see `careers.tsx` and the vacancy panel in `app/vacatures/page.tsx`). Two rules keep the outline visible:
+  - A link around a block (a photo, a card, an icon) needs `block` (or `w-fit block`): Chromium browsers (Chrome, Edge, Opera) paint no outline around an inline link that wraps a block.
+  - A container with `overflow-hidden` cuts off the outline of an element that touches its edge. Leave 4px room (see `-my-1 py-1` in `projects-carousel.tsx`).
+
+  `tests/behaviour.spec.ts` ("Focus outline") checks in a real screenshot that the outline is painted on all four sides and has at least 3:1 contrast with the background beside it.
 
 ## 5. Example: updating the homepage About Us section
 
@@ -214,8 +218,8 @@ A pushed commit can be undone with `git revert <commit>`, which adds a commit th
 - **About and vacancies blocks**: from tablet/desktop the photo's height follows the text beside it, so a very short text gives a short photo.
 - **Four or more services** between 1024 and 1279px: three fit in a row, so a fourth sits alone on the next row. From 1280px four fit in one row. A content-only change; if it matters, adjust the column width in `services.tsx`.
 - **Six or more process steps** show as a list at every width (five is the most that stays readable in one row).
-- **Logo strip**: logos need a transparent background and no empty margin around the logo, or they look smaller and off-centre; enter each file's size in pixels (`width`, `height`). The movement uses Motion: `SECONDS_PER_LOGO` in `components/sections/certificates-strip.tsx` sets the speed (lower is faster). The number of repeated sets is calculated from the logos, for screens up to 4400px wide (`MAX_SCREEN_WIDTH`); the logo sizes and gaps used for that (`LAYOUTS`) must match the classes in the same file. With reduced motion one set stands still in the centre; a set wider than a phone screen is then cut off at the sides. The visual tests cover the strip's look but not the moving logo row; its movement is tested in `tests/layout.spec.ts`, the logos in `tests/behaviour.spec.ts`.
-- **Hero video**: starts from code once the page knows the visitor's motion setting, a moment after loading (the still image shows until then). Without JavaScript only the still image shows.
+- **Logo strip**: logos need a transparent background and no empty margin around the logo, or they look smaller and off-centre; enter each file's size in pixels (`width`, `height`). The movement uses Motion: `SECONDS_PER_LOGO` in `components/sections/certificates-strip.tsx` sets the speed (lower is faster). The number of repeated sets is calculated from the logos, for screens up to 4400px wide (`MAX_SCREEN_WIDTH`); the logo sizes and gaps used for that (`LAYOUTS`) must match the classes in the same file. With reduced motion one set stands still in the centre; a set wider than a phone screen is then cut off at the sides. A browser that reports reduced motion shows this still version even if the visitor never chose it on purpose: Opera GX did so during testing (its own setting, or the operating system's "reduce animations"), while Chrome on the same computer showed the moving strip. That is the intended behaviour, not a defect; the play button starts the strip. The visual tests cover the strip's look but not the moving logo row; its movement is tested in `tests/layout.spec.ts`, the logos in `tests/behaviour.spec.ts`.
+- **Hero video**: starts from code once the page knows the visitor's motion setting, a moment after loading (the still image shows until then). The button shows what the video really does: if the browser refuses to play it (e.g. power saving) or the file fails to load, the still image stays and the button offers "Start de video". Without JavaScript only the still image shows.
 - **Without JavaScript**: text, photos and final figures show, but on phones the menu button does nothing (the footer links still work), and on light pages the menu text is white until the page has loaded.
 - **Over ons fade-ins** appear one after another, 0.3 s apart, at most 1.2 s after the first (`MAX_DELAY` in `app/over-ons/page.tsx`).
 - **Very long single words** in large headings break mid-word on narrow phones instead of overflowing.
@@ -231,34 +235,49 @@ A pushed commit can be undone with `git revert <commit>`, which adds a commit th
 
 ### Rate limit for the contact form (Vercel firewall)
 
-The contact form is a Next.js Server Action. Its request is a `POST` with a `Next-Action` header. Tested on this build: the action runs for a `POST` to **any** address of the site (`/`, `/over-ons`, even an unknown page), not only `/contact`. A rule that matches only the path `/contact` can therefore be bypassed; match the header instead.
+The contact form is a Next.js Server Action: a `POST` request to the page. Tested on this site:
 
-**Turn the rule on only once the contact form's 429 handling (Phase 6, `app/contact/contact-client.tsx`) is live.** Before that, a blocked submission breaks the page to the generic error screen and the visitor's text is lost.
+- The action is not tied to `/contact`. On Vercel it runs for a `POST` to any existing page (`/over-ons`, `/projecten/...`); locally (`npm run start`) even for unknown addresses. A rule on the path `/contact` alone can be bypassed.
+- It does not need the `Next-Action` header either: Next.js also accepts it as a plain form `POST` to `/contact` (the route for browsers without JavaScript; tested on a local build without an email key, so nothing was sent). A rule on that header can be bypassed too.
+
+So the rule limits **every** `POST` to the site, except Vercel's own addresses.
+
+**Turn the rule on only once the corrected application (with the contact form's 429 handling in `app/contact/contact-client.tsx`) is deployed to production.** Before that, a blocked submission breaks the page to the generic error screen and the visitor's text is lost.
 
 In the Vercel dashboard: the project, then **Firewall**, then **Configure** (or **Rules**), then **New Rule**. Labels may differ slightly from these:
 
-| Setting          | Value                                                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------------------------------- |
-| Name             | Contact form rate limit                                                                                       |
-| If               | **Method** equals `POST`                                                                                      |
-| And              | **Request Header** `next-action` **exists** (if "exists" is not offered: path does not start with `/_vercel`) |
-| Then             | **Rate Limit**                                                                                                |
-| Algorithm        | Fixed window                                                                                                  |
-| Time window      | 600 seconds (10 minutes)                                                                                      |
-| Request limit    | 5                                                                                                             |
-| Key              | IP address                                                                                                    |
-| Follow-up action | Deny (answers 429)                                                                                            |
+| Setting          | Value                                   |
+| ---------------- | --------------------------------------- |
+| Name             | Contact form rate limit                 |
+| If               | **Method** equals `POST`                |
+| And              | **Path** does not start with `/_vercel` |
+| Then             | **Rate Limit**                          |
+| Algorithm        | Fixed window                            |
+| Time window      | 600 seconds (10 minutes)                |
+| Request limit    | 5                                       |
+| Key              | IP address                              |
+| Follow-up action | Deny (answers 429)                      |
 
-Why these values: a visitor needs one submission, a few at most after a typo or an error message; five in ten minutes leaves room for that and stops scripted bulk sending. The `/_vercel` exception in the fallback keeps Vercel Analytics and Speed Insights, which also send `POST` requests, out of the limit. The site has no other `POST` requests.
+Why these values: a visitor needs one submission, a few at most after a typo or an error message; five in ten minutes leaves room for that and stops scripted bulk sending.
 
-Expected behaviour: the first five submissions in ten minutes from one IP address go through as now; further ones get a 429. The form then shows "Er is iets misgegaan. Probeer het later opnieuw.", keeps the visitor's text and shows no success message (tested in `tests/contact.spec.ts`).
+Why the `/_vercel` exception is safe: Vercel Analytics and Speed Insights send `POST` requests to `/_vercel/insights/...` and `/_vercel/speed-insights/...`; Vercel answers those itself, the site never sees them. Tested on the live site with harmless requests (an action ID that does not exist): a `POST` to any other `/_vercel/...` address gets the static 404 page and runs no action, and tricks such as `/_vercel/../contact` or `/_vercel/%2e%2e/contact` are answered with 404, 403 or 400, never by `/contact`. The site cannot have pages under `/_vercel` (folders starting with `_` are not routes in Next.js).
+
+Effect on later changes: the rule counts every `POST` from one IP address together. Today the contact form is the only one (a normal visit sends no other `POST`). A future form, login, search or other Server Action shares the same five per ten minutes; review the rule (for example a separate rule per page, or a higher limit) before adding one.
+
+Limits of a rate limit per IP address:
+
+- People behind one shared address (an office, a school, some mobile networks) share the five submissions; a busy office could hit the limit. They see the error message, their text stays, and it works again after ten minutes.
+- It slows down one sender, not a sender who changes address (VPNs, botnets). The hidden spam trap and the server-side checks still apply; a CAPTCHA would be the next step if spam gets through.
+- It does not stop requests from reaching Vercel; blocked requests do not run the form or send email.
+
+Expected behaviour: the first five `POST` requests in ten minutes from one IP address go through as now; further ones get a 429. The form then shows "Er is iets misgegaan. Probeer het later opnieuw.", keeps the visitor's text and shows no success message (tested in `tests/contact.spec.ts`).
 
 Checking it without sending email:
 
 1. Optionally start with the rule's action on **Log** to see what it would block, then switch to **Deny**.
 2. On the live contact page, fill in the form with the phone number `abc`. The browser accepts it; the server rejects it ("Vul een geldig telefoonnummer in.") before anything is sent, but the request still counts for the rule.
 3. Send it six times within ten minutes. The first five show the phone message; the sixth shows "Er is iets misgegaan. Probeer het later opnieuw.". The firewall's overview shows the blocked request.
-4. Wait ten minutes (or test from another network); the form works again.
+4. Check that the site still works normally (pages, analytics in the Vercel dashboard), then wait ten minutes (or test from another network); the form works again.
 
 Rate limiting in custom rules depends on the Vercel plan; check the plan's limits if the option is missing.
 
