@@ -56,7 +56,8 @@ const LOGO_SETS = Math.max(
         total + Math.round((height * logo.width) / logo.height) + gap,
       0,
     );
-    return Math.ceil(upTo / setWidth) + 1;
+    // No logos: no sets (the home page then leaves the strip out).
+    return setWidth > 0 ? Math.ceil(upTo / setWidth) + 1 : 0;
   }),
 );
 

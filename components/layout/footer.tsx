@@ -93,19 +93,21 @@ export default function Footer() {
               />
             </Link>
           </div>
-          <ul className="flex flex-wrap items-center gap-4 grayscale">
-            {certificates.map((item) => (
-              <li key={item.alt}>
-                <Image
-                  src={item.src}
-                  width={100}
-                  height={100}
-                  alt={item.alt}
-                  className="w-16 2xl:w-24"
-                />
-              </li>
-            ))}
-          </ul>
+          {certificates.length > 0 && (
+            <ul className="flex flex-wrap items-center gap-4 grayscale">
+              {certificates.map((item) => (
+                <li key={item.alt}>
+                  <Image
+                    src={item.src}
+                    width={100}
+                    height={100}
+                    alt={item.alt}
+                    className="w-16 2xl:w-24"
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <div className="mt-8 items-center justify-between space-y-4 border-t border-neutral-800 py-10 text-xs text-neutral-400 md:flex md:space-y-0 2xl:text-sm">
           <p>
