@@ -274,11 +274,18 @@ test.describe("Reduced motion", () => {
   test("normal motion: video plays, figures count, photos move", async ({
     page,
   }) => {
-    await blockNoise(page);
+    // The video file loads here (blockNoise leaves it out): the button
+    // follows whether the video really plays.
+    await page.route("**/_vercel/**", (route) => route.abort());
     await page.goto("/");
     await expect(
       page.getByRole("button", { name: "Pauzeer de video" }),
     ).toBeVisible();
+    await expect
+      .poll(() =>
+        page.locator("video").evaluate((v: HTMLVideoElement) => v.paused),
+      )
+      .toBe(false);
 
     await counter(page).scrollIntoViewIfNeeded();
     const final = await page
@@ -305,7 +312,8 @@ test.describe("Reduced motion", () => {
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await blockNoise(page);
+    // The video file loads, so Start can really play it.
+    await page.route("**/_vercel/**", (route) => route.abort());
     await page.goto("/");
 
     const video = page.locator("video");
@@ -348,6 +356,28 @@ test.describe("Reduced motion", () => {
     });
     expect(lastCard.left).toBeGreaterThanOrEqual(0);
     expect(lastCard.right).toBeLessThanOrEqual(1440 + 1);
+  });
+});
+
+test.describe("Hero video button", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("offers Start when the browser refuses to play", async ({ page }) => {
+    // E.g. power saving: play() is refused and the video stays still.
+    await page.addInitScript(() => {
+      HTMLMediaElement.prototype.play = () =>
+        Promise.reject(new DOMException("Refused", "NotAllowedError"));
+    });
+    await page.route("**/_vercel/**", (route) => route.abort());
+    await page.goto("/");
+    const start = page.getByRole("button", { name: "Start de video" });
+    await expect(start).toBeVisible();
+    expect(
+      await page.locator("video").evaluate((v: HTMLVideoElement) => v.paused),
+    ).toBe(true);
+    // Still refused: the button keeps offering Start.
+    await start.click();
+    await expect(start).toBeVisible();
   });
 });
 
