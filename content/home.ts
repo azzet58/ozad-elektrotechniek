@@ -21,20 +21,21 @@ export const hero = {
 export const about = {
   heading:
     "Gespecialiseerd in nieuwbouw, utiliteitsbouw, renovatie & brandveiligheid!",
-  text: "Wij zijn Özad Elektrotechniek B.V, een elektro-installatiebedrijf gevestigd in Rotterdam. Met jarenlange ervaring, meer dan 1000 woningen gerealiseerd samen met onze top monteurs. Wij bieden passie voor techniek en betrouwbare en innovatieve oplossingen voor bedrijven.",
+  text: "Wij zijn Özad Elektrotechniek B.V, een elektro-installatiebedrijf gevestigd in Rotterdam. Met jarenlange ervaring, meer dan 2.000 woningen gerealiseerd samen met onze top monteurs. Wij bieden passie voor techniek en betrouwbare en innovatieve oplossingen voor bedrijven.",
   image: {
     src: "/images/about/over-ozad-elektrotechniek-1.webp",
     alt: "Over Özad Elektrotechniek",
   },
   /**
-   * Key figures; they count up when scrolled into view. Any number of
-   * entries: two columns, four on tablets.
+   * Key figures; they count up when scrolled into view. Laid out for five
+   * (components/sections/about.tsx); other numbers work too.
    */
   stats: [
     { value: 2000, suffix: "+", label: "Woningen" },
     { value: 50, suffix: "+", label: "Medewerkers" },
     { value: 20, suffix: "+", label: "Opdrachtgevers" },
-    { value: 15, suffix: "+", label: "Projecten per jaar" },
+    { value: 20, suffix: "+", label: "Projecten" },
+    { value: 15, suffix: "+", label: "Jaar actief" },
   ],
 };
 

@@ -19,7 +19,7 @@ export const aboutPage = {
     {
       heading: "Ervaring die spreekt",
       paragraphs: [
-        "We hebben inmiddels meer dan 1000 woningen opgeleverd, en elk daarvan voelt als een belangrijk hoogtepunt. Het is bijzonder om te zien hoe onze klanten steeds weer tevreden zijn met het resultaat. Of het nu gaat om een compleet nieuwe elektrische installatie in een bedrijfspand of een slimme oplossing in een woning, we zetten ons altijd 100% in.",
+        "We hebben inmiddels meer dan 2.000 woningen opgeleverd, en elk daarvan voelt als een belangrijk hoogtepunt. Het is bijzonder om te zien hoe onze klanten steeds weer tevreden zijn met het resultaat. Of het nu gaat om een compleet nieuwe elektrische installatie in een bedrijfspand of een slimme oplossing in een woning, we zetten ons altijd 100% in.",
         "Bij elk project leren we weer iets nieuws, en die ervaring nemen we mee naar de volgende uitdaging. Wat ons het meest trots maakt? Dat klanten ons blijven aanbevelen vanwege onze betrouwbaarheid, kwaliteit en persoonlijke aanpak. Voor ons draait het niet alleen om techniek, maar vooral om het creëren van oplossingen waar mensen écht blij van worden.",
       ],
     },
