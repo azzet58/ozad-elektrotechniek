@@ -9,7 +9,8 @@ export default function Hero() {
   return (
     <section
       data-nav-theme="dark"
-      className="relative flex min-h-[50vh] w-full overflow-hidden lg:min-h-screen"
+      // Black from the first paint, before the photo or video is ready.
+      className="relative flex min-h-[50vh] w-full overflow-hidden bg-black lg:min-h-screen"
     >
       <HeroVideo src={hero.video} poster={hero.poster} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></div>

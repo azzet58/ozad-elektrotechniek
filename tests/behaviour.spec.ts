@@ -359,6 +359,37 @@ test.describe("Reduced motion", () => {
   });
 });
 
+test.describe("Hero loading", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("black until the photo is ready, then revealed", async ({ page }) => {
+    // Hold the photo and the video back until released below.
+    let release = () => {};
+    const released = new Promise<void>((resolve) => (release = resolve));
+    await page.route("**/_vercel/**", (route) => route.abort());
+    await page.route(/hero-banner\.(webp|mp4)/, async (route) => {
+      await released;
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    const hero = page.locator("main section").first();
+    const cover = page.locator("[data-hero-cover]");
+    // Black background (no white flash) and the cover, which takes no clicks.
+    await expect(hero).toHaveCSS("background-color", "rgb(0, 0, 0)");
+    await expect(cover).toHaveCSS("opacity", "1");
+    await expect(cover).toHaveCSS("pointer-events", "none");
+    // Still covered once the page is interactive, while the files load.
+    await expect(page.getByRole("button", { name: /de video/ })).toBeVisible();
+    await expect(cover).toHaveCSS("opacity", "1");
+
+    // Once the photo is there, it fades out and then leaves the page, so the
+    // photo is drawn exactly as before.
+    release();
+    await expect(cover).toHaveCount(0);
+  });
+});
+
 test.describe("Hero video button", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 

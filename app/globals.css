@@ -103,3 +103,12 @@
   outline: 2px solid var(--focus-color, var(--color-blue-600));
   outline-offset: 2px;
 }
+
+/* Hero cover (components/sections/hero-video.tsx): fades out by itself after
+   6 s in case the page's JavaScript never runs; normally the script lifts it
+   as soon as the photo or the first video frame is ready. */
+@keyframes hero-cover-out {
+  to {
+    opacity: 0;
+  }
+}
