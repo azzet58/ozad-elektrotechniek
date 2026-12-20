@@ -27,14 +27,15 @@ export const about = {
     alt: "Over Özad Elektrotechniek",
   },
   /**
-   * Key figures; they count up when scrolled into view. Any number of
-   * entries: two columns, four on tablets.
+   * Key figures; they count up when scrolled into view. Laid out for five
+   * (components/sections/about.tsx); other numbers work too.
    */
   stats: [
     { value: 2000, suffix: "+", label: "Woningen" },
     { value: 50, suffix: "+", label: "Medewerkers" },
     { value: 20, suffix: "+", label: "Opdrachtgevers" },
-    { value: 15, suffix: "+", label: "Projecten per jaar" },
+    { value: 20, suffix: "+", label: "Projecten" },
+    { value: 15, suffix: "+", label: "Jaar actief" },
   ],
 };
 

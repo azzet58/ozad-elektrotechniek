@@ -68,7 +68,7 @@ Pages and sections contain layout; `content/` contains what visitors read and se
 
 Texts can be longer or shorter than now: sections grow with their content. Lists accept more or fewer items, with these limits:
 
-- **Figures, vacancies, text blocks, photos, logos**: any number. Figures look best in even numbers (two columns, four on tablets). The logo strip repeats the logos as often as needed; with no logos the strip and the footer's logo row are left out.
+- **Figures, vacancies, text blocks, photos, logos**: any number. The figures' columns are set for five (two on phones, five in one row on tablets, three beside the photo on desktop); with another number, adjust the column classes in `about.tsx`. The logo strip repeats the logos as often as needed; with no logos the strip and the footer's logo row are left out.
 - **Projects**: any number; the projects page shows nine per page. The home carousel shows the three projects in `homeProjectSlugs` (tuned for three; see section 9).
 - **Services**: any number; four or more leave one alone on a row between 1024 and 1279px (section 9).
 - **Steps**: up to five in one row from 1280px; six or more show as a list at every width.
@@ -113,7 +113,7 @@ export const about = {
 
 - Change the heading or text: edit the text between the quotes. Keep the quotes and the comma at the end.
 - Change the photo: copy the new photo to `public/images/about/` (WebP or JPG, at least 1200px wide), then set `src` to `/images/about/<file name>` and describe the photo in `alt`.
-- Change a figure: edit `value` (a number, no dots), `suffix` (`+`, `%` or `""`) or `label`. Add a figure by copying a line; remove one by deleting its line. Four figures fill the row neatly on tablets; any number works.
+- Change a figure: edit `value` (a number, no dots), `suffix` (`+`, `%` or `""`) or `label`. Add a figure by copying a line; remove one by deleting its line. The columns are set for five figures (`components/sections/about.tsx`); any number works, but a different number may need other column classes there.
 
 Then check it with `npm run dev` (section 7). The photo's height follows the text, so a longer text makes the photo taller on desktop.
 

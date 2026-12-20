@@ -12,8 +12,10 @@ Woningen
 Medewerkers
 20+
 Opdrachtgevers
+20+
+Projecten
 15+
-Projecten per jaar
+Jaar actief
 Onze diensten
 Woningbouw
 Wij verzorgen elektrotechnische installaties voor uiteenlopende woningbouwprojecten, van individuele nieuwbouwwoningen tot grootschalige appartementencomplexen. Daarbij richten wij ons op veilige, betrouwbare en functionele installaties die aansluiten bij de eisen van het project.
