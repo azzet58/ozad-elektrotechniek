@@ -4,20 +4,34 @@ import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { Container } from "@/components/layout/container";
+import { PageHeader } from "@/components/layout/page-layout";
 import { FadeIn } from "@/components/animations/fade-in";
-import { useActionState, useEffect, useRef } from "react";
-import { sendContactForm } from "@/app/actions/contact";
+import { startTransition, useActionState, useEffect, useRef } from "react";
+import { sendContactForm, type ContactFormState } from "@/app/actions/contact";
+import { contactPage } from "@/content/pages";
 
+// When the request itself fails (no connection, or the server refuses it,
+// e.g. Vercel's rate limit answering 429), the form shows an error and keeps
+// the visitor's text, instead of the page breaking.
+async function submit(
+  prevState: ContactFormState,
+  formData: FormData,
+): Promise<ContactFormState> {
+  try {
+    return await sendContactForm(prevState, formData);
+  } catch {
+    return {
+      success: false,
+      message: "Er is iets misgegaan. Probeer het later opnieuw.",
+    };
+  }
+}
+
+// Title and intro: content/pages.ts (`contactPage`). Not PageLayout: the
+// map runs full width below the form, so there is no bottom padding.
 export default function Contact() {
-  const [state, formAction, isPending] = useActionState(sendContactForm, null);
+  const [state, formAction, isPending] = useActionState(submit, null);
 
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -29,30 +43,24 @@ export default function Contact() {
 
   return (
     <div data-nav-theme="light" className="pt-24 lg:pt-36">
-      <div className="mx-auto max-w-[1700px] px-4 md:px-8">
-        <Breadcrumb className="mb-4 lg:mb-6">
-          <BreadcrumbList className="text-xs md:text-sm 2xl:text-base">
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Contact</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+      <Container>
+        <PageHeader title={contactPage.title} breadcrumb="Contact" />
         <FadeIn>
-          <h1 className="font-heading mb-12 text-4xl md:text-5xl 2xl:mb-24 2xl:text-7xl">
-            Neem contact op
-          </h1>
-          <div className="mb-12 max-w-3xl lg:mb-24">
-            <p className="font-medium text-neutral-500 2xl:text-2xl">
-              Heeft u vragen of wilt u meer informatie? Neem dan gerust contact
-              met ons op via het contactformulier hieronder of via WhatsApp.
-            </p>
-          </div>
+          <p className="mb-12 max-w-3xl font-medium text-neutral-500 lg:mb-24 2xl:text-2xl">
+            {contactPage.intro}
+          </p>
 
-          <form action={formAction} ref={formRef}>
+          {/* Submitted via onSubmit, not action={formAction}: React clears a
+              form after its action, so a visitor would lose their message
+              when sending fails. It is cleared only after a success. */}
+          <form
+            ref={formRef}
+            onSubmit={(event) => {
+              event.preventDefault();
+              const formData = new FormData(event.currentTarget);
+              startTransition(() => formAction(formData));
+            }}
+          >
             <input
               type="text"
               name="honeypot"
@@ -62,7 +70,7 @@ export default function Contact() {
             />
             <FieldSet className="mb-12 lg:mb-24">
               <FieldGroup>
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid gap-6 sm:grid-cols-2">
                   <Field>
                     <FieldLabel htmlFor="name" className="2xl:text-xl">
                       Naam
@@ -71,7 +79,10 @@ export default function Contact() {
                       id="name"
                       name="name"
                       type="text"
-                      className="h-12 md:!text-base 2xl:h-16 2xl:!text-xl"
+                      autoComplete="name"
+                      required
+                      maxLength={100}
+                      className="h-12 md:text-base 2xl:h-16 2xl:text-xl"
                     />
                   </Field>
                   <Field>
@@ -82,7 +93,9 @@ export default function Contact() {
                       id="phone"
                       name="phone"
                       type="tel"
-                      className="h-12 md:!text-base 2xl:h-16 2xl:!text-xl"
+                      autoComplete="tel"
+                      maxLength={30}
+                      className="h-12 md:text-base 2xl:h-16 2xl:text-xl"
                     />
                   </Field>
                 </div>
@@ -94,7 +107,10 @@ export default function Contact() {
                     id="email"
                     name="email"
                     type="email"
-                    className="h-12 md:!text-base 2xl:h-16 2xl:!text-xl"
+                    autoComplete="email"
+                    required
+                    maxLength={254}
+                    className="h-12 md:text-base 2xl:h-16 2xl:text-xl"
                   />
                 </Field>
                 <Field>
@@ -104,19 +120,19 @@ export default function Contact() {
                   <Textarea
                     id="message"
                     name="message"
-                    className="h-36 md:!text-base 2xl:h-64 2xl:!text-xl"
+                    required
+                    maxLength={5000}
+                    className="h-36 md:text-base 2xl:h-64 2xl:text-xl"
                   />
                 </Field>
 
-                {state && (
-                  <p
-                    className={
-                      state.success ? "text-green-600" : "text-red-500"
-                    }
-                  >
-                    {state.message}
-                  </p>
-                )}
+                <p
+                  role="status"
+                  className={state?.success ? "text-green-600" : "text-red-500"}
+                  hidden={!state}
+                >
+                  {state?.message}
+                </p>
 
                 <Button
                   type="submit"
@@ -129,7 +145,7 @@ export default function Contact() {
             </FieldSet>
           </form>
         </FadeIn>
-      </div>
+      </Container>
       <FadeIn>
         <div>
           <iframe

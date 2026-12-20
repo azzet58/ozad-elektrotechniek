@@ -1,0 +1,13 @@
+/*
+ * Applied only while Playwright takes a screenshot (stylePath).
+ *
+ * The animation components use `will-change: transform`, which puts them on
+ * their own GPU layer, where Chromium anti-aliases text slightly differently
+ * from run to run. `isolation: isolate` keeps the stacking context that
+ * `will-change` creates, so paint order is unchanged.
+ */
+.will-change-transform,
+[style*="will-change"] {
+  will-change: auto !important;
+  isolation: isolate;
+}

@@ -1,25 +1,20 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
+/* The shadcn/ui components have dark: classes. The site has no dark mode, so
+   they only apply inside a .dark element, which the site never uses (without
+   this line they would follow the visitor's system setting). */
 @custom-variant dark (&:is(.dark *));
+
+/* Page widths, used by components/layout/container.tsx (max-w-site,
+   max-w-site-wide). Change the site's content width here. */
+@theme {
+  --container-site: 1700px;
+  --container-site-wide: 2200px;
+}
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -43,12 +38,20 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-anton);
+  /* Extended Latin first: its unicode-range only covers characters the
+     Latin file lacks. It must come before the Arial fallback in --font-inter. */
+  --font-sans: var(--font-inter-ext), var(--font-inter);
+  --font-heading: var(--font-anton-ext), var(--font-anton);
   --breakpoint-sm: 425px;
 }
 
 :root {
+  /* Distance from the section edge to the content edge, for full-width
+     sections whose photos run past the content width (home About and
+     Careers): the Container padding (2rem from md) plus the margin left
+     over on screens wider than the content width. 100cqw is the width of
+     the nearest element with the `@container` class (the section). */
+  --site-edge: max(2rem, calc((100cqw - var(--container-site)) / 2 + 2rem));
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -68,63 +71,35 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    /* In-page links land below the top of the window when the browser
+       handles them itself. Keep equal to ANCHOR_OFFSET in
+       components/layout/smooth-scroll.tsx. */
+    scroll-padding-top: 6rem;
+  }
   body {
     @apply bg-background text-foreground;
+    /* Long words (Dutch compounds, e-mail addresses) wrap instead of
+       running out of their column. Has no effect on text that fits. */
+    overflow-wrap: break-word;
   }
   ::selection {
     @apply text-primary-foreground bg-black;
   }
+}
+
+/* Keyboard focus: a clear blue outline around every link, button and field,
+   also those whose classes switch the outline off (deliberately outside the
+   layers, so no utility class overrides it). Sections with a blue background
+   set --focus-color to white. Not on elements that only receive focus from
+   code (tabindex="-1"), such as the projects list after paging. */
+:focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--focus-color, var(--color-blue-600));
+  outline-offset: 2px;
 }

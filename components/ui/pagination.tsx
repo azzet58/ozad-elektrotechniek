@@ -1,13 +1,8 @@
 import * as React from "react";
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  MoreHorizontalIcon,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, MoreHorizontalIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { buttonVariants, type Button } from "@/components/ui/button";
-import { ArrowRight, ArrowLeft } from "lucide-react";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -41,7 +36,7 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
 type PaginationLinkProps = {
   isActive?: boolean;
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
-  React.ComponentProps<"a">;
+  React.ComponentProps<"button">;
 
 function PaginationLink({
   className,
@@ -49,8 +44,11 @@ function PaginationLink({
   size = "icon",
   ...props
 }: PaginationLinkProps) {
+  // A button, not a link: the site pages through projects without changing
+  // the URL, and links without an href cannot be reached by keyboard.
   return (
-    <a
+    <button
+      type="button"
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive}
@@ -78,7 +76,9 @@ function PaginationPrevious({
       {...props}
     >
       <ArrowLeft className="size-3 md:size-4" />
-      <span>Vorige</span>
+      {/* Hidden in a narrow @container (projects list on phones), so
+          several page numbers fit; the aria-label still names it. */}
+      <span className="@max-[20rem]:hidden">Vorige</span>
     </PaginationLink>
   );
 }
@@ -94,7 +94,7 @@ function PaginationNext({
       className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
       {...props}
     >
-      <span>Volgende</span>
+      <span className="@max-[20rem]:hidden">Volgende</span>
       <ArrowRight className="size-3 md:size-4" />
     </PaginationLink>
   );
