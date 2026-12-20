@@ -11,7 +11,7 @@ import { aboutPage } from "@/content/pages";
 export const metadata: Metadata = pageMetadata({
   title: "Over Ons",
   description:
-    "Maak kennis met Özad Elektrotechniek B.V. Met jarenlange ervaring en meer dan 1000 woningen opgeleverd, leveren wij betrouwbare elektrotechnische oplossingen.",
+    "Maak kennis met Özad Elektrotechniek B.V. Met jarenlange ervaring en meer dan 2.000 woningen opgeleverd, leveren wij betrouwbare elektrotechnische oplossingen.",
   path: "/over-ons",
 });
 

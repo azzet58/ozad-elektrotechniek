@@ -212,7 +212,6 @@ A pushed commit can be undone with `git revert <commit>`, which adds a commit th
 ## 9. Limitations and fragile areas
 
 - **Legal texts** (disclaimer, privacy statement) are in their page files, with links written in the text. Edit carefully, or ask a developer.
-- **Content inconsistency for the client**: the About Us text and the Over ons page say "meer dan 1000 woningen", the figures say 2.000+. Not changed; it is the client's text.
 - **Careers photo `alt`** is "Over Özad Elektrotechniek", which does not describe the photo. A content choice; change it in `content/home.ts`.
 - **Project carousel** (home): cards have fixed widths on desktop (500px, 1024px from 2xl) so the row can slide sideways while scrolling; it is tuned for three projects. More projects work, but the last may not fully slide into view. With reduced motion the row scrolls sideways by itself, so every project is reachable.
 - **About and vacancies blocks**: from tablet/desktop the photo's height follows the text beside it, so a very short text gives a short photo.

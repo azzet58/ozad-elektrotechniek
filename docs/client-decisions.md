@@ -44,6 +44,7 @@ Emails are sent from Resend's test address (`onboarding@resend.dev`) to the curr
 
 ## 5. Other open points (no change made)
 
-- **1,000 or 2,000 homes.** The home text, the Over ons text and the Over ons search description say "meer dan 1000 woningen"; the home figures say 2.000+ (`content/home.ts`, `content/pages.ts`, `app/over-ons/page.tsx`). Which number is right?
+Resolved: the client confirmed 2.000 homes; the home text, the Over ons text and its search description now say "meer dan 2.000 woningen", matching the 2.000+ figure.
+
 - **LinkedIn.** The footer icon links to a personal LinkedIn profile, not a company page (`content/site.ts`, `socialLinks`). Keep it, or use a company page?
 - **Privacy statement and Google Maps.** The privacy statement says the site uses no cookies or similar techniques. The contact page embeds a Google Maps map, which loads from Google and can set Google's cookies, and the site uses Vercel Analytics and Speed Insights (no cookies, but visits are measured). The client should decide, with their privacy adviser if needed, whether to update the statement, load the map only after a click, or replace it with a static image and a link.

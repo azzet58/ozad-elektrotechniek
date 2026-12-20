@@ -21,7 +21,7 @@ export const hero = {
 export const about = {
   heading:
     "Gespecialiseerd in nieuwbouw, utiliteitsbouw, renovatie & brandveiligheid!",
-  text: "Wij zijn Özad Elektrotechniek B.V, een elektro-installatiebedrijf gevestigd in Rotterdam. Met jarenlange ervaring, meer dan 1000 woningen gerealiseerd samen met onze top monteurs. Wij bieden passie voor techniek en betrouwbare en innovatieve oplossingen voor bedrijven.",
+  text: "Wij zijn Özad Elektrotechniek B.V, een elektro-installatiebedrijf gevestigd in Rotterdam. Met jarenlange ervaring, meer dan 2.000 woningen gerealiseerd samen met onze top monteurs. Wij bieden passie voor techniek en betrouwbare en innovatieve oplossingen voor bedrijven.",
   image: {
     src: "/images/about/over-ozad-elektrotechniek-1.webp",
     alt: "Over Özad Elektrotechniek",
