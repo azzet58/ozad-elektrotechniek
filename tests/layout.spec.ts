@@ -1,9 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
+import { certificates } from "../content/site";
 import {
   NOT_FOUND_ROUTE,
   PROJECT_ROUTES,
   STATIC_ROUTES,
   VIEWPORTS,
+  LOGO_STRIP_ROW,
   VISUAL_PAGES,
   blockNoise,
   settle,
@@ -143,5 +145,67 @@ test.describe("Normal rendering", () => {
     const problems = collectProblems(page, baseURL!);
     await page.goto(NOT_FOUND_ROUTE, { waitUntil: "networkidle" });
     expect(problems).toEqual([]);
+  });
+});
+
+test.describe("Logo strip", () => {
+  // Left edge of the first logo; changes only while the row moves.
+  const position = (page: Page) =>
+    page
+      .locator(`${LOGO_STRIP_ROW} li`)
+      .first()
+      .evaluate((li) => li.getBoundingClientRect().left);
+
+  async function open(page: Page) {
+    await blockNoise(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+    // The section, not the row: Playwright waits for a still element.
+    await page
+      .locator('section[aria-label="Certificeringen en erkenningen"]')
+      .scrollIntoViewIfNeeded();
+    // Mouse away from the strip, so hovering does not pause it.
+    await page.mouse.move(0, 0);
+  }
+
+  test("moves, pauses and resumes where it stopped", async ({ page }) => {
+    await open(page);
+    const button = page.getByRole("button", { name: "Pauzeer de animatie" });
+    await expect(button).toBeVisible();
+
+    const start = await position(page);
+    await page.waitForTimeout(1500);
+    const moved = await position(page);
+    expect(moved).toBeLessThan(start - 2); // right to left
+
+    await button.click();
+    const paused = await position(page);
+    await page.waitForTimeout(1000);
+    expect(await position(page)).toBe(paused);
+
+    await page.getByRole("button", { name: "Start de animatie" }).click();
+    await page.waitForTimeout(1000);
+    const resumed = await position(page);
+    expect(resumed).toBeLessThan(paused);
+    expect(resumed).toBeGreaterThan(paused - 30); // no jump or reset
+  });
+
+  test("stands still with reduced motion until started", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page);
+    await expect(page.locator(`${LOGO_STRIP_ROW} li:visible`)).toHaveCount(
+      certificates.length,
+    );
+
+    const start = await position(page);
+    await page.waitForTimeout(1500);
+    expect(await position(page)).toBe(start);
+
+    await page.getByRole("button", { name: "Start de animatie" }).click();
+    await expect(
+      page.getByRole("button", { name: "Pauzeer de animatie" }),
+    ).toBeVisible();
+    const started = await position(page);
+    await page.waitForTimeout(1500);
+    expect(await position(page)).toBeLessThan(started - 2);
   });
 });

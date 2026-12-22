@@ -31,11 +31,14 @@ Needed from the client:
 
 ## 3. Figures and certification logos (built, home page)
 
-At the client's request (22 December 2026) the moving logo strip below the hero and the figures inside the About block were combined into one section, between the About block and "Onze diensten": the five figures in one row (two columns on phones), a thin divider, and the GPI, SBB ("Wij leiden vakmensen op") and VCA logos beneath, in their own colours and standing still. The client found the separate moving strip and the figures beside the photo distracting. The figures still count up when scrolled into view. Only these three logos; the other certifications in the client's earlier reference video were examples and are not on the site.
+At the client's request (22 December 2026) the logo strip below the hero and the figures inside the About block were combined into one light grey section between the About block and "Onze diensten": the five figures in one row (two columns on phones) and directly beneath them, without a divider, the GPI, SBB ("Wij leiden vakmensen op") and VCA logos in their own colours, moving slowly from right to left over the full width. The logos first stood still in this section; the moving strip was restored after review. The figures still count up when scrolled into view.
+
+A small pause button sits in the section's corner. Visitors whose device asks for reduced motion see the logos standing still, with a play button to start them. This also explains the stationary strip seen in Opera GX: that browser reported "reduced motion" (its own setting or the operating system's). It is the intended accessibility behaviour, not a defect. Only these three logos; the other certifications in the client's reference video were examples and are not on the site.
 
 Open:
 
 - **SBB logo quality.** The file is 109×109 px and looks slightly soft on high-resolution screens (home page and footer). Needed: the official SBB "Erkend leerbedrijf" logo at 400 px or more (or SVG), from the client or SBB. Do not download an unofficial copy.
+- **Speed.** Matches the reference (about 75 seconds before a logo repeats, 25 seconds per logo). Easy to change if the client finds it too slow.
 
 ## 4. Contact form sender (waiting on domain verification)
 

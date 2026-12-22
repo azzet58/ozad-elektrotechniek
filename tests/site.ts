@@ -116,6 +116,10 @@ export async function settle(page: Page) {
 /** The figures and certification logos below "Over ons" on the home page. */
 export const STATS_BAND = 'section[aria-label="Cijfers en certificeringen"]';
 
+/** The moving row of the certification logos in that section. */
+export const LOGO_STRIP_ROW =
+  'section[aria-label="Certificeringen en erkenningen"] ul';
+
 /** Port of the Resend API mock used by tests/contact.spec.ts. */
 export const RESEND_MOCK_PORT = 3199;
 

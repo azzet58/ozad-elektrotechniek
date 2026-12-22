@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { SCREENSHOT_VIEWPORTS, VISUAL_PAGES, blockNoise, settle } from "./site";
+import {
+  LOGO_STRIP_ROW,
+  SCREENSHOT_VIEWPORTS,
+  VISUAL_PAGES,
+  blockNoise,
+  settle,
+} from "./site";
 
 // Full-page screenshots of the real site (real photos and fonts), plus the
 // visible text and link targets, which catch small content changes such as
@@ -16,7 +22,7 @@ for (const viewport of SCREENSHOT_VIEWPORTS) {
 
         const content = await page.evaluate(() => {
           // Text hidden from screen readers is left out: animated copies
-          // (letter-by-letter headings, counters) have a
+          // (letter-by-letter headings, counters, repeated logos) have a
           // readable version next to them, which is recorded once.
           const hidden = document.createElement("style");
           hidden.textContent =
@@ -38,8 +44,9 @@ for (const viewport of SCREENSHOT_VIEWPORTS) {
 
         await expect(page).toHaveScreenshot(`${name}-${viewport.width}.png`, {
           fullPage: true,
-          // Third-party map tiles change over time.
-          mask: [page.locator("iframe")],
+          // Third-party map tiles change over time; the logo row moves
+          // continuously (its movement is tested in layout.spec.ts).
+          mask: [page.locator("iframe"), page.locator(LOGO_STRIP_ROW)],
         });
       });
     }
