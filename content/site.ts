@@ -79,10 +79,10 @@ export const socialLinks = [
   },
 ] as const;
 
-/** Certification and training logos: the strip below the home page hero and
- * the footer. Files in public/images/logos/certificates/, without empty
+/** Certification and training logos: below the key figures on the home page
+ * and in the footer. Files in public/images/logos/certificates/, without empty
  * margins; `width` and `height` are the file's size in pixels. The list may
- * be empty (`[]`): the strip and the footer's logo row are then left out. */
+ * be empty (`[]`): both logo rows are then left out. */
 export const certificates: {
   alt: string;
   src: string;

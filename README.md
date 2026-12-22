@@ -32,7 +32,8 @@ Text, photos, figures and links live in `content/`. Edit, then check with `npm r
 **Home page: `content/home.ts`**
 
 - `hero`: the title on the video (`highlight` is shown in blue), video and still image.
-- `about`: heading, text, photo and `stats` (the key figures, counted up on scroll; any number of entries, two columns or four on tablets).
+- `about`: heading, text and photo.
+- `stats`: the key figures below it, counted up on scroll; any number of entries.
 - `projectsSection`: headings of the project blocks. Which projects appear: `content/projects.ts`.
 - `careers`: heading, button and photo of the blue vacancies block.
 
@@ -55,7 +56,7 @@ Text, photos, figures and links live in `content/`. Edit, then check with `npm r
 - `navLinks`: the main menu.
 - `footerColumns`, `legalLinks`: footer links.
 - `socialLinks`: footer icons (`linkedin`, `whatsapp` or `instagram`).
-- `certificates`: certification and training logos, shown in the moving strip below the home page hero and in the footer. To add one, put the logo (official file, transparent background, no empty margin around it) in `public/images/logos/certificates/` and add `{ alt, src, width, height }`; `alt` says what the logo is, `width` and `height` are the file's size in pixels. The strip adapts by itself: it repeats the logos as often as needed and keeps the same speed.
+- `certificates`: certification and training logos, shown below the key figures on the home page and in the footer. To add one, put the logo (official file, transparent background, no empty margin around it) in `public/images/logos/certificates/` and add `{ alt, src, width, height }`; `alt` says what the logo is, `width` and `height` are the file's size in pixels. The row adapts to any number of logos.
 
 **Projects: `content/projects.ts`**
 
@@ -92,7 +93,7 @@ What is checked:
 - Every URL returns 200, unknown pages return 404, internal links work.
 - No horizontal scrolling at 9 widths (320–2560px).
 - Normal rendering: images and fonts load, no console errors or failed requests.
-- Behaviour (`tests/behaviour.spec.ts`): mobile menu (Escape, resizing), projects pagination, the `/#diensten` link, skip link, focus outline painted and with enough contrast, normal and reduced motion, the hero video button when the browser refuses to play, logo strip logos.
+- Behaviour (`tests/behaviour.spec.ts`): mobile menu (Escape, resizing), projects pagination, the `/#diensten` link, skip link, focus outline painted and with enough contrast, normal and reduced motion, the hero video button when the browser refuses to play, the figures and certification logos (also with other numbers of them).
 - Contact form: success, Resend errors (API error, unreadable answer, unreachable), server-side validation, the spam trap, a missing API key and a refused (rate-limited) request. Tests use a local mock of the Resend API (`tests/contact.spec.ts`), so no real email is sent. The test run starts two servers: port 3100 with a test key and port 3101 without one.
 
 Text snapshots leave out text hidden from screen readers (`aria-hidden`), such as the letter-by-letter copies of animated headings; the readable version next to it is recorded once.

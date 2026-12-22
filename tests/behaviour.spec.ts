@@ -1,6 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { stats } from "../content/home";
 import { certificates } from "../content/site";
-import { LOGO_STRIP_ROW, blockNoise } from "./site";
+import { STATS_BAND, blockNoise } from "./site";
 
 // Interaction checks against the local build only (the live smoke test runs
 // tests/layout.spec.ts). Analytics and the hero video file are left out.
@@ -268,7 +269,7 @@ test.describe("Focus outline", () => {
 test.describe("Reduced motion", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  // First counter on the home page (About figures).
+  // First counter on the home page (key figures).
   const counter = (page: Page) => page.locator("[data-counter-value]").first();
 
   test("normal motion: video plays, figures count, photos move", async ({
@@ -381,26 +382,89 @@ test.describe("Hero video button", () => {
   });
 });
 
-test.describe("Logo strip logos", () => {
-  test("every logo loads at its own width and height ratio", async ({
+test.describe("Figures and certification logos", () => {
+  const figures = (page: Page) => page.locator(`${STATS_BAND} ul`).first();
+  const logos = (page: Page) => page.locator(`${STATS_BAND} ul`).last();
+
+  // Number of items on each row, top to bottom, by their vertical middle.
+  const rows = (list: Locator) =>
+    list.locator("li").evaluateAll((items) => {
+      const counts = new Map<number, number>();
+      for (const item of items) {
+        const { top, height } = item.getBoundingClientRect();
+        const middle = Math.round(top + height / 2);
+        counts.set(middle, (counts.get(middle) ?? 0) + 1);
+      }
+      return [...counts.values()];
+    });
+
+  test("every logo loads at its own ratio and stands still", async ({
     page,
   }) => {
     await blockNoise(page);
     await page.goto("/", { waitUntil: "networkidle" });
-    const logos = page.locator(`${LOGO_STRIP_ROW} li:not([aria-hidden]) img`);
-    await expect(logos).toHaveCount(certificates.length);
+    await logos(page).scrollIntoViewIfNeeded();
+    const images = logos(page).locator("img");
+    await expect(images).toHaveCount(certificates.length);
 
     for (const [index, logo] of certificates.entries()) {
-      const shown = await logos
-        .nth(index)
-        .evaluate((img: HTMLImageElement) => ({
-          loaded: img.complete && img.naturalWidth > 0,
-          ratio:
-            img.getBoundingClientRect().width /
-            img.getBoundingClientRect().height,
-        }));
-      expect(shown.loaded).toBe(true);
-      expect(shown.ratio).toBeCloseTo(logo.width / logo.height, 1);
+      const image = images.nth(index);
+      await expect(image).toHaveJSProperty("complete", true);
+      const box = (await image.boundingBox())!;
+      expect(
+        await image.evaluate((img: HTMLImageElement) => img.naturalWidth),
+      ).toBeGreaterThan(0);
+      expect(box.width / box.height).toBeCloseTo(logo.width / logo.height, 1);
+    }
+
+    const left = () =>
+      images.first().evaluate((img) => img.getBoundingClientRect().left);
+    const start = await left();
+    await page.waitForTimeout(1000);
+    expect(await left()).toBe(start);
+  });
+
+  test("other numbers of figures and logos fit, at every width", async ({
+    page,
+  }) => {
+    await blockNoise(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+    // Repeats or removes items in the page, as editing content/ would.
+    const setCount = (list: Locator, count: number) =>
+      list.evaluate((ul, count) => {
+        const item = ul.children[0];
+        while (ul.children.length > count) ul.lastElementChild!.remove();
+        while (ul.children.length < count) ul.append(item.cloneNode(true));
+      }, count);
+    const fits = () =>
+      page.evaluate(
+        (band) =>
+          document.documentElement.scrollWidth <= window.innerWidth &&
+          [...document.querySelectorAll(`${band} li`)].every((li) => {
+            const { left, right } = li.getBoundingClientRect();
+            return (
+              left >= 0 &&
+              right <= window.innerWidth &&
+              li.scrollWidth <= li.clientWidth
+            );
+          }),
+        STATS_BAND,
+      );
+
+    for (const width of [320, 375, 600, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const count of [stats.length, 1, 3, 4, 6, 8]) {
+        await setCount(figures(page), count);
+        await setCount(logos(page), count);
+        expect(await fits(), `${count} items at ${width}px`).toBe(true);
+        // Two columns on phones, one row from tablets when they fit.
+        const figureRows = await rows(figures(page));
+        if (width < 768) {
+          expect(figureRows).toHaveLength(Math.ceil(count / 2));
+        } else if (count <= 5) {
+          expect(figureRows, `${count} figures at ${width}px`).toEqual([count]);
+        }
+      }
     }
   });
 });

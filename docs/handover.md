@@ -27,28 +27,28 @@ Pages and sections contain layout; `content/` contains what visitors read and se
 
 ## 2. File map
 
-| Page / part               | URL                  | Layout                                                                 | Text and images                                                                             |
-| ------------------------- | -------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Menu                      | all pages            | `components/layout/navbar.tsx`                                         | `content/site.ts` (`navLinks`)                                                              |
-| Footer                    | all pages            | `components/layout/footer.tsx`                                         | `content/site.ts` (`company`, `footerColumns`, `legalLinks`, `socialLinks`, `certificates`) |
-| Home                      | `/`                  | `app/page.tsx` (order of sections)                                     | `content/home.ts`                                                                           |
-| – Hero (video, title)     |                      | `components/sections/hero.tsx`                                         | `content/home.ts` (`hero`)                                                                  |
-| – Certification logos     |                      | `components/sections/certificates-strip.tsx`                           | `content/site.ts` (`certificates`)                                                          |
-| – About Us block, figures |                      | `components/sections/about.tsx`                                        | `content/home.ts` (`about`)                                                                 |
-| – Onze diensten           | `/#diensten`         | `components/sections/services.tsx`                                     | `content/services.ts` (`servicesSection`, `services`)                                       |
-| – Featured project        |                      | `components/sections/featured-project.tsx`                             | `content/projects.ts` (`featured: true`)                                                    |
-| – Project carousel        |                      | `components/sections/projects-carousel.tsx`                            | `content/projects.ts` (`homeProjectSlugs`)                                                  |
-| – Vacancies block         |                      | `components/sections/careers.tsx`                                      | `content/home.ts` (`careers`)                                                               |
-| Over ons                  | `/over-ons`          | `app/over-ons/page.tsx`                                                | `content/pages.ts` (`aboutPage`)                                                            |
-| – Onze werkwijze (steps)  |                      | `components/sections/process.tsx`                                      | `content/services.ts` (`processSection`, `processSteps`)                                    |
-| Vacatures                 | `/vacatures`         | `app/vacatures/page.tsx`                                               | `content/pages.ts` (`vacanciesPage`)                                                        |
-| Projecten                 | `/projecten`         | `components/projects/projects-list.tsx`                                | `content/projects.ts`                                                                       |
-| Project page              | `/projecten/<slug>`  | `app/projecten/[project]/project-details.tsx`                          | `content/projects.ts`                                                                       |
-| Contact                   | `/contact`           | `app/contact/contact-client.tsx`                                       | `content/pages.ts` (`contactPage`)                                                          |
-| Disclaimer                | `/disclaimer`        | `app/disclaimer/page.tsx`                                              | in the page file                                                                            |
-| Privacyverklaring         | `/privacyverklaring` | `app/privacyverklaring/page.tsx`                                       | in the page file                                                                            |
-| Page not found            | any unknown URL      | `app/not-found.tsx`                                                    | `content/pages.ts` (`notFoundPage`)                                                         |
-| Search/sharing tags       |                      | `lib/metadata.ts`, `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts` | description per page in its `page.tsx`                                                      |
+| Page / part              | URL                  | Layout                                                                 | Text and images                                                                             |
+| ------------------------ | -------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Menu                     | all pages            | `components/layout/navbar.tsx`                                         | `content/site.ts` (`navLinks`)                                                              |
+| Footer                   | all pages            | `components/layout/footer.tsx`                                         | `content/site.ts` (`company`, `footerColumns`, `legalLinks`, `socialLinks`, `certificates`) |
+| Home                     | `/`                  | `app/page.tsx` (order of sections)                                     | `content/home.ts`                                                                           |
+| – Hero (video, title)    |                      | `components/sections/hero.tsx`                                         | `content/home.ts` (`hero`)                                                                  |
+| – About Us block         |                      | `components/sections/about.tsx`                                        | `content/home.ts` (`about`)                                                                 |
+| – Figures and logos      |                      | `components/sections/stats-certificates.tsx`                           | `content/home.ts` (`stats`), `content/site.ts` (`certificates`)                             |
+| – Onze diensten          | `/#diensten`         | `components/sections/services.tsx`                                     | `content/services.ts` (`servicesSection`, `services`)                                       |
+| – Featured project       |                      | `components/sections/featured-project.tsx`                             | `content/projects.ts` (`featured: true`)                                                    |
+| – Project carousel       |                      | `components/sections/projects-carousel.tsx`                            | `content/projects.ts` (`homeProjectSlugs`)                                                  |
+| – Vacancies block        |                      | `components/sections/careers.tsx`                                      | `content/home.ts` (`careers`)                                                               |
+| Over ons                 | `/over-ons`          | `app/over-ons/page.tsx`                                                | `content/pages.ts` (`aboutPage`)                                                            |
+| – Onze werkwijze (steps) |                      | `components/sections/process.tsx`                                      | `content/services.ts` (`processSection`, `processSteps`)                                    |
+| Vacatures                | `/vacatures`         | `app/vacatures/page.tsx`                                               | `content/pages.ts` (`vacanciesPage`)                                                        |
+| Projecten                | `/projecten`         | `components/projects/projects-list.tsx`                                | `content/projects.ts`                                                                       |
+| Project page             | `/projecten/<slug>`  | `app/projecten/[project]/project-details.tsx`                          | `content/projects.ts`                                                                       |
+| Contact                  | `/contact`           | `app/contact/contact-client.tsx`                                       | `content/pages.ts` (`contactPage`)                                                          |
+| Disclaimer               | `/disclaimer`        | `app/disclaimer/page.tsx`                                              | in the page file                                                                            |
+| Privacyverklaring        | `/privacyverklaring` | `app/privacyverklaring/page.tsx`                                       | in the page file                                                                            |
+| Page not found           | any unknown URL      | `app/not-found.tsx`                                                    | `content/pages.ts` (`notFoundPage`)                                                         |
+| Search/sharing tags      |                      | `lib/metadata.ts`, `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts` | description per page in its `page.tsx`                                                      |
 
 ## 3. Where to update content
 
@@ -58,17 +58,17 @@ Pages and sections contain layout; `content/` contains what visitors read and se
 | Subpage titles and texts              | `content/pages.ts`                                                                                                                                                        |
 | Legal texts                           | `app/disclaimer/page.tsx`, `app/privacyverklaring/page.tsx`                                                                                                               |
 | Images                                | Put the file in `public/images/…` and change the path (`src`) in the content file; `/images/x.webp` means `public/images/x.webp`. Give each image an `alt` describing it. |
-| Key figures (stats)                   | `content/home.ts`, `about.stats`                                                                                                                                          |
+| Key figures (stats)                   | `content/home.ts`, `stats`                                                                                                                                                |
 | Services and work process steps       | `content/services.ts`: `services` (title, description, optional `items` list) and `processSteps` (title, description; numbered automatically)                             |
 | Projects                              | `content/projects.ts` (see README, "Updating content")                                                                                                                    |
-| Certification logos                   | `content/site.ts`, `certificates` (strip below the hero and footer); files in `public/images/logos/certificates/`                                                         |
+| Certification logos                   | `content/site.ts`, `certificates` (below the key figures on the home page, and footer); files in `public/images/logos/certificates/`                                      |
 | Phone, e-mail, KvK, BTW, social links | `content/site.ts`                                                                                                                                                         |
 | Menu and footer links                 | `content/site.ts`                                                                                                                                                         |
 | Search engine title and description   | the `pageMetadata({ … })` call at the top of each `app/<page>/page.tsx`                                                                                                   |
 
 Texts can be longer or shorter than now: sections grow with their content. Lists accept more or fewer items, with these limits:
 
-- **Figures, vacancies, text blocks, photos, logos**: any number. The figures' columns are set for five (two on phones, five in one row on tablets, three beside the photo on desktop); with another number, adjust the column classes in `about.tsx`. The logo strip repeats the logos as often as needed; with no logos the strip and the footer's logo row are left out.
+- **Figures, vacancies, text blocks, photos, logos**: any number. The figures show two per row on phones and share one row from 768px when they fit (five on tablets), otherwise they wrap; the logos wrap when a row is full. An empty list leaves out its row; with no figures and no logos the whole section is left out.
 - **Projects**: any number; the projects page shows nine per page. The home carousel shows the three projects in `homeProjectSlugs` (tuned for three; see section 9).
 - **Services**: any number; four or more leave one alone on a row between 1024 and 1279px (section 9).
 - **Steps**: up to five in one row from 1280px; six or more show as a list at every width.
@@ -84,7 +84,7 @@ Texts can be longer or shorter than now: sections grow with their content. Lists
 - **Colours and fonts**: blue is Tailwind's `blue-600`; headings use `font-heading` (Anton), body text Inter. Set in `app/globals.css` and `app/fonts.ts`.
 - **Services and steps**: `services.tsx` places the services side by side from 1024px, as many columns as fit at about 256px each; below that they stack. `process.tsx` shows up to five steps in one row from 1280px; with six or more, or below 1280px, they form a numbered list with the full width for each description. The step component takes `dark` for black pages and can be placed on any page.
 - **In-page links** (e.g. `/#diensten`): give the section an `id` and link to `/#<id>`. Smooth scrolling handles the jump and lands 96px below the top of the window (`ANCHOR_OFFSET` in `components/layout/smooth-scroll.tsx`, `scroll-padding-top` in `app/globals.css`; keep them equal).
-- **Animations**: `components/animations/`. Visitors who ask their system for reduced motion (`lib/use-prefers-reduced-motion.ts`) get: fade-ins without the upward movement (`components/animations/motion-preferences.tsx`), normal mouse-wheel scrolling and instant jumps to in-page links, no parallax, a still project row that scrolls sideways by itself, final figures and whole headings straight away, and the hero video and logo strip standing still, each with a button to start them. Everyone else sees the full animations.
+- **Animations**: `components/animations/`. Visitors who ask their system for reduced motion (`lib/use-prefers-reduced-motion.ts`) get: fade-ins without the upward movement (`components/animations/motion-preferences.tsx`), normal mouse-wheel scrolling and instant jumps to in-page links, no parallax, a still project row that scrolls sideways by itself, final figures and whole headings straight away, and the hero video standing still, with a button to start it. Everyone else sees the full animations.
 - **Keyboard focus**: a 2px blue outline, 2px outside the element, on every link, button and field (`app/globals.css`, end of file). Sections with a blue or dark background set `--focus-color` to white (see `careers.tsx` and the vacancy panel in `app/vacatures/page.tsx`). Two rules keep the outline visible:
   - A link around a block (a photo, a card, an icon) needs `block` (or `w-fit block`): Chromium browsers (Chrome, Edge, Opera) paint no outline around an inline link that wraps a block.
   - A container with `overflow-hidden` cuts off the outline of an element that touches its edge. Leave 4px room (see `-my-1 py-1` in `projects-carousel.tsx`).
@@ -93,7 +93,7 @@ Texts can be longer or shorter than now: sections grow with their content. Lists
 
 ## 5. Example: updating the homepage About Us section
 
-Open `content/home.ts` and find `about`:
+Open `content/home.ts` and find `about` and, for the figures below it, `stats`:
 
 ```ts
 export const about = {
@@ -104,18 +104,19 @@ export const about = {
     src: "/images/about/over-ozad-elektrotechniek-1.webp",
     alt: "Over Özad Elektrotechniek",
   },
-  stats: [
-    { value: 2000, suffix: "+", label: "Woningen" },
-    …
-  ],
 };
+
+export const stats = [
+  { value: 2000, suffix: "+", label: "Woningen" },
+  …
+];
 ```
 
 - Change the heading or text: edit the text between the quotes. Keep the quotes and the comma at the end.
 - Change the photo: copy the new photo to `public/images/about/` (WebP or JPG, at least 1200px wide), then set `src` to `/images/about/<file name>` and describe the photo in `alt`.
-- Change a figure: edit `value` (a number, no dots), `suffix` (`+`, `%` or `""`) or `label`. Add a figure by copying a line; remove one by deleting its line. The columns are set for five figures (`components/sections/about.tsx`); any number works, but a different number may need other column classes there.
+- Change a figure: edit `value` (a number, no dots), `suffix` (`+`, `%` or `""`) or `label`. Add a figure by copying a line; remove one by deleting its line. Any number works; the row adapts.
 
-Then check it with `npm run dev` (section 7). The photo's height follows the text, so a longer text makes the photo taller on desktop.
+Then check it with `npm run dev` (section 7). On desktop the photo has a fixed minimum height; only a text longer than that makes it taller.
 
 ## 6. Example: adding a new section with the existing patterns
 
@@ -217,7 +218,7 @@ A pushed commit can be undone with `git revert <commit>`, which adds a commit th
 - **About and vacancies blocks**: from tablet/desktop the photo's height follows the text beside it, so a very short text gives a short photo.
 - **Four or more services** between 1024 and 1279px: three fit in a row, so a fourth sits alone on the next row. From 1280px four fit in one row. A content-only change; if it matters, adjust the column width in `services.tsx`.
 - **Six or more process steps** show as a list at every width (five is the most that stays readable in one row).
-- **Logo strip**: logos need a transparent background and no empty margin around the logo, or they look smaller and off-centre; enter each file's size in pixels (`width`, `height`). The movement uses Motion: `SECONDS_PER_LOGO` in `components/sections/certificates-strip.tsx` sets the speed (lower is faster). The number of repeated sets is calculated from the logos, for screens up to 4400px wide (`MAX_SCREEN_WIDTH`); the logo sizes and gaps used for that (`LAYOUTS`) must match the classes in the same file. With reduced motion one set stands still in the centre; a set wider than a phone screen is then cut off at the sides. A browser that reports reduced motion shows this still version even if the visitor never chose it on purpose: Opera GX did so during testing (its own setting, or the operating system's "reduce animations"), while Chrome on the same computer showed the moving strip. That is the intended behaviour, not a defect; the play button starts the strip. The visual tests cover the strip's look but not the moving logo row; its movement is tested in `tests/layout.spec.ts`, the logos in `tests/behaviour.spec.ts`.
+- **Certification logos**: logos need a transparent background and no empty margin around the logo, or they look smaller and off-centre; enter each file's size in pixels (`width`, `height`). They stand still, all at the same height (`components/sections/stats-certificates.tsx`).
 - **Hero video**: starts from code once the page knows the visitor's motion setting, a moment after loading (the still image shows until then). The button shows what the video really does: if the browser refuses to play it (e.g. power saving) or the file fails to load, the still image stays and the button offers "Start de video". Without JavaScript only the still image shows.
 - **Without JavaScript**: text, photos and final figures show, but on phones the menu button does nothing (the footer links still work), and on light pages the menu text is white until the page has loaded.
 - **Over ons fade-ins** appear one after another, 0.3 s apart, at most 1.2 s after the first (`MAX_DELAY` in `app/over-ons/page.tsx`).

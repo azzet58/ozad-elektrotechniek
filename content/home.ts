@@ -17,7 +17,7 @@ export const hero = {
   poster: "/images/hero/hero-banner.webp",
 };
 
-/** "Over ons" block below the certification logos. */
+/** "Over ons" block below the video. */
 export const about = {
   heading:
     "Gespecialiseerd in nieuwbouw, utiliteitsbouw, renovatie & brandveiligheid!",
@@ -26,18 +26,19 @@ export const about = {
     src: "/images/about/over-ozad-elektrotechniek-1.webp",
     alt: "Over Özad Elektrotechniek",
   },
-  /**
-   * Key figures; they count up when scrolled into view. Laid out for five
-   * (components/sections/about.tsx); other numbers work too.
-   */
-  stats: [
-    { value: 2000, suffix: "+", label: "Woningen" },
-    { value: 50, suffix: "+", label: "Medewerkers" },
-    { value: 20, suffix: "+", label: "Opdrachtgevers" },
-    { value: 20, suffix: "+", label: "Projecten" },
-    { value: 15, suffix: "+", label: "Jaar actief" },
-  ],
 };
+
+/**
+ * Key figures below "Over ons", above the certification logos (those are in
+ * content/site.ts). They count up when scrolled into view. Any number works.
+ */
+export const stats: { value: number; suffix: string; label: string }[] = [
+  { value: 2000, suffix: "+", label: "Woningen" },
+  { value: 50, suffix: "+", label: "Medewerkers" },
+  { value: 20, suffix: "+", label: "Opdrachtgevers" },
+  { value: 20, suffix: "+", label: "Projecten" },
+  { value: 15, suffix: "+", label: "Jaar actief" },
+];
 
 /** Headings of the two project blocks. */
 export const projectsSection = {

@@ -29,14 +29,13 @@ Needed from the client:
 - **Brandveiligheid.** The home heading and the site's description name brandveiligheid as a specialism; it is not one of the three services. Left unchanged: is it a separate service (then: description and activities), part of another, or should the heading change?
 - **Photos (optional).** The blocks are text-only, as agreed. If the client wants a photo per service, they supply one of their own work for each; no stock or unrelated project photos.
 
-## 3. Certification logo strip (built, home page)
+## 3. Figures and certification logos (built, home page)
 
-Rebuilt after the client's reference video (17 December 2026): the GPI, SBB ("Wij leiden vakmensen op") and VCA logos in their own colours move slowly from right to left on a light strip with thin dividers, directly below the hero and above the About block. No heading. A small pause button sits in the strip's corner. Visitors whose device asks for reduced motion see the logos standing still, with a play button to start them. This also explains the stationary strip seen in Opera GX: that browser reported "reduced motion" (its own setting or the operating system's), while Chrome on the same computer showed the strip moving. It is the intended accessibility behaviour, not a defect. Only these three logos; the other certifications in the reference video were examples and are not on the site.
+At the client's request (22 December 2026) the moving logo strip below the hero and the figures inside the About block were combined into one section, between the About block and "Onze diensten": the five figures in one row (two columns on phones), a thin divider, and the GPI, SBB ("Wij leiden vakmensen op") and VCA logos beneath, in their own colours and standing still. The client found the separate moving strip and the figures beside the photo distracting. The figures still count up when scrolled into view. Only these three logos; the other certifications in the client's earlier reference video were examples and are not on the site.
 
 Open:
 
-- **SBB logo quality.** The file is 109×109 px and looks slightly soft on high-resolution screens (strip and footer). Needed: the official SBB "Erkend leerbedrijf" logo at 400 px or more (or SVG), from the client or SBB. Do not download an unofficial copy.
-- **Speed.** Matches the reference (about 75 seconds before a logo repeats, 25 seconds per logo). Easy to change if the client finds it too slow.
+- **SBB logo quality.** The file is 109×109 px and looks slightly soft on high-resolution screens (home page and footer). Needed: the official SBB "Erkend leerbedrijf" logo at 400 px or more (or SVG), from the client or SBB. Do not download an unofficial copy.
 
 ## 4. Contact form sender (waiting on domain verification)
 
