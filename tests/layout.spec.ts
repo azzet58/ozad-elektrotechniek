@@ -1,11 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
+import { stats } from "../content/home";
 import { certificates } from "../content/site";
 import {
   NOT_FOUND_ROUTE,
   PROJECT_ROUTES,
   STATIC_ROUTES,
   VIEWPORTS,
-  LOGO_STRIP_ROW,
+  FIGURES_ROW,
+  LOGOS_ROW,
+  STATS_BAND,
   VISUAL_PAGES,
   blockNoise,
   settle,
@@ -148,64 +151,89 @@ test.describe("Normal rendering", () => {
   });
 });
 
-test.describe("Logo strip", () => {
-  // Left edge of the first logo; changes only while the row moves.
-  const position = (page: Page) =>
+test.describe("Moving figures and logos", () => {
+  // Left edge of a row's first item; changes only while the row moves.
+  const left = (page: Page, row: string) =>
     page
-      .locator(`${LOGO_STRIP_ROW} li`)
+      .locator(`${row} li`)
       .first()
       .evaluate((li) => li.getBoundingClientRect().left);
+  const positions = async (page: Page) => ({
+    figures: await left(page, FIGURES_ROW),
+    logos: await left(page, LOGOS_ROW),
+  });
 
   async function open(page: Page) {
     await blockNoise(page);
     await page.goto("/", { waitUntil: "networkidle" });
-    // The section, not the row: Playwright waits for a still element.
-    await page
-      .locator('section[aria-label="Certificeringen en erkenningen"]')
-      .scrollIntoViewIfNeeded();
-    // Mouse away from the strip, so hovering does not pause it.
+    // The section, not a row: Playwright waits for a still element.
+    await page.locator(STATS_BAND).scrollIntoViewIfNeeded();
+    // Mouse away from the section, so hovering does not pause it.
     await page.mouse.move(0, 0);
   }
 
-  test("moves, pauses and resumes where it stopped", async ({ page }) => {
+  test("move in opposite directions; one button and hovering pause both", async ({
+    page,
+  }) => {
     await open(page);
     const button = page.getByRole("button", { name: "Pauzeer de animatie" });
-    await expect(button).toBeVisible();
+    await expect(button).toHaveCount(1);
+    // Past the first frame, in which the figures' row takes its place one
+    // set to the left.
+    await page.waitForTimeout(300);
 
-    const start = await position(page);
+    const start = await positions(page);
     await page.waitForTimeout(1500);
-    const moved = await position(page);
-    expect(moved).toBeLessThan(start - 2); // right to left
+    const moved = await positions(page);
+    expect(moved.figures).toBeGreaterThan(start.figures + 2);
+    expect(moved.logos).toBeLessThan(start.logos - 2);
 
     await button.click();
-    const paused = await position(page);
+    const paused = await positions(page);
     await page.waitForTimeout(1000);
-    expect(await position(page)).toBe(paused);
+    expect(await positions(page)).toEqual(paused);
 
     await page.getByRole("button", { name: "Start de animatie" }).click();
     await page.waitForTimeout(1000);
-    const resumed = await position(page);
-    expect(resumed).toBeLessThan(paused);
-    expect(resumed).toBeGreaterThan(paused - 30); // no jump or reset
+    const resumed = await positions(page);
+    // On from where they stopped: no jump or reset.
+    expect(resumed.figures).toBeGreaterThan(paused.figures);
+    expect(resumed.figures).toBeLessThan(paused.figures + 30);
+    expect(resumed.logos).toBeLessThan(paused.logos);
+    expect(resumed.logos).toBeGreaterThan(paused.logos - 30);
+
+    // Over the figures: both rows stop.
+    const box = (await page.locator(STATS_BAND).boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + 40);
+    await page.waitForTimeout(200);
+    const hovered = await positions(page);
+    await page.waitForTimeout(1000);
+    expect(await positions(page)).toEqual(hovered);
   });
 
-  test("stands still with reduced motion until started", async ({ page }) => {
+  test("stand still with reduced motion until started", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page);
-    await expect(page.locator(`${LOGO_STRIP_ROW} li:visible`)).toHaveCount(
+    await expect(page.locator(`${FIGURES_ROW} li:visible`)).toHaveCount(
+      stats.length,
+    );
+    await expect(page.locator(`${LOGOS_ROW} li:visible`)).toHaveCount(
       certificates.length,
     );
 
-    const start = await position(page);
+    const start = await positions(page);
     await page.waitForTimeout(1500);
-    expect(await position(page)).toBe(start);
+    expect(await positions(page)).toEqual(start);
 
     await page.getByRole("button", { name: "Start de animatie" }).click();
     await expect(
       page.getByRole("button", { name: "Pauzeer de animatie" }),
     ).toBeVisible();
-    const started = await position(page);
+    await page.waitForTimeout(300);
+    const started = await positions(page);
     await page.waitForTimeout(1500);
-    expect(await position(page)).toBeLessThan(started - 2);
+    const moved = await positions(page);
+    expect(moved.figures).toBeGreaterThan(started.figures + 2);
+    expect(moved.logos).toBeLessThan(started.logos - 2);
   });
 });

@@ -1,39 +1,50 @@
 "use client";
 
-import { animate, useInView } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import {
+  animate,
+  useMotionValue,
+  useMotionValueEvent,
+  type MotionValue,
+} from "motion/react";
+import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 /**
- * A number that counts up once it comes into view. With reduced motion it
- * shows the final number straight away. Screen readers only get the final
- * number, not every step.
+ * Progress of the count, from 0 to 1, for one or more counters: runs once,
+ * the first time `start` is true.
  */
-export function Counter({
-  from = 0,
-  to,
-  suffix = "",
-}: {
-  from?: number;
-  to: number;
-  suffix?: string;
-}) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-  const reduced = usePrefersReducedMotion();
-  const [value, setValue] = useState(from);
+export function useCountUp(start: boolean) {
+  const progress = useMotionValue(0);
 
   useEffect(() => {
-    if (!inView || reduced !== false) return;
-
-    const controls = animate(from, to, {
-      duration: 2,
-      ease: "easeOut",
-      onUpdate: (v) => setValue(Math.floor(v)),
-    });
-
+    if (!start) return;
+    const controls = animate(progress, 1, { duration: 2, ease: "easeOut" });
     return () => controls.stop();
-  }, [inView, reduced, from, to]);
+  }, [start, progress]);
+
+  return progress;
+}
+
+/**
+ * A number that counts up with `progress` (useCountUp). Counters that share
+ * it always show the same moment, so copies of a number stay equal. With
+ * reduced motion it shows the final number straight away. Screen readers
+ * only get the final number, not every step.
+ */
+export function Counter({
+  to,
+  suffix = "",
+  progress,
+}: {
+  to: number;
+  suffix?: string;
+  progress: MotionValue<number>;
+}) {
+  const reduced = usePrefersReducedMotion();
+  const [value, setValue] = useState(() => Math.floor(to * progress.get()));
+  useMotionValueEvent(progress, "change", (latest) =>
+    setValue(Math.floor(to * latest)),
+  );
 
   const final = `${to.toLocaleString("nl-NL")}${suffix}`;
   const shown = reduced ? to : value;
@@ -42,7 +53,7 @@ export function Counter({
   // shift while counting, whatever the number. Without JavaScript it is
   // shown instead of the counting value (app/layout.tsx, <noscript>).
   return (
-    <span ref={ref} className="inline-grid">
+    <span className="inline-grid">
       <span
         className="invisible col-start-1 row-start-1"
         aria-hidden="true"

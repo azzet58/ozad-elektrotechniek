@@ -5,6 +5,19 @@
    this line they would follow the visitor's system setting). */
 @custom-variant dark (&:is(.dark *));
 
+/* Inside a moving section that stands still for reduced motion
+   (stats-certificates.tsx): set by the script, or by CSS until it runs. */
+@custom-variant still {
+  &:is([data-motion="still"] *) {
+    @slot;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:is([data-motion="unknown"] *) {
+      @slot;
+    }
+  }
+}
+
 /* Page widths, used by components/layout/container.tsx (max-w-site,
    max-w-site-wide). Change the site's content width here. */
 @theme {

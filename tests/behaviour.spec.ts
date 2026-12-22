@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { stats } from "../content/home";
 import { certificates } from "../content/site";
-import { LOGO_STRIP_ROW, STATS_BAND, blockNoise } from "./site";
+import { FIGURES_ROW, LOGOS_ROW, STATS_BAND, blockNoise } from "./site";
 
 // Interaction checks against the local build only (the live smoke test runs
 // tests/layout.spec.ts). Analytics and the hero video file are left out.
@@ -288,13 +288,23 @@ test.describe("Reduced motion", () => {
       )
       .toBe(false);
 
-    await counter(page).scrollIntoViewIfNeeded();
+    await page.locator(STATS_BAND).scrollIntoViewIfNeeded();
     const final = await page
       .locator("[data-counter-final]")
       .first()
       .textContent();
     // Still counting shortly after coming into view.
     await expect(counter(page)).not.toHaveText(final!);
+    // Copies of a figure in the moving row show the same number.
+    const equal = await page
+      .locator(`${FIGURES_ROW} li`)
+      .evaluateAll((items, count) => {
+        const shown = items.map(
+          (li) => li.querySelector("[data-counter-value]")!.textContent,
+        );
+        return shown.every((text, i) => text === shown[i % count]);
+      }, stats.length);
+    expect(equal).toBe(true);
     await expect(counter(page)).toHaveText(final!, { timeout: 5_000 });
 
     await page.mouse.wheel(0, 400);
@@ -325,7 +335,7 @@ test.describe("Reduced motion", () => {
       page.getByRole("button", { name: "Pauzeer de video" }),
     ).toBeVisible();
 
-    await counter(page).scrollIntoViewIfNeeded();
+    await page.locator(STATS_BAND).scrollIntoViewIfNeeded();
     const final = await page
       .locator("[data-counter-final]")
       .first()
@@ -388,7 +398,7 @@ test.describe("Logo strip logos", () => {
   }) => {
     await blockNoise(page);
     await page.goto("/", { waitUntil: "networkidle" });
-    const logos = page.locator(`${LOGO_STRIP_ROW} li:not([aria-hidden]) img`);
+    const logos = page.locator(`${LOGOS_ROW} li:not([aria-hidden]) img`);
     await expect(logos).toHaveCount(certificates.length);
 
     for (const [index, logo] of certificates.entries()) {
@@ -407,6 +417,81 @@ test.describe("Logo strip logos", () => {
 });
 
 test.describe("Key figures", () => {
+  test("both rows loop without a gap or jump", async ({ page }) => {
+    // A full loop takes up to three minutes, so the test runs the animation
+    // frames itself, 40ms apart (the longest step Motion takes).
+    await page.addInitScript(() => {
+      let now = performance.now();
+      let id = 0;
+      let queue = new Map<number, FrameRequestCallback>();
+      performance.now = () => now;
+      window.requestAnimationFrame = (callback) => {
+        queue.set(++id, callback);
+        return id;
+      };
+      window.cancelAnimationFrame = (handle) => void queue.delete(handle);
+      const nextFrame = () => {
+        now += 40;
+        const callbacks = queue;
+        queue = new Map();
+        callbacks.forEach((callback) => callback(now));
+      };
+      Object.assign(window, { nextFrame });
+      setInterval(nextFrame, 40);
+    });
+    await blockNoise(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.locator(STATS_BAND).evaluate((band) => band.scrollIntoView());
+    await page.waitForTimeout(1000);
+
+    const results = await page.evaluate(
+      async (rows) => {
+        const { nextFrame } = window as unknown as { nextFrame: () => void };
+        const x = (el: Element) => el.getBoundingClientRect().left;
+        const tracked = rows.map(({ selector, count }) => {
+          const row = document.querySelector(selector)!;
+          const set = x(row.children[count]) - x(row.children[0]);
+          return {
+            row,
+            set,
+            last: x(row),
+            loops: 0,
+            gaps: 0,
+            jumps: 0,
+          };
+        });
+        for (let frame = 0; frame < 5000; frame++) {
+          nextFrame();
+          await Promise.resolve(); // Motion reads the time anew
+          for (const t of tracked) {
+            const { left, right } = t.row.getBoundingClientRect();
+            if (left > 0 || right < window.innerWidth) t.gaps++;
+            // Starting again moves the row by one set, which looks the same.
+            let step = Math.abs(left - t.last);
+            if (step > t.set / 2) {
+              t.loops++;
+              step = Math.abs(step - t.set);
+            }
+            if (step > 1) t.jumps++;
+            t.last = left;
+          }
+        }
+        return tracked.map(({ loops, gaps, jumps }) => ({
+          looped: loops > 0,
+          gaps,
+          jumps,
+        }));
+      },
+      [
+        { selector: FIGURES_ROW, count: stats.length },
+        { selector: LOGOS_ROW, count: certificates.length },
+      ],
+    );
+    const seamless = { looped: true, gaps: 0, jumps: 0 };
+    expect(results).toEqual([seamless, seamless]);
+  });
+
   // Number of figures on each row, top to bottom.
   const rows = (list: Locator) =>
     list.locator("li").evaluateAll((items) => {
@@ -418,10 +503,20 @@ test.describe("Key figures", () => {
       return [...counts.values()];
     });
 
-  test("other numbers of figures fit, at every width", async ({ page }) => {
+  test("standing still, other numbers of figures fit at every width", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await blockNoise(page);
     await page.goto("/", { waitUntil: "networkidle" });
-    const list = page.locator(`${STATS_BAND} ul`).first();
+    const list = page.locator(FIGURES_ROW);
+    // A copy outside React with one set, to add and remove figures in.
+    await list.evaluate((ul) => {
+      const copy = ul.cloneNode(true) as HTMLElement;
+      for (const li of [...copy.children])
+        if (li.hasAttribute("aria-hidden")) li.remove();
+      ul.replaceWith(copy);
+    });
 
     for (const width of [320, 375, 600, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });

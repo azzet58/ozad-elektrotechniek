@@ -31,9 +31,9 @@ Needed from the client:
 
 ## 3. Figures and certification logos (built, home page)
 
-At the client's request (22 December 2026) the logo strip below the hero and the figures inside the About block were combined into one light grey section between the About block and "Onze diensten": the five figures in one row (two columns on phones) and directly beneath them, without a divider, the GPI, SBB ("Wij leiden vakmensen op") and VCA logos in their own colours, moving slowly from right to left over the full width. The logos first stood still in this section; the moving strip was restored after review. The figures still count up when scrolled into view.
+At the client's request (22 December 2026) the logo strip below the hero and the figures inside the About block were combined into one light grey section between the About block and "Onze diensten": the five figures and, directly beneath them without a divider, the GPI, SBB ("Wij leiden vakmensen op") and VCA logos in their own colours. After review both rows move slowly over the full width, in opposite directions: the figures from left to right, the logos from right to left. The figures count up once, when first scrolled into view.
 
-A small pause button sits in the section's corner. Visitors whose device asks for reduced motion see the logos standing still, with a play button to start them. This also explains the stationary strip seen in Opera GX: that browser reported "reduced motion" (its own setting or the operating system's). It is the intended accessibility behaviour, not a defect. Only these three logos; the other certifications in the client's reference video were examples and are not on the site.
+One small pause button in the section's corner stops both rows, as does the mouse over the section. Visitors whose device asks for reduced motion see the figures and logos standing still, with a play button to start them. This also explains the stationary strip seen in Opera GX: that browser reported "reduced motion" (its own setting or the operating system's). It is the intended accessibility behaviour, not a defect. Only these three logos; the other certifications in the client's reference video were examples and are not on the site.
 
 Open:
 
