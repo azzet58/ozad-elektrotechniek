@@ -388,6 +388,38 @@ test.describe("Hero loading", () => {
     release();
     await expect(cover).toHaveCount(0);
   });
+
+  test("stays black until the video is on screen, also if the photo is ready", async ({
+    page,
+  }) => {
+    // The photo is another picture than the video: fading it in would show a
+    // hard cut once the video starts.
+    let release = () => {};
+    const released = new Promise<void>((resolve) => (release = resolve));
+    await page.route("**/_vercel/**", (route) => route.abort());
+    await page.route("**/hero-banner.mp4", async (route) => {
+      await released;
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("button", { name: /de video/ })).toBeVisible();
+    await page.evaluate(async () => {
+      const photo = new Image();
+      photo.src = document.querySelector("video")!.poster;
+      await photo.decode();
+    });
+    await page.waitForTimeout(500);
+    const cover = page.locator("[data-hero-cover]");
+    await expect(cover).toHaveCSS("opacity", "1");
+
+    release();
+    await expect(cover).toHaveCount(0);
+    expect(
+      await page
+        .locator("video")
+        .evaluate((video: HTMLVideoElement) => video.currentTime),
+    ).toBeGreaterThan(0);
+  });
 });
 
 test.describe("Hero video button", () => {

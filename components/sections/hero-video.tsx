@@ -5,6 +5,9 @@ import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
+/** Milliseconds; the same 6 s as the cover's CSS fade below. */
+const COVER_LIMIT = 6000;
+
 /**
  * The hero's background video with a pause/play button in the corner.
  * It starts by itself, except for visitors who prefer reduced motion: they
@@ -14,21 +17,22 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
  * to play it (e.g. power saving) or the file fails, it offers "Start".
  *
  * A black cover hides the empty video area while the page loads (no white
- * flash) and fades out once the photo or the first video frame is ready,
- * or the files fail. It is in the HTML from the start, so it works before
- * the page's JavaScript runs; it never takes clicks.
+ * flash) and fades out once the picture behind it is on screen: the video's
+ * first frame when it plays, otherwise the photo (also when the files fail).
+ * It is in the HTML from the start, so it works before the page's JavaScript
+ * runs; it never takes clicks.
  */
 export function HeroVideo({ src, poster }: { src: string; poster: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const coverRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
   // The visitor's own choice with the button; until then the setting decides.
   const [choice, setChoice] = useState<"play" | "pause" | null>(null);
   const wanted = choice ? choice === "play" : reduced === false;
   // Whether the video really plays (its play and pause events).
   const [playing, setPlaying] = useState(false);
-  // Whether the photo or a video frame can be shown: lifts the cover.
+  // Whether the cover can lift: the picture behind it is on screen.
   const [ready, setReady] = useState(false);
-  const reveal = () => setReady(true);
   // Once faded, the cover leaves the page: even invisible, it would make the
   // browser draw the photo slightly differently.
   const [covered, setCovered] = useState(true);
@@ -40,24 +44,28 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
   }, [ready]);
 
   useEffect(() => {
-    // The photo is the same file the video shows, so it comes from the cache
-    // or shares the download. Settles when it can be shown, also if it was
-    // cached or loaded before this script ran, and on failure.
-    let active = true;
-    const image = new Image();
-    image.src = poster;
-    image.decode().then(
-      () => active && setReady(true),
-      () => active && setReady(true),
+    if (reduced) afterPosterDrawn(videoRef.current, () => setReady(true));
+  }, [reduced]);
+
+  useEffect(() => {
+    // The script runs, so the cover's own CSS fade is not needed: on a slow
+    // connection it would uncover an empty hero. (Left alone once started.)
+    for (const fade of coverRef.current?.getAnimations() ?? [])
+      if (Number(fade.currentTime) < COVER_LIMIT) fade.cancel();
+    // Instead: if the video takes too long, show the photo.
+    const timer = setTimeout(
+      () => afterPosterDrawn(videoRef.current, () => setReady(true)),
+      COVER_LIMIT,
     );
-    return () => {
-      active = false;
-    };
-  }, [poster]);
+    return () => clearTimeout(timer);
+  }, []);
 
   function play(video: HTMLVideoElement) {
     // Browsers may refuse (e.g. power saving); the still image stays then.
-    video.play().catch(() => setPlaying(false));
+    video.play().catch(() => {
+      setPlaying(false);
+      afterPosterDrawn(video, () => setReady(true));
+    });
   }
 
   useEffect(() => {
@@ -89,20 +97,23 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
         playsInline
         preload="auto"
         onPlay={() => setPlaying(true)}
+        onPlaying={(event) =>
+          afterFrameDrawn(event.currentTarget, () => setReady(true))
+        }
         onPause={() => setPlaying(false)}
         onError={() => {
           setPlaying(false);
-          reveal();
+          afterPosterDrawn(videoRef.current, () => setReady(true));
         }}
-        onLoadedData={reveal}
         className="absolute inset-0 h-full w-full object-cover"
       />
       {covered && (
         <div
+          ref={coverRef}
           data-hero-cover
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-0 bg-black transition-opacity duration-700 ease-out",
+            "pointer-events-none absolute inset-0 bg-black transition-opacity duration-700 ease-[cubic-bezier(0.45,0,0.55,1)]",
             // Fallback if the script never runs: gone after 6 s. Dropped
             // once the script lifts the cover (Firefox would otherwise let it
             // block the fade).
@@ -133,5 +144,31 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
         )}
       </button>
     </>
+  );
+}
+
+/** Calls `done` one frame after the browser drew what is on screen now. */
+function afterNextFrame(done: () => void) {
+  requestAnimationFrame(() => requestAnimationFrame(done));
+}
+
+/** For the cover: once the playing video's current frame is on screen
+ * (loadeddata only means a frame exists, not that it was drawn). */
+function afterFrameDrawn(video: HTMLVideoElement, done: () => void) {
+  if ("requestVideoFrameCallback" in video)
+    video.requestVideoFrameCallback(() => afterNextFrame(done));
+  else afterNextFrame(done);
+}
+
+/** For the cover when the video does not play: once the still image is
+ * decoded and drawn (also when it fails, so the cover never stays). It is
+ * a different picture from the video's first frame, so it is only revealed
+ * when the video does not play. */
+function afterPosterDrawn(video: HTMLVideoElement | null, done: () => void) {
+  const image = new Image();
+  image.src = video?.poster ?? "";
+  image.decode().then(
+    () => afterNextFrame(done),
+    () => afterNextFrame(done),
   );
 }
